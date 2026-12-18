@@ -1,0 +1,45 @@
+{
+  "version": "v130i",
+  "game": "1.20.2.1",
+  "appid": "394360",
+  "git_commit": "f6c55f65db459309beca84282b1a593b58aa26d0",
+  "timezone": "UTC+08:00",
+  "workshop": {
+    "lite": {
+      "edition": "兼容版",
+      "publishedfileid": "3736859636",
+      "ManifestID": "4168753985939379341",
+      "uploaded_local": "2026-12-18 22:30:45",
+      "upload_result": "OK",
+      "downloaded_local": "2026-12-18 22:31:41",
+      "download_result": "OK",
+      "download_files": 264,
+      "download_bytes": 9565645,
+      "download_tree_sha256": "085947baab9fa658bad6443554afcbb44b1c3ec69f078cca5cab02533a5a702b",
+      "paths_and_hashes_match_zip": true,
+      "zip_sha256": "e2b7de3dd51650de8dd224e738b4a77d77e2692e3d6cc9457a14920ce12f8f78",
+      "changelog_url": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3736859636/?l=schinese",
+      "public_note": "适配《钢铁雄心 IV》1.20.2.1，保留现有人物小传。同步英国空军部长任命、库尔德人物肖像和罗马尼亚顾问及领袖调整。兼容版继续优先考虑与其他 MOD 共存，部分动态上台的领袖仍沿用原版显示。已订阅玩家可直接更新，请只启用一个版本。",
+      "public_note_matches_vdf": true,
+      "page_checked_at": "2026-12-18T22:32:31+08:00"
+    },
+    "full": {
+      "edition": "全量版",
+      "publishedfileid": "3762643540",
+      "ManifestID": "3548782764348536012",
+      "uploaded_local": "2026-12-18 22:31:07",
+      "upload_result": "OK",
+      "downloaded_local": "2026-12-18 22:31:48",
+      "download_result": "OK",
+      "download_files": 433,
+      "download_bytes": 31122724,
+      "download_tree_sha256": "20a4756a45d91a9e384063ea80a4d8505d7017644e49406252d95409c50c84a3",
+      "paths_and_hashes_match_zip": true,
+      "zip_sha256": "ae51060b33dcc0f9e9444212d2ec92cd592e9fdb43a495210e9028bffeb9709b",
+      "changelog_url": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3762643540/?l=schinese",
+      "public_note": "适配《钢铁雄心 IV》1.20.2.1，保留现有人物小传。同步英国空军部长任命、库尔德人物肖像和罗马尼亚顾问及领袖调整。全量版另同步罗马尼亚王位继承、德国决议、意大利战争处理等原版更新，保留动态身份小传。已订阅玩家可直接更新，请只启用一个版本。",
+      "public_note_matches_vdf": true,
+      "page_checked_at": "2026-12-18T22:32:31+08:00"
+    }
+  }
+}

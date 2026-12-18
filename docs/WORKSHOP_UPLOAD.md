@@ -88,3 +88,14 @@ F:\steamcmd\steamcmd.exe +login wendu1991 +workshop_build_item F:\steamcmd\hoi4_
 ## 2026-11-22 HOI4 1.20 test23
 
 两版使用已核对的 test23 ZIP。兼容版物品 `3736859636` 显示上传 `OK`，Manifest `4306698535882921344`。完整版物品 `3762643540` 显示上传 `OK`，Manifest `5459731534021633536`。工坊页面待机主点验。[补录及证据](testing/hoi120-test23/README.md)
+
+## 2026-12-18 v130i · HOI4 1.20.2.1
+
+机主明确授权代理执行本轮测试、提交和工坊发布。使用提交 `f6c55f6` 对应的两份 ZIP，沿用各版工坊封面。两个原物品均于北京时间 12 月 18 日更新，未更改工坊标题、简介、标签或可见性。
+
+| 工坊更新记录 | 物品 ID | 上传成功时间 | Manifest | SteamCMD 回下载 |
+|---|---|---|---|---|
+| [兼容版](https://steamcommunity.com/sharedfiles/filedetails/changelog/3736859636/?l=schinese) | `3736859636` | 22:30:45 | `4168753985939379341` | 264 份文件全部一致 |
+| [全量版](https://steamcommunity.com/sharedfiles/filedetails/changelog/3762643540/?l=schinese) | `3762643540` | 22:31:07 | `3548782764348536012` | 433 份文件全部一致 |
+
+上传和下载均收到 `OK`，两条公开更新说明与提交给工坊的文案一致。参见[日志摘录](testing/v130i-12021/upload-confirmed.txt)、[回执及目录摘要](testing/v130i-12021/upload-receipt.json)和[测试边界](testing/v130i-12021/README.md)。
