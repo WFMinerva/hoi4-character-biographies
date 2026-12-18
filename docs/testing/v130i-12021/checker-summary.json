@@ -1,0 +1,114 @@
+{
+  "full36": {
+    "verdict": "PASS",
+    "not_whitelisted": [],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true,
+    "setup.log_same_except_timing": true,
+    "game.log_same_except_timing": true,
+    "code_revisions.log_same_except_timing": true
+  },
+  "full39": {
+    "verdict": "FAIL",
+    "not_whitelisted": [
+      "[1939.08.14.12]: common/decisions/GER.txt:6552: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 摩拉维亚 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/national_focus/hungary_wuw.txt:15931: add_resource can't be called from a history file!",
+      "[1939.08.14.12]: common/national_focus/indonesia.txt:6515: give_market_access: Market access between INS and JAP is not valid"
+    ],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true,
+    "setup.log_same_except_timing": true,
+    "game.log_same_except_timing": true,
+    "code_revisions.log_same_except_timing": true
+  },
+  "full39-event": {
+    "verdict": "FAIL",
+    "not_whitelisted": [
+      "[1939.08.14.12]: common/decisions/GER.txt:6552: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 摩拉维亚 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/national_focus/hungary_wuw.txt:15931: add_resource can't be called from a history file!",
+      "[1939.08.14.12]: common/national_focus/indonesia.txt:6515: give_market_access: Market access between INS and JAP is not valid",
+      "[1939.08.15.01]: events/WUW_Germany.txt:20639: retire_character: Character LUX_joseph_bech has already been retired from country LUX",
+      "[1939.08.30.03]: common/scripted_effects/POL_scripted_effects.txt:62: start_resistance 但泽 already has a resistance",
+      "[1939.09.22.05]: AI tried to post an invalid command: order_assign_command",
+      "[1939.09.22.09]: AI tried to post an invalid command: order_assign_command",
+      "[1939.09.23.10]: AI tried to post an invalid command: order_assign_command",
+      "[1939.11.14.03]: AI tried to post an invalid command: merge_navies",
+      "[1939.11.14.06]: AI tried to post an invalid command: merge_navies"
+    ],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true
+  },
+  "lite36": {
+    "verdict": "PASS",
+    "not_whitelisted": [],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true,
+    "setup.log_same_except_timing": true,
+    "game.log_same_except_timing": true,
+    "code_revisions.log_same_except_timing": true
+  },
+  "lite39": {
+    "verdict": "FAIL",
+    "not_whitelisted": [
+      "[1939.08.14.12]: common/decisions/GER.txt:6552: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 摩拉维亚 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 波默恩 does not have resistance"
+    ],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true,
+    "setup.log_same_except_timing": true,
+    "game.log_same_except_timing": true,
+    "code_revisions.log_same_except_timing": true
+  },
+  "vanilla36": {
+    "verdict": "PASS",
+    "not_whitelisted": [],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true,
+    "setup.log_same_except_timing": true,
+    "game.log_same_except_timing": true,
+    "code_revisions.log_same_except_timing": true
+  },
+  "vanilla39": {
+    "verdict": "FAIL",
+    "not_whitelisted": [
+      "[1939.08.14.12]: common/decisions/GER.txt:6552: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 摩拉维亚 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 波默恩 does not have resistance"
+    ],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true,
+    "setup.log_same_except_timing": true,
+    "game.log_same_except_timing": true,
+    "code_revisions.log_same_except_timing": true
+  },
+  "vanilla39-event": {
+    "verdict": "FAIL",
+    "not_whitelisted": [
+      "[1939.08.14.12]: common/decisions/GER.txt:6552: add_compliance 波默恩 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 摩拉维亚 does not have resistance",
+      "[1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance 波默恩 does not have resistance",
+      "[1939.08.15.01]: events/WUW_Germany.txt:20588: retire_character: Character LUX_joseph_bech has already been retired from country LUX",
+      "[1939.08.31.11]: AI tried to post an invalid command: order_assign_command",
+      "[1939.09.01.12]: AI tried to post an invalid command: order_assign_command",
+      "[1939.09.02.13]: AI tried to post an invalid command: order_assign_command",
+      "[1939.09.03.14]: AI tried to post an invalid command: order_assign_command",
+      "[1939.09.04.03]: common/scripted_effects/POL_scripted_effects.txt:62: start_resistance 但泽 already has a resistance",
+      "[1939.11.14.06]: AI tried to post an invalid command: merge_navies"
+    ],
+    "setup_lines": 1582,
+    "version": "0f3f565d9",
+    "end_restore": true
+  }
+}

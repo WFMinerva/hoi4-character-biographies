@@ -1,0 +1,13 @@
+[22:11:27][no_game_date]: 4497 defines loaded
+[22:12:08][no_game_date]: Loaded 13414 provinces.
+[22:12:14][no_game_date]: Resetting game
+[22:12:16][1936.01.01.12]: Executing History from -1.1.1.1 to  2.1.1.1
+[22:12:16][1936.01.01.12]: Executing History from 2.1.1.1 to  1936.1.1.12
+[22:12:24][1936.01.01.12]:
+
+		[[ Launching SINGLEPLAYER-game ]]
+	Start-date: 1936.1.1.12
+
+[22:12:29][1936.01.01.12]: Start RestoreDeviceObjects
+[22:12:35][1936.01.01.12]: End RestoreDeviceObjects
+[22:12:35][1936.01.01.12]: Something went wrong with the Conflict Risk stuff

@@ -5007,16 +5007,18 @@ focus_tree = {
 		}
 
 		available = {
-			all_state = { 
-				OR = {
-					NOT = { is_core_of = ROOT }
-					state = 729
-					state = 326
-					state = 728
-					state = 524
-					is_controlled_by = ROOT
+			custom_trigger_tooltip = {
+				tooltip = MAN_claim_the_mandate_of_heaven_available_tt
+				all_state = {
+					OR = {
+						NOT = { is_core_of = ROOT }
+						state = 729
+						state = 326
+						state = 728
+						state = 524
+						is_controlled_by = ROOT
+					}
 				}
-				
 			}
 		}
 
@@ -5032,7 +5034,7 @@ focus_tree = {
 
 		completion_reward = {
 
-			MAN_low_legitimacy_clear_all = yes	
+			MAN_low_legitimacy_clear_all = yes
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 

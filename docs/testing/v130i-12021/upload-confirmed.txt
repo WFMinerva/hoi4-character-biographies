@@ -1,0 +1,10 @@
+[2026-12-18 22:30:36] [AppID 394360] Upload starting for workshop item 3736859636 by AppID 394360
+[2026-12-18 22:30:44] [AppID 394360] Uploaded new content ( ManifestID 4168753985939379341 ) for item 3736859636.
+[2026-12-18 22:30:45] [AppID 394360] Upload finished for workshop item 3736859636 : OK
+[2026-12-18 22:30:45] [AppID 394360] Upload starting for workshop item 3762643540 by AppID 394360
+[2026-12-18 22:31:06] [AppID 394360] Uploaded new content ( ManifestID 3548782764348536012 ) for item 3762643540.
+[2026-12-18 22:31:07] [AppID 394360] Upload finished for workshop item 3762643540 : OK
+[2026-12-18 22:31:25] [AppID 394360] Detected workshop change (latest from server) : changed cached item 3736859636, new manifest 4168753985939379341
+[2026-12-18 22:31:41] [AppID 394360] Download item 3736859636 result : OK
+[2026-12-18 22:31:42] [AppID 394360] Detected workshop change (latest from server) : changed cached item 3762643540, new manifest 3548782764348536012
+[2026-12-18 22:31:48] [AppID 394360] Download item 3762643540 result : OK

@@ -89,7 +89,8 @@ characters={
 				large="gfx/leaders/Europe/portrait_europe_generic_5.dds"
 			}
 		}
-		country_leader={ desc = CBIO_HOI120_stefanov_desc 
+		country_leader={
+			desc = CBIO_HOI120_stefanov_desc
 			ideology=stalinism
 			expire="1965.1.1.1"
 			id=-1
@@ -115,7 +116,8 @@ characters={
 				small = "GFX_idea_portrait_ROM_constantin_bratianu" 
 			}
 		}
-		country_leader={ desc = CBIO_HOI120_bratianu_desc 
+		country_leader={
+			desc = CBIO_HOI120_bratianu_desc
 			ideology=liberalism
 			expire="1965.1.1.1"
 			id=-1
@@ -131,13 +133,21 @@ characters={
 						has_government = fascism 
 						has_government = communism 
 					}
-				} 
+				}
+				NOT = {
+					has_country_leader = {
+						character = ROM_constantin_bratianu
+						ruling_only = yes
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "Man the Guns"
+					}
 					NOT = {
-						has_country_leader = {
-							character = ROM_constantin_bratianu
-							ruling_only = yes
-						}
-					}				
+						has_autonomy_state = autonomy_supervised_state
+					}
+				}
 			}
 			cost = 150
 			traits = { ROM_veteran_liberal_trait }
@@ -154,7 +164,8 @@ characters={
 				small = "GFX_idea_portrait_ROM_horia_sima" 
 			}
 		}
-		country_leader = { desc = CBIO_HOI120_sima_desc 
+		country_leader = {
+			desc = CBIO_HOI120_sima_desc
 			ideology = fascism_ideology
 			expire = "1965.1.1.1"
 			id = -1
@@ -183,7 +194,7 @@ characters={
 	}
 
 	ROM_carol_ii = {
-		name="Carol II"
+		name=ROM_carol_ii
 		portraits={
 			civilian={
 				large="GFX_portrait_ROM_carol_ii"
@@ -219,6 +230,11 @@ characters={
 				original_tag = ROM
 			}
 			cost = 100
+			available = {
+				NOT = {
+					has_character_flag = ROM_advisor_may_die_tt
+				}
+			}
 			traits = {
 				ROM_regionalist_integrator
 			}
@@ -237,6 +253,15 @@ characters={
 			idea_token = ROM_virgil_madgearu
 			allowed = {
 				original_tag = ROM
+			}
+			available = {
+				NOT = {
+					OR = {
+						has_government = fascism
+						has_government = communism
+					}
+					has_character_flag = ROM_advisor_may_die_tt
+				}				
 			}
 			cost = 150
 			traits = {
@@ -258,6 +283,15 @@ characters={
 			allowed = {
 				original_tag = ROM
 			}
+			available = {
+				NOT = {
+					OR = {
+						has_government = fascism
+						has_government = communism
+					}
+					has_character_flag = ROM_advisor_may_die_tt
+				}				
+			}			
 			cost = 150
 			traits = {
 				ROM_cultural_colossus
@@ -494,12 +528,6 @@ characters={
 					NOT = {
 						has_autonomy_state = autonomy_supervised_state
 					}
-					NOT = {
-						has_country_leader = {
-							character = ROM_iuliu_maniu
-							ruling_only = yes
-						}
-					}
 				}
 			}
 			traits = {
@@ -573,6 +601,11 @@ characters={
 				allowed = {
 					original_tag = ROM
 				}
+				available = {
+					NOT = {
+						has_character_flag = ROM_advisor_may_die_tt
+					}
+				}				
 				traits = {
 					silent_workhorse 
 				}
@@ -728,6 +761,11 @@ characters={
 		advisor = {
 			slot = political_advisor
 			idea_token = ROM_mihail_manoilescu
+			available = {
+				NOT = {
+					has_government = communism
+				}
+			}
 			allowed = { original_tag = ROM }
 			cost = 150
 			traits = { ROM_corporatist_economist }
@@ -772,6 +810,7 @@ characters={
 			available = {
 				NOT = {
 					has_government = communism
+					has_character_flag = ROM_advisor_may_die_tt				
 				}
 				OR = {
 					has_completed_focus = ROM_expand_clerical_authority
@@ -837,7 +876,7 @@ characters={
 			allowed = {
 				original_tag = ROM
 			}
-
+			can_be_fired = no
 			visible = {
 				has_completed_focus = ROM_constitutional_reform
 				NOT = { has_completed_focus = ROM_purge_the_carlists }				
@@ -934,6 +973,11 @@ characters={
 						has_country_flag = ROM_armand_calinescu_assassinated
 					}
 				}
+				available = {
+					NOT = {
+						has_character_flag = ROM_advisor_may_die_tt
+					}
+				}				
 				slot = political_advisor
 				idea_token = ROM_armand_calinescu
 				allowed = {
@@ -944,12 +988,11 @@ characters={
 				}
 			}
 	
-			country_leader={
-				desc = CBIO_ROM_armand_calinescu_desc
-				ideology=centrism
-				expire="1965.1.1.1"
-				id=-1
-			}
+			# country_leader={
+			# 	ideology=centrism
+			# 	expire="1965.1.1.1"
+			# 	id=-1
+			# }
 		}
 		instance = {
 			allowed = {
@@ -1281,6 +1324,7 @@ characters={
 			available  = {
 				has_intelligence_agency  = yes
 				NOT = {
+					has_character_flag = ROM_advisor_may_die_tt				
 					has_government = fascism
 					has_idea = ROM_eugen_cristescu
 				}
@@ -1776,7 +1820,8 @@ characters={
 				small="GFX_idea_portrait_ROM_nicolae_ciuperca"
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_nicolae_ciuperca_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_nicolae_ciuperca_desc
 			traits = { career_officer infantry_officer }
 			skill = 3
 			attack_skill = 2
@@ -1794,7 +1839,8 @@ characters={
 				small="GFX_idea_portrait_ROM_iosif_iacobici"
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_iosif_iacobici_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_iosif_iacobici_desc
 			traits = { trait_mountaineer organizer }
 			skill = 2
 			attack_skill = 1
@@ -1812,7 +1858,8 @@ characters={
 				small="GFX_idea_portrait_ROM_constantin_constantinescu_claps"
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_constantin_constantinescu_claps_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_constantin_constantinescu_claps_desc
 			traits = { }
 			skill = 3
 			attack_skill = 2
@@ -1830,7 +1877,8 @@ characters={
 				small="GFX_idea_portrait_ROM_constantin_atanasescu"
 			}
 		}
-		corps_commander={ desc = CBIO_HOI120_constantin_atanasescu_desc 
+		corps_commander={
+			desc = CBIO_HOI120_constantin_atanasescu_desc
 			traits={ cavalry_officer }
 			skill=2
 			attack_skill=3
@@ -1852,7 +1900,8 @@ characters={
 				small="GFX_idea_portrait_ROM_constantin_prezan"
 			}
 		}
-		field_marshal = { desc = CBIO_HOI120_constantin_prezan_desc 
+		field_marshal = {
+			desc = CBIO_HOI120_constantin_prezan_desc
 			traits = { war_hero defensive_doctrine }
 			skill = 5
 			attack_skill = 4
@@ -1877,7 +1926,8 @@ characters={
 				small = "GFX_idea_portrait_ROM_victor_schmidt"
 			}
 		}
-		navy_leader={ desc = CBIO_HOI120_victor_schmidt_desc 
+		navy_leader={
+			desc = CBIO_HOI120_victor_schmidt_desc
 			traits={ navy_media_personality }
 			skill=2
 			attack_skill=2
@@ -2016,7 +2066,7 @@ characters={
 
 		corps_commander={
 			desc = CBIO_ROM_constantin_sanatescu_desc
-			traits={ infantry_expert }
+			traits={ infantry_officer }
 			skill=3
 			attack_skill=3
 			defense_skill=2
@@ -2158,7 +2208,8 @@ characters={
 				small="GFX_idea_portrait_ROM_grigore_georgescu_small"
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_georgescu_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_georgescu_desc
 			traits = { trait_engineer politically_connected }
 			skill = 3
 			attack_skill = 2
@@ -2221,7 +2272,8 @@ characters={
 				}
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_emil_bodnaras_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_emil_bodnaras_desc
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
@@ -2274,7 +2326,8 @@ characters={
 				small="GFX_idea_portrait_ROM_eugen_rosca_small"
 			}
 		}
-		navy_leader={ desc = CBIO_HOI120_eugen_rosca_desc 
+		navy_leader={
+			desc = CBIO_HOI120_eugen_rosca_desc
 			traits={ navy_career_officer chief_engineer }
 			skill=2
 			attack_skill=1
@@ -2365,7 +2418,8 @@ characters={
 			}
 		}
 		
-		navy_leader={ desc = CBIO_HOI120_petre_barbureanu_desc 
+		navy_leader={
+			desc = CBIO_HOI120_petre_barbureanu_desc
 			traits={ navy_career_officer cuts_corners }
 			skill=2
 			attack_skill=1
@@ -2480,6 +2534,7 @@ characters={
 
 		corps_commander={
 			desc = CBIO_ROM_gheorghe_avramescu_desc
+			traits = { infantry_officer }
 			skill=3
 			attack_skill=3
 			defense_skill=2
@@ -2605,7 +2660,8 @@ characters={
 				small="GFX_idea_portrait_ROM_vasile_atanasiu_small"
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_vasile_atanasiu_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_vasile_atanasiu_desc
 			traits = { trait_engineer }
 			skill = 3
 			attack_skill = 3
@@ -2638,7 +2694,8 @@ characters={
 				small = "GFX_idea_portrait_ROM_nicolae_radescu"
 			}
 		}
-		corps_commander = { desc = CBIO_HOI120_radescu_desc 
+		corps_commander = {
+			desc = CBIO_HOI120_radescu_desc
 			traits = { war_hero cavalry_officer }
 			skill = 4
 			attack_skill = 3

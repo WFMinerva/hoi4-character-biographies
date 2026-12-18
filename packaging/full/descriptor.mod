@@ -3,7 +3,7 @@ tags={
     "Historical"
     "Utilities"
 }
-name="china_bio_v130h"
+name="china_bio_v130i"
 supported_version="1.20.*"
-path="mod/china_bio_v130h"
+path="mod/china_bio_v130i"
 picture="thumbnail.png"

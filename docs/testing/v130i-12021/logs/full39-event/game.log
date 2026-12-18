@@ -1,0 +1,108 @@
+[22:13:58][no_game_date]: 4497 defines loaded
+[22:14:37][no_game_date]: Loaded 13414 provinces.
+[22:14:44][no_game_date]: Resetting game
+[22:14:45][1936.01.01.12]: Executing History from -1.1.1.1 to  2.1.1.1
+[22:14:46][1936.01.01.12]: Executing History from 2.1.1.1 to  1936.1.1.12
+[22:15:09][1936.01.01.12]: Resetting game
+[22:15:11][1936.01.01.12]: Executing History from -1.1.1.1 to  2.1.1.1
+[22:15:11][1939.08.14.12]: Executing History from 2.1.1.1 to  1939.8.14.12
+[22:15:11][1939.08.14.12]: Fully cantons activated
+[22:15:11][1939.08.14.12]: Very cantons activated
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Enumerating effects:
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4440: 1 SumSoFar=0
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4441: 1 SumSoFar=1
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4442: 1 SumSoFar=2
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4443: 1 SumSoFar=3
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Total=4.0000
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Rolled=1.5892
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Executing=common/scripted_effects/00_scripted_effects.txt:4441
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Enumerating effects:
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4440: 1 SumSoFar=0
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4441: 1 SumSoFar=1
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4442: 1 SumSoFar=2
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4443: 1 SumSoFar=3
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Total=4.0000
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Rolled=3.4293
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Executing=common/scripted_effects/00_scripted_effects.txt:4443
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Enumerating effects:
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4440: 1 SumSoFar=0
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4441: 1 SumSoFar=1
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4442: 1 SumSoFar=2
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4443: 1 SumSoFar=3
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Total=4.0000
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Rolled=1.3063
+[22:15:11][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Executing=common/scripted_effects/00_scripted_effects.txt:4441
+[22:15:34][1939.08.14.12]:
+
+		[[ Launching SINGLEPLAYER-game ]]
+	Start-date: 1939.8.14.12
+
+[22:15:38][1939.08.14.12]: Start RestoreDeviceObjects
+[22:15:45][1939.08.14.12]: End RestoreDeviceObjects
+[22:15:45][1939.08.14.12]: Something went wrong with the Conflict Risk stuff
+[22:18:10][1939.08.29.02]: 波兰 was added to array
+[22:18:10][1939.08.29.02]: 德意志国 is declaring war on 波兰
+[22:18:10][1939.08.29.03]: 联合王国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 联合王国
+[22:18:10][1939.08.29.03]: 澳大利亚 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 澳大利亚
+[22:18:10][1939.08.29.03]: 加拿大自治领 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 加拿大自治领
+[22:18:10][1939.08.29.03]: 新西兰自治领 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 新西兰自治领
+[22:18:10][1939.08.29.03]: 法国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 法国
+[22:18:10][1939.08.29.03]: 科威特谢赫国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 科威特谢赫国
+[22:18:10][1939.08.29.03]: 英属缅甸 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 英属缅甸
+[22:18:10][1939.08.29.03]: 英属马来亚 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 英属马来亚
+[22:18:10][1939.08.29.03]: 巴勒斯坦托管领 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 巴勒斯坦托管领
+[22:18:10][1939.08.29.03]: 外约旦酋长国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 外约旦酋长国
+[22:18:10][1939.08.29.03]: 英国属印度 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 英国属印度
+[22:18:10][1939.08.29.03]: 马斯喀特和阿曼苏丹国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 马斯喀特和阿曼苏丹国
+[22:18:10][1939.08.29.03]: 南非 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 南非
+[22:18:10][1939.08.29.03]: 黎巴嫩共和国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 黎巴嫩共和国
+[22:18:10][1939.08.29.03]: 叙利亚共和国 was added to array
+[22:18:10][1939.08.29.03]: 德意志国 is declaring war on 叙利亚共和国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 联合王国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 叙利亚共和国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 波兰
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 澳大利亚
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 加拿大自治领
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 新西兰自治领
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 法国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 科威特谢赫国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 英属缅甸
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 英属马来亚
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 巴勒斯坦托管领
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 外约旦酋长国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 英国属印度
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 马斯喀特和阿曼苏丹国
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 南非
+[22:18:11][1939.08.29.07]: 斯洛伐克 is declaring war on 黎巴嫩共和国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 叙利亚共和国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 联合王国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 波兰
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 澳大利亚
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 加拿大自治领
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 新西兰自治领
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 法国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 科威特谢赫国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 英属缅甸
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 英属马来亚
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 巴勒斯坦托管领
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 外约旦酋长国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 英国属印度
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 马斯喀特和阿曼苏丹国
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 南非
+[22:18:32][1939.08.30.02]: 波默恩-摩赫恩保护国 is declaring war on 黎巴嫩共和国
+[22:19:05][1939.09.15.21]: Fully cantons activated
+[22:19:41][1939.10.16.21]: Very cantons activated
