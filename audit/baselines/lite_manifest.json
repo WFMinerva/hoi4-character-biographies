@@ -1,12 +1,12 @@
 {
-  "root": "china_bio_lite_v130h",
-  "outer_mod": "china_bio_lite_v130h.mod",
+  "root": "china_bio_lite_v130i",
+  "outer_mod": "china_bio_lite_v130i.mod",
   "file_count": 265,
   "files": [
     {
-      "path": "__outer__/china_bio_lite_v130h.mod",
+      "path": "__outer__/china_bio_lite_v130i.mod",
       "size": 170,
-      "sha256": "5f27598ade3615c6e653ae12e911a7d676e95e90afaaa9ac40232224d810f7b3"
+      "sha256": "12a74a0b95b17aee07ef2ecb6cb44b35d468145133a55dbc6e352ec2ffbfd77b"
     },
     {
       "path": "common/characters/ABK.txt",
@@ -240,8 +240,8 @@
     },
     {
       "path": "common/characters/ENG.txt",
-      "size": 48450,
-      "sha256": "68a85de8b6a7e0129971989b5b58ad34273328e0e5909984a7f3955e3d0923d2"
+      "size": 48540,
+      "sha256": "bf252577c131e27634aead8d52e6bdc61cba43ec954f017bebd906c4514350e9"
     },
     {
       "path": "common/characters/EST.txt",
@@ -420,8 +420,8 @@
     },
     {
       "path": "common/characters/KUR.txt",
-      "size": 8453,
-      "sha256": "462adb6f6a1e6ddcf5cf413749663ce3f1610d6c5f55d7da40255aadd836fab7"
+      "size": 8454,
+      "sha256": "e0ea5e2263a38a33442294676eb92411eb2a18ca1edee3833ecc5d864cbf9ffc"
     },
     {
       "path": "common/characters/KUW.txt",
@@ -665,8 +665,8 @@
     },
     {
       "path": "common/characters/ROM.txt",
-      "size": 54644,
-      "sha256": "0df7d893f3d4adb5b41c48a0060ffc00ee79b41cfdfb7ca99acbb10f914a1f11"
+      "size": 55531,
+      "sha256": "9b78134e822c71b42d6e158b2da6be57243faa48ac354d517f4e2422500a7357"
     },
     {
       "path": "common/characters/RUT.txt",
@@ -846,7 +846,7 @@
     {
       "path": "descriptor.mod",
       "size": 170,
-      "sha256": "5f27598ade3615c6e653ae12e911a7d676e95e90afaaa9ac40232224d810f7b3"
+      "sha256": "12a74a0b95b17aee07ef2ecb6cb44b35d468145133a55dbc6e352ec2ffbfd77b"
     },
     {
       "path": "localisation/english/zz_v129k_verified_real_names_l_english.yml",

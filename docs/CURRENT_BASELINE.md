@@ -4,32 +4,39 @@
 
 ## 版本状态
 
-- 当前版本：v130h
+- 当前版本：v130i
 - 当前主线：纯人物小传双版本
 - 当前测试口径：1936、1939
-- 状态：机主于 2026-11-22 实机游玩已上传的 test23 并确认转正。游戏版本为 HOI4 1.20.0.0，实机范围、异常说明及未覆盖项见[验收归档](testing/v130h-owner-1/README.md)。v130h 正式 ZIP 沿用工坊游戏内容，内外 MOD 描述文件使用 v130h 名称和路径。
+- 稳定标签为 `v130i-stable`，对应 HOI4 1.20.2.1（`0f3f565d9`）。2026-12-18 机主明确批准转正，本次免除机主本人复测。依据为[代理完成的八轮实机对照](testing/v130i-12021/README.md)、[独立复验记录](../workbench/cards/004_HOI4_1.20.2.1双版适配.md)及[工坊上传和回下载回执](testing/v130i-12021/upload-receipt.json)。
+- 本次直接采用已发布、回下载核验过的原始 ZIP。实测档案的授权说明反映发布当时的状态，随后批准的主线合并和稳定版转正见任务卡。机主免测授权仅适用于本次转正。
 
 ## 兼容版基准
 
-- 正式 ZIP：`china_bio_lite_v130h.zip`
-- SHA-256：`b62ad4dc5aa9d53f71a0ba08d1aab25610a2dbfbeeb19b7271c630ef45d19557`
-- 内部目录：`china_bio_lite_v130h`
+- 正式 ZIP：`china_bio_lite_v130i.zip`
+- SHA-256：`e2b7de3dd51650de8dd224e738b4a77d77e2692e3d6cc9457a14920ce12f8f78`
+- 内部目录：`china_bio_lite_v130i`
 - 规范化文件数：265
-- 既有工坊版本：物品 `3736859636`，Manifest `4306698535882921344`，2026-11-22 由 test23 双包上传。
+- [工坊物品 `3736859636`](https://steamcommunity.com/sharedfiles/filedetails/changelog/3736859636/?l=schinese) 的 Manifest 为 `4168753985939379341`。2026-12-18 回下载的 264 个文件与 ZIP 内层逐字节一致。
 
 ## 完整版基准
 
-- 正式 ZIP：`china_bio_v130h.zip`
-- SHA-256：`72919e3229d8b2bf2f4882eee938a22b629afb48100bd6596cdd01f23a3937cc`
-- 内部目录：`china_bio_v130h`
+- 正式 ZIP：`china_bio_v130i.zip`
+- SHA-256：`ae51060b33dcc0f9e9444212d2ec92cd592e9fdb43a495210e9028bffeb9709b`
+- 内部目录：`china_bio_v130i`
 - 规范化文件数：434
-- 既有工坊版本：物品 `3762643540`，Manifest `5459731534021633536`，2026-11-22 由 test23 双包上传。
+- [工坊物品 `3762643540`](https://steamcommunity.com/sharedfiles/filedetails/changelog/3762643540/?l=schinese) 的 Manifest 为 `3548782764348536012`。2026-12-18 回下载的 433 个文件与 ZIP 内层逐字节一致。
 
 ## 源码拆分证据
 
 - 两包共同规范化路径 264 个。263 个游戏文件逐字节一致，剩余一个为版本描述文件 `descriptor.mod`。
 - 兼容版 = `shared` + 兼容版打包元数据。
 - 完整版 = `shared` + 169 个 `full_only` 脚本 + 完整版打包元数据。
+
+## v130i 在 v130h 基础上的变更
+
+- 以 1.20.2.1 原版为底重建 3 份共同人物脚本、14 份完整版动态脚本。目标文件原有 257 处小传挂接，随原版停用克利内斯库的一个 DLC 领袖身份，迁移其余 256 处。原正文仍用于其他有效身份。95 个本地化文件和七国 18 处受保护入口均未改动。
+- 两版 1936、1939 均可开局。1936 错误日志为空。1939 的[日志检查原判](testing/v130i-12021/checker-summary.json)保留 FAIL，三组各 46 条，逐条核对后未发现新增报错。完整版与无 MOD 推进对照中，安东内斯库接任、军校将军生成与原版一致，两处小传均显示。
+- 王权事件 `.6` 仅有静态证据。未穷举各国全部分支，未测关闭该 DLC、旧档、联机和第三方 MOD 组合。详见[测试清单](testing/v130i-12021/清单.md)。
 
 ## v130h 在 v130g 基础上的变更
 
@@ -69,6 +76,7 @@
 
 ## 历史基准
 
+- v130h-stable 对应 HOI4 1.20.0.0，机主于 2026-11-22 实机确认。详见[当时的验收记录](testing/v130h-owner-1/README.md)和 [test23 工坊回执](testing/hoi120-test23/upload-receipt.json)，原包哈希见该标签的基准卡。
 - v130g-stable：双包与 1.19.4.1 工坊回执见该 Git 标签和本文件历史。
 - v130e-stable：双包 `china_bio_v130e.zip` / `china_bio_lite_v130e.zip`，见 git 标签与本文件历史；
 - v130d-stable：见git标签与本文件历史；

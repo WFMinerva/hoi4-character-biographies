@@ -1,5 +1,5 @@
 {
-  "baseline": "v130h-stable",
+  "baseline": "v130i-stable",
   "files": [
     {
       "path": "src/shared/common/characters/ABK.txt",
@@ -812,12 +812,12 @@
       "line_ending": "lf"
     },
     {
-      "path": "src/shared/common/characters/WUR.txt",
+      "path": "src/shared/common/characters/Warlords_China.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
     {
-      "path": "src/shared/common/characters/Warlords_China.txt",
+      "path": "src/shared/common/characters/WUR.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1342,6 +1342,11 @@
       "line_ending": "lf"
     },
     {
+      "path": "src/full_only/common/decisions/formable_nation_decisions.txt",
+      "utf8_bom": false,
+      "line_ending": "lf"
+    },
+    {
       "path": "src/full_only/common/decisions/GER.txt",
       "utf8_bom": false,
       "line_ending": "lf"
@@ -1373,11 +1378,6 @@
     },
     {
       "path": "src/full_only/common/decisions/TUR.txt",
-      "utf8_bom": false,
-      "line_ending": "lf"
-    },
-    {
-      "path": "src/full_only/common/decisions/formable_nation_decisions.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1762,7 +1762,17 @@
       "line_ending": "lf"
     },
     {
+      "path": "src/full_only/events/Germany.txt",
+      "utf8_bom": false,
+      "line_ending": "lf"
+    },
+    {
       "path": "src/full_only/events/GOE_Afghanistan.txt",
+      "utf8_bom": false,
+      "line_ending": "lf"
+    },
+    {
+      "path": "src/full_only/events/GOE_generic_events.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1777,17 +1787,12 @@
       "line_ending": "lf"
     },
     {
-      "path": "src/full_only/events/GOE_generic_events.txt",
-      "utf8_bom": false,
-      "line_ending": "lf"
-    },
-    {
-      "path": "src/full_only/events/Germany.txt",
-      "utf8_bom": false,
-      "line_ending": "lf"
-    },
-    {
       "path": "src/full_only/events/LAR_NewsEvents.txt",
+      "utf8_bom": false,
+      "line_ending": "lf"
+    },
+    {
+      "path": "src/full_only/events/LaR_Portugal.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1797,7 +1802,7 @@
       "line_ending": "lf"
     },
     {
-      "path": "src/full_only/events/LaR_Portugal.txt",
+      "path": "src/full_only/events/Mexico.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1813,11 +1818,6 @@
     },
     {
       "path": "src/full_only/events/MUN_Czechoslovakia.txt",
-      "utf8_bom": false,
-      "line_ending": "lf"
-    },
-    {
-      "path": "src/full_only/events/Mexico.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1858,6 +1858,11 @@
     },
     {
       "path": "src/full_only/events/Spain.txt",
+      "utf8_bom": false,
+      "line_ending": "lf"
+    },
+    {
+      "path": "src/full_only/events/ss_recruitment_event.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
@@ -1948,11 +1953,6 @@
     },
     {
       "path": "src/full_only/events/WUW_Hungary.txt",
-      "utf8_bom": false,
-      "line_ending": "lf"
-    },
-    {
-      "path": "src/full_only/events/ss_recruitment_event.txt",
       "utf8_bom": false,
       "line_ending": "lf"
     },
