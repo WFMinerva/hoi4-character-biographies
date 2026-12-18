@@ -1,0 +1,93 @@
+[
+  {
+    "path": "common/national_focus/finland.txt",
+    "vanilla": 10233,
+    "full": 10234,
+    "delta": 1,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/finland.txt",
+    "vanilla": 10630,
+    "full": 10631,
+    "delta": 1,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/finland.txt",
+    "vanilla": 10634,
+    "full": 10635,
+    "delta": 1,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/finland.txt",
+    "vanilla": 10819,
+    "full": 10820,
+    "delta": 1,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/hungary_wuw.txt",
+    "vanilla": 15927,
+    "full": 15931,
+    "delta": 4,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/indonesia.txt",
+    "vanilla": 6507,
+    "full": 6515,
+    "delta": 8,
+    "statement": "give_market_access = JAP"
+  },
+  {
+    "path": "common/national_focus/mexico.txt",
+    "vanilla": 966,
+    "full": 974,
+    "delta": 8,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/mexico.txt",
+    "vanilla": 966,
+    "full": 974,
+    "delta": 8,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/mexico.txt",
+    "vanilla": 966,
+    "full": 974,
+    "delta": 8,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/national_focus/mexico.txt",
+    "vanilla": 966,
+    "full": 974,
+    "delta": 8,
+    "statement": "add_resource = {"
+  },
+  {
+    "path": "common/scripted_effects/WTT_warlord_scripted_effects.txt",
+    "vanilla": 328,
+    "full": 343,
+    "delta": 15,
+    "statement": "add_country_leader_role = {"
+  },
+  {
+    "path": "common/scripted_effects/WTT_warlord_scripted_effects.txt",
+    "vanilla": 339,
+    "full": 355,
+    "delta": 16,
+    "statement": "add_country_leader_role = {"
+  },
+  {
+    "path": "common/scripted_effects/WTT_warlord_scripted_effects.txt",
+    "vanilla": 350,
+    "full": 367,
+    "delta": 17,
+    "statement": "add_country_leader_role = {"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "vanilla": {
+    "errors": 921,
+    "same_first_46_as_launch": true,
+    "after_launch": 875,
+    "text": 0,
+    "by_message_without_dates": {
+      "AI tried to post an invalid command: merge_navies": 1,
+      "AI tried to post an invalid command: order_assign_command": 4,
+      "AI tried to post an invalid command: unlock_trait_command": 859,
+      "common/scripted_effects/POL_scripted_effects.txt:62: start_resistance 但泽 already has a resistance": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between AFG and IRQ.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between AFG and PER.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between IRQ and AFG.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between IRQ and PER.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between PER and AFG.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between PER and IRQ.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between TUR and AFG.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between TUR and IRQ.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between TUR and PER.": 1,
+      "events/WUW_Germany.txt:20588: retire_character: Character LUX_joseph_bech has already been retired from country LUX": 1
+    }
+  },
+  "full": {
+    "errors": 918,
+    "same_first_46_as_launch": true,
+    "after_launch": 872,
+    "text": 0,
+    "by_message_without_dates": {
+      "AI tried to post an invalid command: merge_navies": 2,
+      "AI tried to post an invalid command: order_assign_command": 3,
+      "AI tried to post an invalid command: unlock_trait_command": 856,
+      "common/scripted_effects/POL_scripted_effects.txt:62: start_resistance 但泽 already has a resistance": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between AFG and IRQ.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between AFG and PER.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between IRQ and AFG.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between IRQ and PER.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between PER and AFG.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between PER and IRQ.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between TUR and AFG.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between TUR and IRQ.": 1,
+      "events/GOE_Persia.txt:2172: diplomatic_relation: The relation(non_aggression_pact) already exists, between TUR and PER.": 1,
+      "events/WUW_Germany.txt:20588: retire_character: Character LUX_joseph_bech has already been retired from country LUX": 1
+    }
+  },
+  "only_in_vanilla": [],
+  "only_in_full": [],
+  "full_to_vanilla": {
+    "events/WUW_Germany.txt:20639": "events/WUW_Germany.txt:20588"
+  }
+}

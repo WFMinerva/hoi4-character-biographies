@@ -1,0 +1,146 @@
+{
+  "base": "6d0bb0afff21612075ec02013816436bdc484583",
+  "game": "1.20.2.1",
+  "commit_game": "0f3f565d9",
+  "migration": {
+    "common/characters/ENG.txt": {
+      "old": 86,
+      "new": 86,
+      "sha256": "bf252577c131e27634aead8d52e6bdc61cba43ec954f017bebd906c4514350e9"
+    },
+    "common/characters/KUR.txt": {
+      "old": 11,
+      "new": 11,
+      "sha256": "e0ea5e2263a38a33442294676eb92411eb2a18ca1edee3833ecc5d864cbf9ffc"
+    },
+    "common/characters/ROM.txt": {
+      "old": 60,
+      "new": 59,
+      "sha256": "9b78134e822c71b42d6e158b2da6be57243faa48ac354d517f4e2422500a7357"
+    },
+    "common/decisions/formable_nation_decisions.txt": {
+      "old": 2,
+      "new": 2,
+      "sha256": "d100fdd59ed885b266cb9bb2b24b45c8622036fdb059cfff8bd5ce523fde98e0"
+    },
+    "common/decisions/GER.txt": {
+      "old": 2,
+      "new": 2,
+      "sha256": "48038380ed566eafcac5f76d33930109fea36dd27842f7795fff19823c207a1e"
+    },
+    "common/decisions/ROM.txt": {
+      "old": 1,
+      "new": 1,
+      "sha256": "d6865a5467d33925f09882cef94def6b3c0ee11adcb808cefe212621c630d6c6"
+    },
+    "common/national_focus/czechoslovakia_mu.txt": {
+      "old": 2,
+      "new": 2,
+      "sha256": "81488beb28c2c19cc9160dc4851bab1b9aed5ae1573c237e766c17af7e739e74"
+    },
+    "common/national_focus/germany.txt": {
+      "old": 10,
+      "new": 10,
+      "sha256": "6125a753b140b43c4cd3a0675fd71731c52f42fa660c467832cc46b0e72fc022"
+    },
+    "common/national_focus/india_goe.txt": {
+      "old": 16,
+      "new": 16,
+      "sha256": "fb43dfcd9b56ec3652e32aaa8292f67832f635a884260fd57a79a228b2077ab7"
+    },
+    "common/national_focus/iraq.txt": {
+      "old": 6,
+      "new": 6,
+      "sha256": "db386e66834c72e81aa6ecdba3d98987ada2dccf66a344262b9c36be5159429e"
+    },
+    "common/national_focus/manchukuo.txt": {
+      "old": 2,
+      "new": 2,
+      "sha256": "88f9140685273155ce8c1d8c74c01f4e4396bf265a4a8b77c02066ac171c719c"
+    },
+    "common/national_focus/manchukuo_TSR.txt": {
+      "old": 9,
+      "new": 9,
+      "sha256": "101614f041978646b82b12976d636a438065f1b19ed442d2427c0f6fcf92eb7c"
+    },
+    "common/national_focus/romania_ttbe.txt": {
+      "old": 4,
+      "new": 4,
+      "sha256": "e80da2fc47061ce2cfe5be693d73bce5941d53861a6a01771f344fddfc9296aa"
+    },
+    "common/scripted_effects/ITA_scripted_effects.txt": {
+      "old": 7,
+      "new": 7,
+      "sha256": "6fafd04d347b4178d1164ff7f116a2dfa1929c7bbd5eb67fb52ea86a58fe8007"
+    },
+    "events/Germany.txt": {
+      "old": 15,
+      "new": 15,
+      "sha256": "0b65a5b21138097d8753be44ee38e28d2aa203a2bc2f5da96fcbdf5d6ad15417"
+    },
+    "events/TTBE_Romania.txt": {
+      "old": 12,
+      "new": 12,
+      "sha256": "6c2898fd2795bbf523ce550952abc98c87e16d24bd7f93767a36a16c797ad6da"
+    },
+    "events/WUW_Hungary.txt": {
+      "old": 12,
+      "new": 12,
+      "sha256": "b93f5e0168bfa511808c3482f411939c95113efb280af618d36674c484ca7e27"
+    }
+  },
+  "protected": {
+    "EGY": [
+      "CBIO_EGY_muhammad_naguib_desc",
+      "CBIO_EGY_ahmed_husayn_desc",
+      "CBIO_EGY_farouk_muhammad_ali_desc",
+      "CBIO_EGY_hosni_al_arabi_desc"
+    ],
+    "ISR": [
+      "CBIO_ISR_itzhak_gaster_desc",
+      "CBIO_ISR_rudolf_szabo_desc",
+      "CBIO_ISR_shmuel_mikunis_desc"
+    ],
+    "JOR": [
+      "CBIO_JOR_hashim_kheir_desc",
+      "CBIO_JOR_saeed_ahmadi_desc",
+      "CBIO_JOR_fu_ad_nassar_desc"
+    ],
+    "LEB": [
+      "CBIO_LEB_melick_yarad_desc",
+      "CBIO_LEB_rami_sarraff_desc"
+    ],
+    "LIB": [
+      "CBIO_LIB_edwin_barclay_desc"
+    ],
+    "PAL": [
+      "CBIO_PAL_ahmed_hilmi_pasha_desc",
+      "CBIO_PAL_amin_al_husseini_desc",
+      "CBIO_PAL_bulus_farah_desc"
+    ],
+    "SYR": [
+      "CBIO_SYR_antun_saadeh_desc",
+      "CBIO_SYR_khalid_bakdash_desc"
+    ]
+  },
+  "artifacts": {
+    "lite": {
+      "item": "3736859636",
+      "zip_sha256": "e2b7de3dd51650de8dd224e738b4a77d77e2692e3d6cc9457a14920ce12f8f78",
+      "archive_files": 265,
+      "preview_sha256": "90b7060f8298adeb9ac5e6b68d6c3ebea52e5aaf2f5810f4322ee2889ccea7e2",
+      "vdf_sha256": "c6d555e235be15c2bbeeccfabf89ec4c235e51868c1290f9ea72170f4334cd75",
+      "workshop_files": 264,
+      "workshop_tree_sha256": "085947baab9fa658bad6443554afcbb44b1c3ec69f078cca5cab02533a5a702b"
+    },
+    "full": {
+      "item": "3762643540",
+      "zip_sha256": "ae51060b33dcc0f9e9444212d2ec92cd592e9fdb43a495210e9028bffeb9709b",
+      "archive_files": 434,
+      "preview_sha256": "89656d612a6ef4cf87b3332ac46da2fa34886ae351bd959620cbe464904b4f72",
+      "vdf_sha256": "dd7f71a338864cadc18c3bb73a6a920c57357f96427ff4011ec2ed89b25753bb",
+      "workshop_files": 433,
+      "workshop_tree_sha256": "20a4756a45d91a9e384063ea80a4d8505d7017644e49406252d95409c50c84a3"
+    }
+  }
+}

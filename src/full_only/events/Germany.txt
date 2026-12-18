@@ -11439,6 +11439,12 @@ country_event = {
 			target = CZE
 			generator = CZE.sudetenland_states_for_wargoal
 		}
+
+		hidden_effect = {
+			add_to_variable = {
+				GER_hitlers_blunders_variable = 1
+			}
+		}
 	}
 }
 

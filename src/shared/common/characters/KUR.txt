@@ -46,7 +46,7 @@ characters={
 
 		portraits = {
 			civilian = {
-				large = GFX_portrait_kur_ihsan_nuri
+				large = GFX_portrait_Ihsan_Nuri_Pasa
 			}
 		}
 

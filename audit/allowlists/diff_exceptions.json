@@ -1,5 +1,200 @@
 {
   "schema_version": 1,
-  "instructions": "默认脚本 diff 只允许小传赋值。非小传差异需逐项登记。v130g 到 test23 的一次性 SHA-256 迁移和空白例外见 Git 提交 da3cfb8；现已纳入基准。",
-  "exceptions": []
+  "instructions": "本次一次性例外只覆盖 v130h 至 v130i，经新基准接纳后归档清空。每个文件绑定旧、新和原版哈希，姓名按人物实例单列。",
+  "base_commit": "6d0bb0afff21612075ec02013816436bdc484583",
+  "game_version": "1.20.2.1",
+  "exceptions": [
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/shared/common/characters/ENG.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^68a85de8b6a7e0129971989b5b58ad34273328e0e5909984a7f3955e3d0923d2 -> bf252577c131e27634aead8d52e6bdc61cba43ec954f017bebd906c4514350e9$"
+      ],
+      "vanilla_sha256": "202fe13df76ed430b58ea4ba7ec26712770dd6f7ad72321d20c52ee59f2b8907"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/shared/common/characters/KUR.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^462adb6f6a1e6ddcf5cf413749663ce3f1610d6c5f55d7da40255aadd836fab7 -> e0ea5e2263a38a33442294676eb92411eb2a18ca1edee3833ecc5d864cbf9ffc$"
+      ],
+      "vanilla_sha256": "545a53c78422106c6627f38865e866962689a597a99da5058b16236f886925fa"
+    },
+    {
+      "operation": "name_change",
+      "path": "src/shared/common/characters/ROM.txt",
+      "address": [
+        [
+          "characters",
+          0
+        ],
+        [
+          "ROM_carol_ii",
+          0
+        ]
+      ],
+      "old_names": [
+        "\"Carol II\""
+      ],
+      "new_names": [
+        "ROM_carol_ii"
+      ],
+      "approved_by_user": true,
+      "reason": "跟随 1.20.2.1 原版简中姓名键，撤下旧英文直写姓名"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/shared/common/characters/ROM.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传，撤下新版停用的克利内斯库 DLC 领袖引用",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^0df7d893f3d4adb5b41c48a0060ffc00ee79b41cfdfb7ca99acbb10f914a1f11 -> 9b78134e822c71b42d6e158b2da6be57243faa48ac354d517f4e2422500a7357$"
+      ],
+      "vanilla_sha256": "e40d0922033b6fe33ff5debfe62e1cd3a1fe71ee706b355693b8fed3a70dd3b7"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/decisions/formable_nation_decisions.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^154620a2e6add0e7b4076ac6012e567b49c6a6142d49d531bcdac6c130f8c3b2 -> d100fdd59ed885b266cb9bb2b24b45c8622036fdb059cfff8bd5ce523fde98e0$"
+      ],
+      "vanilla_sha256": "f07c99da6b32ff2c5f4e5675bf6af7dfe4a6348336c806d8b1fe41da0f1ca7b9"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/decisions/GER.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^9dd8da3163ba3fb3b28e81bd05e1094f21b70d486d7bc90932d385eeedc996be -> 48038380ed566eafcac5f76d33930109fea36dd27842f7795fff19823c207a1e$"
+      ],
+      "vanilla_sha256": "c756f9aceb2c5aaafaed51424ec5d057d66cec5bb586de1437fba4c6100c716a"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/decisions/ROM.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^5ef9ca7957310247151a6f77a5186851a340f2b74632b27e4b4516b80001d7e2 -> d6865a5467d33925f09882cef94def6b3c0ee11adcb808cefe212621c630d6c6$"
+      ],
+      "vanilla_sha256": "d3613926ecdd06bb39a6fe35243ae82822f3cb0b262c835e4e29f675a5fcb2de"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/czechoslovakia_mu.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^110c82a7f2c1fdd0be5669ad56d29f59e846a9f84df2bdfb7b3ddae231ceb01b -> 81488beb28c2c19cc9160dc4851bab1b9aed5ae1573c237e766c17af7e739e74$"
+      ],
+      "vanilla_sha256": "fad3f682a22715cfb7b641cd7d58a7ae500285db6725c447996a6c233fb2a0cd"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/germany.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^b1daab3e0cd3271f494c0a8762a1fef27db955251ecd6840df6b7f680adb8e52 -> 6125a753b140b43c4cd3a0675fd71731c52f42fa660c467832cc46b0e72fc022$"
+      ],
+      "vanilla_sha256": "1235fc09c10835ebca2be339676e3bde7eb0b95f1aec910495232977abb27e0b"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/india_goe.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^f8de3dbdfc7bf56093db964394ccf71a5e9d293934e49c75ea6c6b75e5cb50ec -> fb43dfcd9b56ec3652e32aaa8292f67832f635a884260fd57a79a228b2077ab7$"
+      ],
+      "vanilla_sha256": "e6eceef7da7fdceb84f3290bdc6d2c667c0476bff59e211f13977109ee447ca2"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/iraq.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^dbe394e995e15c783f703da282ea5b4770a8544b672661a79ebc24d27a51d48d -> db386e66834c72e81aa6ecdba3d98987ada2dccf66a344262b9c36be5159429e$"
+      ],
+      "vanilla_sha256": "33e2d7dc8b120d6ff275f432f140b87fb356853c7262da69e94bcc554bf1e3b8"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/manchukuo.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^0c8deb0f7f5c39408bffecb8d3d99db5005b079526bfa552450092b9e3651e41 -> 88f9140685273155ce8c1d8c74c01f4e4396bf265a4a8b77c02066ac171c719c$"
+      ],
+      "vanilla_sha256": "9faae2ea27ac10459b7efc8561d9cfefd79401d7e300bff1eee3bf6398a61d37"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/manchukuo_TSR.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^9a7626d2451748155bc5d6ee178f942ea2ca9d426580a31ed88cca888e0ba2fe -> 101614f041978646b82b12976d636a438065f1b19ed442d2427c0f6fcf92eb7c$"
+      ],
+      "vanilla_sha256": "0052d7e1ad35452c16e49de0732a973c8acaf71d3e0d3bd0807eea173a4f3c96"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/national_focus/romania_ttbe.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^8b4872d9126603a478ec25e55d8a26e3fa26dd1a8ad65467b42d816040d827a9 -> e80da2fc47061ce2cfe5be693d73bce5941d53861a6a01771f344fddfc9296aa$"
+      ],
+      "vanilla_sha256": "521436f0a3fdfb48f8972ff7297723e679e807b93682e464334321e52294c472"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/common/scripted_effects/ITA_scripted_effects.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^1be81528073bb4082aadf537aa06b95291c0a7668230a39304831ac3020dd004 -> 6fafd04d347b4178d1164ff7f116a2dfa1929c7bbd5eb67fb52ea86a58fe8007$"
+      ],
+      "vanilla_sha256": "daaab5d1e4a07db35021c2096e94006b12bfb43fbfa9d2c7ef38c793f1c76df7"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/events/Germany.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^8258a3b2bc13262c5c4660392f636370537012055c80f10b7bb00cd954fd8468 -> 0b65a5b21138097d8753be44ee38e28d2aa203a2bc2f5da96fcbdf5d6ad15417$"
+      ],
+      "vanilla_sha256": "053aa3e91e34e73aaae8978913a1338b484057b0651cc11de900d327c68192c1"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/events/TTBE_Romania.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^8002eb1387021e6f8e34eb655ee2cbcd2d2cdb3433280f586dd36431c1c15e61 -> 6c2898fd2795bbf523ce550952abc98c87e16d24bd7f93767a36a16c797ad6da$"
+      ],
+      "vanilla_sha256": "d47039bab19c539b28378d27c24bc5f41f65765b1255730a44822d7fa9738980"
+    },
+    {
+      "operation": "vanilla_rebase",
+      "path": "src/full_only/events/WUW_Hungary.txt",
+      "reason": "按机主要求同步 1.20.2.1 原版，逐身份保留有效小传",
+      "approved_by_user": true,
+      "allowed_regex": [
+        "^92f53aec937c5219f0b85f491623b83325266f763ad442e31ca4f55b283c33fa -> b93f5e0168bfa511808c3482f411939c95113efb280af618d36674c484ca7e27$"
+      ],
+      "vanilla_sha256": "cb5d6d5f02e1b833d163d0323762e27ddf1a56516c01c85fad04f6fd7b04063f"
+    }
+  ]
 }
