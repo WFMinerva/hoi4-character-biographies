@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline": "v130i-stable",
+  "baseline": "v2.0-stable",
   "rules": [
     {
       "id": "project_pure_bio",
@@ -30,12 +30,12 @@
     {
       "id": "edition_scope",
       "status": "confirmed",
-      "decision": "完整版聚焦动态显示覆盖；兼容版不为运行时人物覆盖原版国策、事件、决议和国家历史。"
+      "decision": "v2.0 合一版沿用原兼容版物品，独立路径，标准默认，扩展和停止脚本写入手选。旧全量版 v130i 保留原文件并停止更新。"
     },
     {
       "id": "editions_mutually_exclusive",
       "status": "confirmed",
-      "decision": "完整版和兼容版不能同时启用。"
+      "decision": "合一版、旧兼容版与旧全量版在同一播放集只能启用一份。"
     },
     {
       "id": "gui_tooltip_route",

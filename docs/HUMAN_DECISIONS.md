@@ -10,8 +10,8 @@
 2. 默认测试1936和1939剧本。 <!-- ledger:rule:scenarios status=confirmed -->
 3. C类非领袖原则上不写；科学家默认不写。 <!-- ledger:rule:class_c_nonleader status=confirmed --><!-- ledger:rule:scientists status=confirmed -->
 4. AI或外部写手正文必须经人工审核后才能入包。 <!-- ledger:rule:ai_text_review status=confirmed -->
-5. 完整版聚焦动态显示覆盖；兼容版不为运行时人物覆盖原版国策、事件、决议和国家历史。 <!-- ledger:rule:edition_scope status=confirmed -->
-6. 完整版和兼容版不能同时启用。 <!-- ledger:rule:editions_mutually_exclusive status=confirmed -->
+5. v2.0 合一版沿用原兼容版物品，独立路径，标准默认，扩展和停止脚本写入手选。旧全量版 v130i 保留原文件并停止更新。 <!-- ledger:rule:edition_scope status=confirmed -->
+6. 合一版、旧兼容版与旧全量版在同一播放集只能启用一份。 <!-- ledger:rule:editions_mutually_exclusive status=confirmed -->
 7. 统一GUI Tooltip方案已终止，不再作为主线。 <!-- ledger:rule:gui_tooltip_route status=closed -->
 8. 正文超过500字符不视为问题，`check_text_quality`的超字数警告仅提示、不需要精简或整改。 <!-- ledger:rule:long_bio_warning status=confirmed -->
 

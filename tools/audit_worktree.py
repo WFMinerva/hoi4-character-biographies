@@ -15,6 +15,7 @@ checks=[
  ('check_snapshot.py',[]),
  ('check_script_structure.py',[]),
  ('check_desc_semantics.py',[]),
+ ('check_unified.py',(['--skip-vanilla'] if args.skip_vanilla else [])),
  ('check_diff_whitelist.py',(['--base',args.base] if args.base else [])),
 ]
 if not args.skip_vanilla:

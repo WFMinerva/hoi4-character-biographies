@@ -1,0 +1,190 @@
+on_actions = {
+ on_startup = { effect = {
+if = { limit = { OR = { AND = { has_start_date > 1935.12.31 has_start_date < 1936.1.2 date > 1935.12.31 date < 1936.1.2 } AND = { has_start_date > 1939.8.13 has_start_date < 1939.8.15 date > 1939.8.13 date < 1939.8.15 } } }
+EGY = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = EGY_muhammad_naguib }
+if = { limit = { tag = EGY original_tag = EGY has_country_leader = { name = "Muhammad Naguib" ruling_only = no } NOT = { has_country_leader = { name = "Muhammad Naguib CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = EGY_muhammad_naguib owner = { tag = EGY original_tag = EGY } has_ideology = liberalism } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = EGY_muhammad_naguib } } } has_government = neutrality NOT = { has_country_leader = { name = "Muhammad Naguib" ruling_only = yes } } }
+set_country_leader_description = { ideology = democratic desc = "CBIO_EGY_muhammad_naguib_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = EGY_ahmed_husayn }
+if = { limit = { tag = EGY original_tag = EGY has_country_leader = { name = "Ahmed Husayn" ruling_only = no } NOT = { has_country_leader = { name = "Ahmed Husayn CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = EGY_ahmed_husayn owner = { tag = EGY original_tag = EGY } has_ideology = fascism_ideology } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = EGY_ahmed_husayn } } } has_government = neutrality NOT = { has_country_leader = { name = "Ahmed Husayn" ruling_only = yes } } }
+set_country_leader_description = { ideology = fascism desc = "CBIO_EGY_ahmed_husayn_desc" }
+}
+}
+}
+if = { limit = { OR = { has_game_rule = { rule = cbx45_mode option = CHECKED } has_game_rule = { rule = cbx45_mode option = SERVING } } }
+if = { limit = { has_character = EGY_farouk_muhammad_ali }
+if = { limit = { tag = EGY original_tag = EGY has_country_leader = { name = "Farouk Muhammad Ali" ruling_only = no } NOT = { has_country_leader = { name = "Farouk Muhammad Ali CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = EGY_farouk_muhammad_ali owner = { tag = EGY original_tag = EGY } has_ideology = despotism } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = EGY_farouk_muhammad_ali } } } has_government = neutrality has_country_leader = { name = "Farouk Muhammad Ali" ruling_only = yes } has_country_leader_ideology = despotism }
+set_country_leader_description = { desc = "CBIO_EGY_farouk_muhammad_ali_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = EGY_hosni_alarabi }
+if = { limit = { tag = EGY original_tag = EGY has_country_leader = { name = "Hosni al-Arabi" ruling_only = no } NOT = { has_country_leader = { name = "Hosni al-Arabi CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = EGY_hosni_alarabi owner = { tag = EGY original_tag = EGY } has_ideology = leninism } NOT = { any_character = { has_ideology_group = communism NOT = { is_character = EGY_hosni_alarabi } } } has_government = neutrality NOT = { has_country_leader = { name = "Hosni al-Arabi" ruling_only = yes } } }
+set_country_leader_description = { ideology = communism desc = "CBIO_EGY_hosni_al_arabi_desc" }
+}
+}
+}
+}
+}
+ISR = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = ISR_itzhak_gaster }
+if = { limit = { tag = ISR original_tag = ISR has_country_leader = { name = "Itzhak Gaster" ruling_only = no } NOT = { has_country_leader = { name = "Itzhak Gaster CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = ISR_itzhak_gaster owner = { tag = ISR original_tag = ISR } has_ideology = fascism_ideology } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = ISR_itzhak_gaster } } } has_government = democratic NOT = { has_country_leader = { name = "Itzhak Gaster" ruling_only = yes } } }
+set_country_leader_description = { ideology = fascism desc = "CBIO_ISR_itzhak_gaster_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = ISR_rudolf_szabó }
+if = { limit = { tag = ISR original_tag = ISR has_country_leader = { name = "Rudolf Szabó" ruling_only = no } NOT = { has_country_leader = { name = "Rudolf Szabó CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = ISR_rudolf_szabó owner = { tag = ISR original_tag = ISR } has_ideology = despotism } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = ISR_rudolf_szabó } } } has_government = democratic NOT = { has_country_leader = { name = "Rudolf Szabó" ruling_only = yes } } }
+set_country_leader_description = { ideology = neutrality desc = "CBIO_ISR_rudolf_szabo_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = ISR_shmuel_mikunis }
+if = { limit = { tag = ISR original_tag = ISR has_country_leader = { name = "Shmuel Mikunis" ruling_only = no } NOT = { has_country_leader = { name = "Shmuel Mikunis CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = ISR_shmuel_mikunis owner = { tag = ISR original_tag = ISR } has_ideology = leninism } NOT = { any_character = { has_ideology_group = communism NOT = { is_character = ISR_shmuel_mikunis } } } has_government = democratic NOT = { has_country_leader = { name = "Shmuel Mikunis" ruling_only = yes } } }
+set_country_leader_description = { ideology = communism desc = "CBIO_ISR_shmuel_mikunis_desc" }
+}
+}
+}
+}
+}
+JOR = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = JOR_hashim_kheir }
+if = { limit = { tag = JOR original_tag = JOR has_country_leader = { name = "Hashim Kheir" ruling_only = no } NOT = { has_country_leader = { name = "Hashim Kheir CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = JOR_hashim_kheir owner = { tag = JOR original_tag = JOR } has_ideology = conservatism } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = JOR_hashim_kheir } } } has_government = neutrality NOT = { has_country_leader = { name = "Hashim Kheir" ruling_only = yes } } }
+set_country_leader_description = { ideology = democratic desc = "CBIO_JOR_hashim_kheir_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = JOR_saeed_ahmadi }
+if = { limit = { tag = JOR original_tag = JOR has_country_leader = { name = "Saeed Ahmadi" ruling_only = no } NOT = { has_country_leader = { name = "Saeed Ahmadi CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = JOR_saeed_ahmadi owner = { tag = JOR original_tag = JOR } has_ideology = fascism_ideology } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = JOR_saeed_ahmadi } } } has_government = neutrality NOT = { has_country_leader = { name = "Saeed Ahmadi" ruling_only = yes } } }
+set_country_leader_description = { ideology = fascism desc = "CBIO_JOR_saeed_ahmadi_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = JOR_fuad_nassar }
+if = { limit = { tag = JOR original_tag = JOR has_country_leader = { name = "Fu'ad Nassar" ruling_only = no } NOT = { has_country_leader = { name = "Fu'ad Nassar CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = JOR_fuad_nassar owner = { tag = JOR original_tag = JOR } has_ideology = leninism } NOT = { any_character = { has_ideology_group = communism NOT = { is_character = JOR_fuad_nassar } } } has_government = neutrality NOT = { has_country_leader = { name = "Fu'ad Nassar" ruling_only = yes } } }
+set_country_leader_description = { ideology = communism desc = "CBIO_JOR_fu_ad_nassar_desc" }
+}
+}
+}
+}
+}
+LEB = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = LEB_melick_yarad }
+if = { limit = { tag = LEB original_tag = LEB has_country_leader = { name = "Melick Yarad" ruling_only = no } NOT = { has_country_leader = { name = "Melick Yarad CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = LEB_melick_yarad owner = { tag = LEB original_tag = LEB } has_ideology = despotism } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = LEB_melick_yarad } } } has_government = democratic NOT = { has_country_leader = { name = "Melick Yarad" ruling_only = yes } } }
+set_country_leader_description = { ideology = neutrality desc = "CBIO_LEB_melick_yarad_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = LEB_rami_sarraff }
+if = { limit = { tag = LEB original_tag = LEB has_country_leader = { name = "Rami Sarraff" ruling_only = no } NOT = { has_country_leader = { name = "Rami Sarraff CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = LEB_rami_sarraff owner = { tag = LEB original_tag = LEB } has_ideology = leninism } NOT = { any_character = { has_ideology_group = communism NOT = { is_character = LEB_rami_sarraff } } } has_government = democratic NOT = { has_country_leader = { name = "Rami Sarraff" ruling_only = yes } } }
+set_country_leader_description = { ideology = communism desc = "CBIO_LEB_rami_sarraff_desc" }
+}
+}
+}
+}
+}
+LIB = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { OR = { has_game_rule = { rule = cbx45_mode option = CHECKED } has_game_rule = { rule = cbx45_mode option = SERVING } } }
+if = { limit = { has_character = LIB_edwin_barclay }
+if = { limit = { tag = LIB original_tag = LIB has_country_leader = { name = "Edwin Barclay" ruling_only = no } NOT = { has_country_leader = { name = "Edwin Barclay CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = LIB_edwin_barclay owner = { tag = LIB original_tag = LIB } has_ideology = conservatism } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = LIB_edwin_barclay } } } has_government = democratic has_country_leader = { name = "Edwin Barclay" ruling_only = yes } has_country_leader_ideology = conservatism }
+set_country_leader_description = { desc = "CBIO_LIB_edwin_barclay_desc" }
+}
+}
+}
+}
+}
+PAL = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = PAL_ahmed_hilmi_pasha }
+if = { limit = { tag = PAL original_tag = PAL has_country_leader = { name = "Ahmed Hilmi Pasha" ruling_only = no } NOT = { has_country_leader = { name = "Ahmed Hilmi Pasha CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = PAL_ahmed_hilmi_pasha owner = { tag = PAL original_tag = PAL } has_ideology = liberalism } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = PAL_ahmed_hilmi_pasha } } } has_government = neutrality NOT = { has_country_leader = { name = "Ahmed Hilmi Pasha" ruling_only = yes } } }
+set_country_leader_description = { ideology = democratic desc = "CBIO_PAL_ahmed_hilmi_pasha_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { NOT = { has_dlc = "Graveyard of Empires" } }
+if = { limit = { has_character = PAL_amin_alhusseini }
+if = { limit = { tag = PAL original_tag = PAL has_country_leader = { name = "Amin al-Husseini" ruling_only = no } NOT = { has_country_leader = { name = "Amin al-Husseini CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = PAL_amin_alhusseini owner = { tag = PAL original_tag = PAL } has_ideology = fascism_ideology } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = PAL_amin_alhusseini } } } has_government = neutrality NOT = { has_country_leader = { name = "Amin al-Husseini" ruling_only = yes } } }
+set_country_leader_description = { ideology = fascism desc = "CBIO_PAL_amin_al_husseini_desc" }
+}
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = PAL_bulus_farah }
+if = { limit = { tag = PAL original_tag = PAL has_country_leader = { name = "Bulus Farah" ruling_only = no } NOT = { has_country_leader = { name = "Bulus Farah CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = PAL_bulus_farah owner = { tag = PAL original_tag = PAL } has_ideology = leninism } NOT = { any_character = { has_ideology_group = communism NOT = { is_character = PAL_bulus_farah } } } has_government = neutrality NOT = { has_country_leader = { name = "Bulus Farah" ruling_only = yes } } }
+set_country_leader_description = { ideology = communism desc = "CBIO_PAL_bulus_farah_desc" }
+}
+}
+}
+}
+}
+SYR = {
+if = { limit = { NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = SYR_antun_saadeh }
+if = { limit = { tag = SYR original_tag = SYR has_country_leader = { name = "Antun Saadeh" ruling_only = no } NOT = { has_country_leader = { name = "Antun Saadeh CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = SYR_antun_saadeh owner = { tag = SYR original_tag = SYR } has_ideology = fascism_ideology } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = SYR_antun_saadeh } } } has_government = democratic NOT = { has_country_leader = { name = "Antun Saadeh" ruling_only = yes } } }
+set_country_leader_description = { ideology = fascism desc = "CBIO_SYR_antun_saadeh_desc" }
+}
+}
+}
+if = { limit = { has_game_rule = { rule = cbx45_mode option = CHECKED } }
+if = { limit = { has_character = SYR_khalid_bakdash }
+if = { limit = { tag = SYR original_tag = SYR has_country_leader = { name = "Khalid Bakdash" ruling_only = no } NOT = { has_country_leader = { name = "Khalid Bakdash CBX158_NEGATIVE" ruling_only = no } } any_character = { is_character = SYR_khalid_bakdash owner = { tag = SYR original_tag = SYR } has_ideology = leninism } NOT = { any_character = { has_ideology_group = communism NOT = { is_character = SYR_khalid_bakdash } } } has_government = democratic NOT = { has_country_leader = { name = "Khalid Bakdash" ruling_only = yes } } }
+set_country_leader_description = { ideology = communism desc = "CBIO_SYR_khalid_bakdash_desc" }
+}
+}
+}
+}
+}
+}
+} }
+}

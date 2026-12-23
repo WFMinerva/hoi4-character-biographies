@@ -30,25 +30,13 @@ The goal is not to rewrite history, but to provide additional context while pres
 
 ---
 
-## Editions
+## One package for new campaigns
 
-The project provides different editions according to player requirements.
+Version 2.0 brings three choices to the custom game rules. Standard adds biographies to officers and identified rulers. Extended also prepares biographies for selected opposition leaders. The third option stops scripted additions. Advisor text and descriptions already in a save may still appear.
 
-### Compatibility Edition
+Get v2.0 from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) or the [ZIP release](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.0-stable). The [legacy Full item](https://steamcommunity.com/sharedfiles/filedetails/?id=3762643540) keeps its existing files for ongoing campaigns. Enable only one package per playset. Some leadership changes covered by the Full edition can still lack biographies in Extended.
 
-A lighter version focused on:
-
-- Better compatibility with other mods
-- Minimal changes to original game files
-- Stable long-term maintenance
-
-### Full Edition
-
-A broader coverage version focused on:
-
-- More complete character coverage
-- Wider historical restoration
-- Maximum immersion for vanilla campaigns
+Existing saves use the internal name `china_bio_lite_v130i`. You may still see it in the launcher with version 2.0. Keep local copies and the Workshop subscription in separate playsets.
 
 ---
 
@@ -80,12 +68,7 @@ Important historical figures are checked carefully before inclusion.
 
 ## Compatibility
 
-Designed primarily for:
-
-- Hearts of Iron IV 1.19.x
-- Vanilla-focused gameplay
-
-The mod is tested in-game before stable releases.
+Version 2.0 targets Hearts of Iron IV 1.20.2.1 and Simplified Chinese. Back up old saves before testing an update. The mod uses separate file paths. Mods that write descriptions for the same characters can still replace each other's text.
 
 ---
 
@@ -121,13 +104,19 @@ Other Hearts of Iron IV projects:
 
 ### 快速上手
 
+合一版的发行范围、限制和验收记录见[转正任务卡](workbench/cards/005_合一发行准备.md)。稳定基准仍以本仓基准卡为准。
+
 ```powershell
 git clone https://github.com/WFMinerva/hoi4-character-biographies.git
 cd hoi4-character-biographies
-# 日常维护：先跑审计留底
+# 配好原版参考后，在含合一源码的工作树中执行
+python tools/self_test.py
 python tools/audit_all.py
+python tools/build_release.py --version v2.0
+python tools/verify_build.py --version v2.0
 ```
 
+- 工具使用 Python 3.12 或更新版本。本次发行使用 Windows Python 3.14。不同压缩库可能产出不同 ZIP。显式验包核对 98 件的内容，无参 `python tools/verify_build.py` 另核[正式清单](audit/baselines/unified_manifest.json)和 ZIP 摘要。核发行原件请比对[基准卡](docs/CURRENT_BASELINE.md)中的 SHA-256，不要用重建清单覆盖发行记录。
 - 涉及 `src/full_only/` 改动前，先按 [`reference/README.md`](./reference/README.md) 配置本机 HOI4 原版参考（`reference/vanilla_path.json`）。
 - 发布构建与工坊上传纪律见 [`docs/RELEASE_CHECKLIST.md`](./docs/RELEASE_CHECKLIST.md) 与 [`docs/WORKSHOP_UPLOAD.md`](./docs/WORKSHOP_UPLOAD.md)。
 
@@ -137,7 +126,8 @@ python tools/audit_all.py
 | --- | --- |
 | `src/shared/` | 两版本共同 MOD 源码（兼容版=`shared`） |
 | `src/full_only/` | 完整版动态路径覆盖（完整版=`shared+full_only`） |
-| `packaging/` | 两版本包元数据（descriptor/outer.mod） |
+| `src/unified/` | 合一版新增或替换内容，清单逐文件指定与 shared 复用的内容 |
+| `packaging/` | 合一版读取 unified 下的两份注册文件。lite 和 full 留作旧版复核 |
 | `tools/` | 审计/构建/校验脚本（先读 `tools/AGENTS.md`） |
 | `audit/` | 机器底库、基线 manifest、例外登记、报告 |
 | `workbench/` | 人工工作台：待审/审定正文、裁定台账、对账底账、任务卡 |

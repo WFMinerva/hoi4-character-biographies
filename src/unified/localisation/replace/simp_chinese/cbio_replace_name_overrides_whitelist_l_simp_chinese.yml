@@ -1,0 +1,47 @@
+﻿l_simp_chinese:
+
+ # v129e: restore English/original names for unverified non-biography warlord characters
+
+ # v130c3: restore English/original names for URG/COL characters without approved biographies
+
+ # v130c4: SHX placeholder characters without biographies; restore English/original names
+ SHX_cheng_zhao:0 "Cheng Zhao"
+ SHX_huang_peng:0 "Huang Peng"
+ SHX_kong_fang:0 "Kong Fang"
+ SHX_liao_ting:0 "Liao Ting"
+ SHX_luo_zhao:0 "Luo Zhao"
+ SHX_ma_tian:0 "Ma Tian"
+ SHX_min_lan_tung_tin:0 "Min Lang Tung Tin"
+ SHX_peng_dong:0 "Peng Dong"
+ SHX_qu_yangke:0 "Qu Yangke"
+ SHX_sun_li:0 "Sun Li"
+ SHX_tan_fang:0 "Tan Fang"
+ SHX_wang_li_sun:0 "Wang Li Sun"
+ SHX_yang_lu:0 "Yang Lü"
+ SHX_zhang_shen:0 "Zhang Shen"
+ SHX_zhu_ting:0 "Zhu Ting"
+
+ # v130c5: MEN static placeholder characters without biographies; restore English/original names
+ MEN_sonin_xiangying:0 "Sonin Xiangying"
+ MEN_zhao_zhanshan:0 "Zhao Zhanshan"
+ MEN_songgotu_shangzhi:0 "Songgotu Shangzhi"
+ MEN_hesehn_tiemei:0 "Hesehn Tiemei"
+ MEN_guan_xingde:0 "Guan Xingde"
+ MEN_deng_linge:0 "Deng Linge"
+ MEN_hung_zhehuang:0 "Hung Zhehuang"
+ MEN_yonimitsu_kasahara:0 "Yonimitsu Kasahara"
+ MEN_nalan_kang_an:0 "Nalan Kang'an"
+ MEN_songgotu_zhanshan:0 "Songgotu Zhanshan"
+ MEN_megata_toshiro:0 "Megata Toshiro"
+
+ # v130c6: MAN static placeholder characters without biographies; restore English/original names
+ MAN_changlin_linge:0 "Changlin Linge"
+ MAN_hung_zhehuang:0 "Hung Zhehuang"
+ MAN_xian_yuan:0 "Xian Yuan"
+ MAN_deng_linge:0 "Deng Linge"
+ MAN_guan_xingde:0 "Guan Xingde"
+ MAN_yin_zuoqian:0 "Yin Zuoqian"
+ MAN_yonimitsu_kasahara:0 "Yonimitsu Kasahara"
+ MAN_hesehn_tiemei:0 "Hesehn Tiemei"
+ MAN_megata_toshiro:0 "Megata Toshiro"
+ MAN_songgotu_zhanshan:0 "Songgotu Zhanshan"

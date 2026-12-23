@@ -1,0 +1,9 @@
+version="2.0"
+tags={
+    "Historical"
+    "Utilities"
+}
+name="china_bio_lite_v130i"
+supported_version="1.20.*"
+path="mod/china_bio_v2.0"
+picture="thumbnail.png"
