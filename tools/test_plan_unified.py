@@ -23,7 +23,8 @@ def exercise_plan(fx, files, run):
     assert not preview(0)["changes"]
     assert preview(0, "--check-vanilla")["vanilla_checked"]
     with TemporaryDirectory(prefix="cbio_plan_") as tmp:
-        candidate = Path(tmp)
+        # Windows runners may expose TEMP via an 8.3 alias such as RUNNER~1.
+        candidate = Path(tmp).resolve(strict=True)
         args = ("--candidate", str(candidate))
         for rel, data in files.items():
             p = candidate / rel
