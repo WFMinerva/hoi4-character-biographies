@@ -43,6 +43,10 @@ def test_unified(root, run, setup_git_fixture, git):
                 shutil.copyfile(root / row["source"], p)
         setup_git_fixture(fx)
         shutil.copytree(root / "src/unified", fx / "src/unified")
+        for folder in ("unified", "shared", "full_only"):
+            rules = fx / "src" / folder / "AGENTS.md"
+            rules.parent.mkdir(parents=True, exist_ok=True)
+            rules.write_text("fixture rules, not game content\n", encoding="utf-8")
         vanilla = fx / "reference/vanilla"
         name = vanilla / check.VANILLA_NAME_FILE
         name.parent.mkdir(parents=True)
@@ -50,6 +54,8 @@ def test_unified(root, run, setup_git_fixture, git):
         files = check.audit(fx, vanilla=vanilla)
         from test_unified_build import exercise_build
         exercise_build(root, fx, files, expect_cli)
+        from test_plan_unified import exercise_plan
+        exercise_plan(fx, files, run)
         expect_cli("check_unified.py", "--skip-vanilla")
         expect_cli("check_diff_whitelist.py", "--base", "HEAD")
         original = permit.read_bytes()

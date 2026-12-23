@@ -6,6 +6,8 @@
 
 ## 1. 源码与版本模型
 
+主线从 src/unified 与 src/shared 按清单取源，另有缩略图和合一注册，详见[合一技术正本](UNIFIED_MAINTENANCE.md)。下列分包与原版脚本重建办法仅用于历史双包。
+
 - `src/shared/`是两个版本唯一的共同源码。
 - `src/full_only/`只保存完整版为动态人物显示而必须覆盖的原版文件。
 - 兼容版构建：`shared + packaging/lite`。

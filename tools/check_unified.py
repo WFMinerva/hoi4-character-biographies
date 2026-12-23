@@ -50,8 +50,8 @@ def check_path(root: Path, path: Path):
     require(not path.is_symlink() and not path.is_junction(), f"不允许链接 {path}")
 
 
-def load_unified_files(root: Path = ROOT) -> dict[str, bytes]:
-    """Return only the 95 approved game-relative payloads. No descriptors or cover."""
+def approved_entries(root: Path = ROOT):
+    """Read the pinned mapping independently of proposed edits to the source files."""
     root = Path(root).resolve()
     manifest = root / MANIFEST
     check_path(root, manifest)
@@ -62,13 +62,20 @@ def load_unified_files(root: Path = ROOT) -> dict[str, bytes]:
     require(isinstance(entries, dict) and len(entries) == 95, "合一清单应有 95 项")
     canonical = json.dumps(entries, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     require(sha256_bytes(canonical) == MAPPING_SHA256, "合一清单文件、来源或哈希偏离批准包")
+    return entries
+
+
+def load_unified_files(root: Path = ROOT) -> dict[str, bytes]:
+    """Return only the 95 approved game-relative payloads. No descriptors or cover."""
+    root = Path(root).resolve()
+    entries = approved_entries(root)
     wanted = {v["source"] for v in entries.values() if v["source"].startswith("src/unified/")}
     actual = set()
     base = root / "src/unified"
     check_path(root, base)
     for p in base.rglob("*"):
         check_path(root, p)
-        if not p.is_dir() and p != base / "AGENTS.md":
+        if not p.is_dir() and p.relative_to(base).as_posix() != "AGENTS.md":
             actual.add(p.relative_to(root).as_posix())
     require(actual == wanted and len(actual) == 25, f"合一源码缺失或多余 {sorted(actual ^ wanted)}")
     files = {}

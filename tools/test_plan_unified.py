@@ -1,0 +1,46 @@
+"""Disposable cases for the read-only migration preview, called from self_test.py."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from common import sha256_bytes
+from check_unified import MAIN, SEVEN, RULE
+
+
+def exercise_plan(fx, files, run):
+    def snapshot(root: Path):
+        return {p.relative_to(root).as_posix(): (p.stat().st_mtime_ns, sha256_bytes(p.read_bytes()))
+                for p in root.rglob("*") if p.is_file() and ".git" not in p.parts}
+
+    def preview(code, *args):
+        result = run("plan_unified.py", fx, "--json", *args)
+        data = json.loads(result.stdout)
+        if result.returncode != code or data["approval"] is not False:
+            raise AssertionError(result.stdout[:500])
+        return data
+
+    initial = snapshot(fx)
+    assert not preview(0)["changes"]
+    assert preview(0, "--check-vanilla")["vanilla_checked"]
+    with TemporaryDirectory(prefix="cbio_plan_") as tmp:
+        candidate = Path(tmp)
+        args = ("--candidate", str(candidate))
+        for rel, data in files.items():
+            p = candidate / rel
+            p.parent.mkdir(exist_ok=True, parents=True)
+            p.write_bytes(data)
+        assert not preview(0, *args)["changes"]
+        (candidate / MAIN).write_bytes(files[MAIN] + b"# review\n")
+        (candidate / SEVEN).unlink()
+        (candidate / RULE).with_name("future.txt").write_bytes(b"new_rule = { }\n")
+        loc = "localisation/simp_chinese/cbx45_biographies_l_simp_chinese.yml"
+        (candidate / loc).write_bytes(files[loc] + b'\n NEW_KEY:0 "test"\n')
+        before = snapshot(candidate)
+        report = preview(1, *args)
+        assert report["counts"] == {"modified": 2, "removed": 1, "added": 1}
+        assert next(r for r in report["changes"] if r["path"] == loc)["keys"]["added"] == ["NEW_KEY"]
+        assert snapshot(candidate) == before
+        (candidate / "AGENTS.md").write_text("unwanted metadata", encoding="utf-8")
+        assert "超出合一载荷" in preview(2, *args)["error"]
+    assert snapshot(fx) == initial, "迁移预览写入工作树"
+    print("OK  plan_unified.py: 工作副本、候选差异、改词、越界、无写入")

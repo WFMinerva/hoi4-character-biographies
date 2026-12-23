@@ -7,6 +7,7 @@
 | 你要找什么 | 唯一权威 |
 | --- | --- |
 | 稳定版本、发布物、哈希、转正条件 | `docs/CURRENT_BASELINE.md` |
+| 合一版技术正本、发行输入与下版迁移 | [docs/UNIFIED_MAINTENANCE.md](docs/UNIFIED_MAINTENANCE.md) |
 | 人工语义裁定与长期例外 | `docs/HUMAN_DECISIONS.md` + `workbench/decisions/human_decisions.json` |
 | 任务分类与执行流程 | `docs/maintenance/维护与重构标准流程_适配版.md` |
 | 机主交互与只有机主能做的事 | `docs/maintenance/机主开工手册.md` |
@@ -22,6 +23,8 @@
 
 ## 2. 项目定位
 
+主线是一个合一包。原兼容版入口承担维护，旧全量版保留原件供旧档使用。
+
 本项目是纯人物小传MOD。核心功能仅为国家领袖、顾问、陆军将领、海军将领等人物补充悬浮简介。
 
 除非用户明确要求，禁止恢复或加入：地区介绍事件、功德林或接收将领玩法、战争/投降/议和沉浸文本、额外决议、AI或玩法机制修改。默认测试剧本只处理1936和1939。
@@ -32,7 +35,7 @@
 
 - **普通讨论 / 只读检查**：直接处理，不建卡、不落盘、不跑审计。
 - **小型、可逆、范围清楚的变更**：不建卡、不强制独立模型复验；先只读扫描（列出确认事实、推测、涉及文件、最小方案、允许 diff 与所需测试）；验证按实际风险选择（见第 12 节）；展示 diff，机主明确确认后提交。
-- **高风险变更**（命中任一：`src/full_only/`、游戏逻辑或身份语义、史实来源存疑、批量正文、双版本结构、基准卡或人工裁定台账、稳定版转正、发布与工坊上传）：需求门 / 方案门 / 完整验证 / 提交前独立复验**必须执行**；任务卡仅在需要跨对话、跨多步骤推进或确有复杂决策需要持久交接时使用（见 `docs/scaffold/任务卡机制说明.md`）。
+- **高风险变更**（命中任一：旧全量版游戏内容、游戏逻辑或身份语义、史实来源存疑、批量正文、合一脚本、来源映射或发行结构、基准卡或人工裁定台账、稳定版转正、发布与工坊上传）：需求门 / 方案门 / 完整验证 / 提交前独立复验**必须执行**；任务卡仅在需要跨对话、跨多步骤推进或确有复杂决策需要持久交接时使用（见 `docs/scaffold/任务卡机制说明.md`）。
 
 已核实来源且经机主逐字批准的单篇小传或别名维护按小型变更处理，不自动升级高风险；人工批准与内容审计不省。
 
@@ -42,12 +45,13 @@
 
 | 路径 | 用途 | 能不能动 |
 | --- | --- | --- |
-| `src/shared/` | 两版本共同MOD源码 | 受第7/8节约束，改动须过审计；先读`src/shared/AGENTS.md` |
-| `src/full_only/` | 完整版动态路径覆盖 | 高风险，先读`src/full_only/AGENTS.md`和第11节 |
-| `packaging/lite/`、`packaging/full/` | 两版本包元数据（descriptor/outer.mod） | 版本号变更时才动 |
+| `src/unified/` | 合一专用的新增与替换文件 | 先读局部规则。按游戏相对路径逐项取用 |
+| `src/shared/` | 合一复用词表、缩略图和历史双包共同来源 | 先核来源映射与旧版影响 |
+| `src/full_only/` | 历史全量版的动态覆盖 | 合一版不取用。旧版专项见第 11 节 |
+| `packaging/unified/` | 合一包内外注册 | 保留旧档识别名。lite 和 full 目录仅供历史复核 |
 | `tools/` | 审计/构建/校验脚本 | 可维护，先读`tools/AGENTS.md`；默认只读、不得静默改src |
-| `audit/baselines/` | 当前基线manifest与编码基线 | 机器生成，只由`build_release.py --baseline`重建 |
-| `audit/allowlists/` | 非desc差异临时例外登记 | 按第8节流程逐任务登记 |
+| `audit/baselines/` | 合一发行清单及历史双包基准 | 保留原件，不用本地重建结果覆盖稳定记录 |
+| `audit/allowlists/` | 合一载荷来源和脚本精确例外 | 来源由 unified.json 指定，批准按第 8 节办理 |
 | `audit/data/` | 历史机器底库 | 只读参考资料，不得当作确认BUG |
 | `audit/reports/` | 审计报告输出目录 | 工具写入 |
 | `workbench/` | 人工工作台（待审/审定正文、裁定、对账底账） | 日常工作区，见`workbench/README.md`；`workbench/cards/`为高风险任务卡存放区 |
@@ -61,7 +65,7 @@
 | `reference/` | 原版游戏路径配置 | 只改`vanilla_path.json`指向本机安装路径 |
 | `.git/` | Git仓库 | 禁止`reset --hard`/`clean -fd`等破坏性操作 |
 
-进入 `src/shared/`、`src/full_only/`、`tools/` 前，先读各目录下的 `AGENTS.md`。
+接手前读 `src/unified/`、`src/shared/`、`src/full_only/`、`tools/` 各目录的 `AGENTS.md`。三份源码目录根规则不入包。
 
 ## 5. 来源优先级
 
@@ -77,12 +81,9 @@
 
 ## 6. 源码模型
 
-- `src/shared/`：完整版和兼容版共同来源；
-- `src/full_only/`：仅完整版需要的动态人物路径覆盖；
-- `packaging/lite/`、`packaging/full/`：两个版本各自包元数据；
-- 兼容版=`shared`；完整版=`shared + full_only`。
+主线只取 `audit/allowlists/unified.json` 列出的游戏文件，加共享缩略图及合一内外注册。保留独立的简中词表、移植后的开局写入与三档规则。不要整体叠加目录、复制旧版原版覆盖、混入旧人物定义或复制两套完整源码。
 
-禁止维护两套重复的完整源码。禁止把`full_only`整棵复制进兼容版。
+历史兼容版取 shared，历史全量版取 shared 加 full_only。两者沿用各自的旧 packaging 目录。合一变更先查来源，以免改动旧档回退材料。
 
 ## 7. 默认允许的修改
 
@@ -92,7 +93,7 @@
 - 新增或替换人物小传本地化正文；
 - 必要的`idea_token_desc`或`POLITICS_*_DESC`别名；
 - 用户批准的人物姓名显示修正；
-- 为当前游戏版本重建完整版动态路径覆盖，并保持非小传语义与原版一致；
+- 经专项授权复核旧全量版动态覆盖，保持非小传语义与原版一致；
 - 维护审计、构建和报告工具。
 
 ## 8. 默认禁止的修改
@@ -129,9 +130,9 @@
 - 新增`desc`引用必须有对应正文；
 - 正文不要使用物理多行或残留审稿标记。
 
-## 11. 完整版高风险规则
+## 11. 旧全量版专项高风险规则
 
-修改`src/full_only/`前必须：
+修改 `src/full_only/` 的游戏文件前必须：
 
 1. 配置`reference/vanilla_path.json`或环境变量`HOI4_VANILLA_PATH`；
 2. 与当前原版参考文件比对；
@@ -144,13 +145,7 @@ EGY、ISR、JOR、LEB、LIB、PAL、SYR七个`history/countries`文件保护18�
 
 ## 12. 审计入口
 
-首次迁移或怀疑基线损坏时：
-
-```text
-python tools/verify_initial_baseline.py
-python tools/build_release.py --baseline
-python tools/verify_build.py
-```
+合一版先读 `docs/UNIFIED_MAINTENANCE.md`。用 `python tools/report_baseline.py` 查登记，`python tools/verify_build.py` 核发行原件。清单损坏先与核准标签比对，保留异常原件。不要以 `--baseline` 刷新稳定记录。旧双包源码追溯另用 `python tools/verify_initial_baseline.py`。
 
 日常验证按风险匹配：
 
@@ -159,7 +154,7 @@ python tools/verify_build.py
 - 纯文档改动：`git diff --check`与相关链接/指针检查；只改`AGENTS.md`时加跑`python tools/check_snapshot.py`（它校验入口指针），不强制完整 audit；
 - 改动`docs/CURRENT_BASELINE.md`、`docs/HUMAN_DECISIONS.md`及其JSON台账属高风险：跑相关专项检查与`python tools/audit_all.py`。
 
-日常审计不得要求源码永远与旧基线相同；它检查的是当前差异是否合法。完整版发生变化但没有原版参考时，审计必须失败。
+合一发行输入受精确哈希约束。下版在隔离副本用 `python tools/plan_unified.py` 看提案差异，按批准范围核准后再同步登记、检查器及故障测试。历史双包继续执行原有语义核查，旧全量版游戏内容变化却没有原版参考时必须失败。
 
 ## 13. 表述纪律：证据分级
 

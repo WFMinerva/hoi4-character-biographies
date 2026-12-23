@@ -97,7 +97,7 @@ Other Hearts of Iron IV projects:
 
 1. 根目录 [`AGENTS.md`](./AGENTS.md)——总入口：项目定位、任务路由、安全红线与权威文档指针。
 2. [`docs/CURRENT_BASELINE.md`](./docs/CURRENT_BASELINE.md)——稳定版本与发布物唯一裁决点。
-3. [`docs/HUMAN_DECISIONS.md`](./docs/HUMAN_DECISIONS.md)——已确认的人工裁定与长期例外。
+3. [合一版技术正本](docs/UNIFIED_MAINTENANCE.md)说明实际取源、规则与迁移。[人工裁定](docs/HUMAN_DECISIONS.md)和[机器台账](workbench/decisions/human_decisions.json)记录长期例外。
 4. [`docs/maintenance/维护与重构标准流程_适配版.md`](./docs/maintenance/维护与重构标准流程_适配版.md)——三类任务通道（讨论与只读/小型变更/高风险变更）。
 5. [`docs/KNOWN_RISKS.md`](./docs/KNOWN_RISKS.md)——高风险边界速查。
 6. 按任务选读：工程/文本/故障手册、发布闸门等（见 `AGENTS.md` 权威文档指针节）。
@@ -109,6 +109,8 @@ Other Hearts of Iron IV projects:
 ```powershell
 git clone https://github.com/WFMinerva/hoi4-character-biographies.git
 cd hoi4-character-biographies
+python tools/report_baseline.py
+python tools/plan_unified.py
 # 配好原版参考后，在含合一源码的工作树中执行
 python tools/self_test.py
 python tools/audit_all.py
@@ -117,16 +119,16 @@ python tools/verify_build.py --version v2.0
 ```
 
 - 工具使用 Python 3.12 或更新版本。本次发行使用 Windows Python 3.14。不同压缩库可能产出不同 ZIP。显式验包核对 98 件的内容，无参 `python tools/verify_build.py` 另核[正式清单](audit/baselines/unified_manifest.json)和 ZIP 摘要。核发行原件请比对[基准卡](docs/CURRENT_BASELINE.md)中的 SHA-256，不要用重建清单覆盖发行记录。
-- 涉及 `src/full_only/` 改动前，先按 [`reference/README.md`](./reference/README.md) 配置本机 HOI4 原版参考（`reference/vanilla_path.json`）。
+- 完整审计前按 [原版参考说明](reference/README.md) 配置游戏目录。下版先在隔离副本只读比较，见[升级步骤](docs/UNIFIED_MAINTENANCE.md)。清单和源码有差异时须按授权核查。
 - 发布构建与工坊上传纪律见 [`docs/RELEASE_CHECKLIST.md`](./docs/RELEASE_CHECKLIST.md) 与 [`docs/WORKSHOP_UPLOAD.md`](./docs/WORKSHOP_UPLOAD.md)。
 
 ### 目录速览
 
 | 路径 | 用途 |
 | --- | --- |
-| `src/shared/` | 两版本共同 MOD 源码（兼容版=`shared`） |
-| `src/full_only/` | 完整版动态路径覆盖（完整版=`shared+full_only`） |
-| `src/unified/` | 合一版新增或替换内容，清单逐文件指定与 shared 复用的内容 |
+| `src/unified/` | [合一规则](src/unified/AGENTS.md)管新增与替换，[来源映射](audit/allowlists/unified.json)逐项选择游戏文件 |
+| `src/shared/` | 合一复用部分词表与缩略图，历史双包共用此目录 |
+| `src/full_only/` | 历史全量版的动态覆盖，主线不包含 |
 | `packaging/` | 合一版读取 unified 下的两份注册文件。lite 和 full 留作旧版复核 |
 | `tools/` | 审计/构建/校验脚本（先读 `tools/AGENTS.md`） |
 | `audit/` | 机器底库、基线 manifest、例外登记、报告 |

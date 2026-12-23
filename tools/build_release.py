@@ -129,7 +129,15 @@ def write_baseline_manifest(target:str,root_name:str,outer_name:str,zip_path:Pat
                         zip_sha256=hashlib.sha256(zip_path.read_bytes()).hexdigest())
     out=ROOT/'audit'/'baselines'/f'{target}_manifest.json'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+    serialized = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    if target == "unified":
+        if out.is_symlink() or (out.exists() and out.read_bytes() != serialized):
+            raise FileExistsError(f"拒绝重写已有合一基准清单 {out}")
+        if not out.exists():
+            with out.open("xb") as handle:
+                handle.write(serialized)
+    else:
+        out.write_bytes(serialized)
     print(f'{target}: manifest -> {out} ({len(rows)} files)')
     return manifest
 

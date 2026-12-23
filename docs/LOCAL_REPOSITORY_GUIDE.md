@@ -1,10 +1,14 @@
 # 钢四人物小传：本地仓库环境与初始化
 
-> 总入口：根目录`AGENTS.md`；当前版本状态以`docs/CURRENT_BASELINE.md`为准。本机环境（Python/Git/游戏路径/steamcmd/模型配置）以本机运行时实际为准，不写入共享文档。新机器上手需确认：Python 与 Git 可用；动 `src/full_only/` 前按`reference/README.md`配置 `reference/vanilla_path.json` 指向本机 HOI4 原版；需要上传工坊的机器装有 steamcmd。本文只讲仓库初始化与日常命令。
+> 总入口：根目录`AGENTS.md`；当前版本状态以`docs/CURRENT_BASELINE.md`为准。本机环境（Python/Git/游戏路径/steamcmd/模型配置）以本机运行时实际为准，不写入共享文档。新机器上手需确认：Python 与 Git 可用；完整审计前按`reference/README.md`配置 `reference/vanilla_path.json` 指向本机 HOI4 原版；需要上传工坊的机器装有 steamcmd。本文只讲仓库初始化与日常命令。
 
 本仓库由用户实机确认的v130c7双版本包初始化，并在v2中补齐项目经验、机器审计底库和日常发布闸门。
 
-## 源码模型
+## 合一工作树
+
+已有 Git 工作树先核根、分支、HEAD、标签和差异。按[合一技术正本](UNIFIED_MAINTENANCE.md)逐项读取来源，取 `src/unified/` 和少量选定的 `src/shared/` 内容。发行清单和历史双包清单分别保留。
+
+## 初次迁移时的历史双包模型
 
 - `src/shared/`：完整版与兼容版共同文件，共255个MOD文件。
 - `src/full_only/`：仅完整版需要的动态人物路径覆盖，共207个MOD文件。
@@ -16,7 +20,9 @@
 
 兼容版=`shared`；完整版=`shared + full_only`。
 
-## 第一次使用
+## 历史初始化记录
+
+以下是当年的初始化操作，包含提交与打标签。已有仓库和新检出的合一工作树都不要执行。
 
 解压后在PowerShell进入本目录：
 
@@ -46,10 +52,10 @@ reference/vanilla_path.example.json
 reference/vanilla_path.json
 ```
 
-把路径改为本机HOI4 v1.19.2原版目录或ZIP。也可以设置环境变量：
+使用与当次基准匹配的本机游戏安装根目录，须能读取 launcher-settings.json 和原版文件。也可设置环境变量。
 
 ```powershell
-$env:HOI4_VANILLA_PATH="<本机HOI4原版目录或ZIP>"
+$env:HOI4_VANILLA_PATH="<本机 HOI4 安装根目录>"
 ```
 
 只要`src/full_only/`发生变化，日常审计就会要求原版参考，并验证去除`desc`后全部脚本语义与原版一致。
@@ -57,19 +63,20 @@ $env:HOI4_VANILLA_PATH="<本机HOI4原版目录或ZIP>"
 ## 日常维护
 
 ```powershell
-git switch main
-git status --short
-git switch -c fix/任务英文短名
+git status --short --branch
+git worktree list
+python tools/report_baseline.py
+python tools/plan_unified.py
 ```
 
 先让AI只读扫描。人工批准后修改，然后执行：
 
 ```powershell
-python tools/audit_all.py
-python tools/build_release.py --version <下一版本>-test
+python tools/self_test.py
+python tools/audit_all.py --require-vanilla
 ```
 
-实机测试通过并由用户明确确认后，才能合并`main`和创建稳定标签。
+候选审定、复现和验包按[合一技术正本](UNIFIED_MAINTENANCE.md)执行。实机测试通过并由用户明确确认后，才能合并`main`和创建稳定标签。
 
 ## 文档入口
 

@@ -61,8 +61,14 @@ def exercise_build(root, fx, files, expect):
     baseline.write_text(json.dumps(data), encoding="utf-8")
     expect(verify, error="合一基准清单")
     expect(verify, *args)
+    tampered_manifest = baseline.read_bytes()
+    expect(build, "--baseline", error="拒绝重写已有合一基准清单")
+    require(baseline.read_bytes() == tampered_manifest, "意外覆盖稳定清单")
+    baseline.write_bytes(saved_manifest)
+    stamp = baseline.stat().st_mtime_ns
     expect(build, "--baseline", "--targets", "unified")
-    require(baseline.read_bytes() == saved_manifest and all(p.read_bytes() == b"historical" for p in old),
+    require(baseline.read_bytes() == saved_manifest and baseline.stat().st_mtime_ns == stamp
+            and all(p.read_bytes() == b"historical" for p in old),
             "合一基准不可复现或误改历史基准")
     with ZipFile(path, "a") as z:
         z.comment = b"unchanged members, changed archive"
@@ -73,7 +79,7 @@ def exercise_build(root, fx, files, expect):
         f.write("- 当前版本：v130i\n")
     expect(build, "--baseline", error="有效当前版本")
     expect(verify, error="有效当前版本")
-    for wrong_version in ("V2.0", "2.0", "2", "v2", "v2.0-test"):
+    for wrong_version in ("V2.0", "2.0", "2", "v2", "v2.0-test", "v2.1", "v2.0.1"):
         expect(build, "--version", wrong_version, "--targets", "full", error="unified")
         expect(verify, "--version", wrong_version, error="合一发行清单")
     require(path.read_bytes() == original, "版本大小写绕过发行包保护")

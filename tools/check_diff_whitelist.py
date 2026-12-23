@@ -11,6 +11,7 @@ from rebase_evidence import OPERATION, rebase_version, validated_rebases
 FORBIDDEN=re.compile(r'\b(ideology|traits?|skill|attack_skill|defense_skill|planning_skill|logistics_skill|cost|allowed|available|visible|trigger|ai_will_do|complete_effect|hidden_effect|immediate|option|add_political_power|set_country_leader_ideology|recruit_character|promote_character)\b\s*=')
 DESC_ONLY=re.compile(r'^\s*desc\s*=')
 COMMENT_OR_BLANK=re.compile(r'^\s*(?:#.*)?$')
+SOURCE_RULES = {f"src/{folder}/AGENTS.md" for folder in ("shared", "full_only", "unified")}
 
 def load_exceptions():
     p=ROOT/'audit/allowlists/diff_exceptions.json'
@@ -64,6 +65,8 @@ def permitted(path,direction,line,exceptions,actual_counts):
     return False
 
 def check_semantic_line(path,direction,line,exceptions,errors,actual_counts,prefix=''):
+    # These exact maintenance-only files are omitted by both packaging paths.
+    if path in SOURCE_RULES: return
     if path.endswith(('.yml','.png')): return
     if COMMENT_OR_BLANK.match(line) or DESC_ONLY.match(line): return
     if permitted(path,direction,line,exceptions,actual_counts): return
