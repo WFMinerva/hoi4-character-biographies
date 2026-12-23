@@ -1,0 +1,7 @@
+cbx45_mode = {
+ name = "CBX45_MODE"
+ group = "CBX45_GROUP"
+ default = { name = "SERVING" text = "CBX45_SERVING" desc = "CBX45_SERVING_DESC" }
+ option = { name = "CHECKED" text = "CBX45_CHECKED" desc = "CBX45_CHECKED_DESC" }
+ option = { name = "KEEP" text = "CBX45_KEEP" desc = "CBX45_KEEP_DESC" }
+}

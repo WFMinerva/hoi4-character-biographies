@@ -1,8 +1,8 @@
 from __future__ import annotations
-import argparse, zipfile, hashlib, json
+import argparse, zipfile, hashlib, json, stat
 from pathlib import Path
 from common import ROOT, load_json
-from build_release import rewrite_descriptor
+from build_release import UNIFIED_GAME_VERSION, documented_version, rewrite_descriptor, unified_version
 
 TARGETS={"lite":"lite_manifest.json", "full":"full_manifest.json"}
 
@@ -81,7 +81,39 @@ def main():
             print(f'semantic manifest: {args.semantic_manifest} sha256={digest}; bound to current sources')
         except (OSError,UnicodeDecodeError,json.JSONDecodeError,KeyError,TypeError,ValueError) as e:
             errors.append(f'semantic manifest: {e}')
-    for target,mname in TARGETS.items():
+    version = documented_version() if args.version is None else args.version
+    unified = unified_version(version)
+    if unified:
+        from build_release import unified_members
+        if version != 'v2.0':
+            ap.error('无对应的合一发行清单')
+        root_name = 'china_bio_' + version
+        outer_name = root_name + '.mod'
+        try:
+            files = unified_members(version)
+            exp = {('__outer__/' + name if name == outer_name else name.removeprefix(root_name + '/')):
+                   (len(data), hashlib.sha256(data).hexdigest()) for name, data in files.items()}
+            path = ROOT / 'releases' / (root_name + '.zip')
+            with zipfile.ZipFile(path) as archive:
+                if any(info.is_dir() or stat.S_IFMT(info.external_attr >> 16) not in (0, stat.S_IFREG)
+                       for info in archive.infolist()):
+                    raise ValueError('合一发行包只允许普通文件')
+            got = manifest_zip(path, root_name, outer_name)
+            if got != exp or len(got) != 98:
+                errors.append(f'unified: missing={sorted(exp.keys()-got.keys())} extra={sorted(got.keys()-exp.keys())} '
+                              f'changed={sorted(k for k in exp.keys() & got.keys() if exp[k]!=got[k])}')
+            else:
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                if args.version is None:
+                    baseline = load_json(ROOT / 'audit/baselines/unified_manifest.json')
+                    rows = [{'path': k, 'size': size, 'sha256': sha} for k, (size, sha) in sorted(exp.items())]
+                    if baseline != dict(root=root_name, outer_mod=outer_name, file_count=len(rows), files=rows,
+                                        baseline=version, game_version=UNIFIED_GAME_VERSION, zip_sha256=digest):
+                        raise ValueError('合一基准清单与当前源码或 ZIP 摘要不符')
+                print(f'unified: {len(got)} members verified, sha256={digest}')
+        except (OSError, KeyError, ValueError, zipfile.BadZipFile) as exc:
+            errors.append(f'unified: {exc}')
+    for target,mname in (() if unified else TARGETS.items()):
         if args.version is not None:
             stem='china_bio_lite' if target=='lite' else 'china_bio'
             root_name=f'{stem}_{args.version}'

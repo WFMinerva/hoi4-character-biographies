@@ -32,7 +32,10 @@ REAL_ROOT = Path(__file__).resolve().parents[1]
 TOOLS = REAL_ROOT / "tools"
 
 COPY_PATHS = [
-    "src",
+    # Legacy checks scan these two roots. Keep their injected faults in the same
+    # scope regardless of directory iteration order. test_unified builds its own tree.
+    "src/shared",
+    "src/full_only",
     "audit/baselines/encoding_baseline.json",
     "workbench/decisions/human_decisions.json",
     "docs/HUMAN_DECISIONS.md",
@@ -54,6 +57,8 @@ def build_fixture(dst: Path) -> None:
 
 def run(script: str, fixture: Path, *args: str) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ, CBIO_ROOT=str(fixture))
+    env.pop("HOI4_VANILLA_PATH", None)  # Always use the synthetic reference.
+    env.pop("CBIO_DIFF_BASE", None)
     return subprocess.run(
         [sys.executable, str(TOOLS / script), *args], cwd=fixture, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -823,7 +828,13 @@ try:
 except Exception as exc:
     failures.append(f"rebuild_with_vanilla.py: {type(exc).__name__}: {exc}")
 
-print(f"\nself_test: cases={len(CASES) + 9} failures={len(failures)}")
+try:
+    from test_unified import test_unified
+    test_unified(REAL_ROOT, run, setup_git_fixture, git)
+except Exception as exc:
+    failures.append(f"check_unified.py: {type(exc).__name__}: {exc}")
+
+print(f"\nself_test: cases={len(CASES) + 10} failures={len(failures)}")
 for f in failures:
     print("FAIL", f)
 raise SystemExit(1 if failures else 0)

@@ -1,0 +1,386 @@
+{
+  "version": "v2.0",
+  "candidate_sha256": "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab3587",
+  "files": {
+    "common/game_rules/cbx45_biographies.txt": {
+      "source": "src/unified/common/game_rules/cbx45_biographies.txt",
+      "sha256": "5c097b78bfed38253297b6f6c1bb18decfe04e0e0479fc1e46273759a569ada2"
+    },
+    "common/on_actions/cbx158_seven.txt": {
+      "source": "src/unified/common/on_actions/cbx158_seven.txt",
+      "sha256": "605e4477d721622abd6df4e73b3a9f6922348872f173c694a2dc5a33ddf1f3d8"
+    },
+    "common/on_actions/cbx45_biographies.txt": {
+      "source": "src/unified/common/on_actions/cbx45_biographies.txt",
+      "sha256": "65cb1e662ce5420e9e7db6b5ef8bae506d65a841fc53d0fdc1e5d7fd6cd83def"
+    },
+    "localisation/english/cbx67_rules_l_english.yml": {
+      "source": "src/unified/localisation/english/cbx67_rules_l_english.yml",
+      "sha256": "2ba37b604ce95661a5e641bea460b1423db68be566b65759e92a130fa54bf2d0"
+    },
+    "localisation/english/zz_v129k_verified_real_names_l_english.yml": {
+      "source": "src/shared/localisation/english/zz_v129k_verified_real_names_l_english.yml",
+      "sha256": "ac7cf7c86aaff7d52bc61fc7bba63b419906280f9f0d9b5b6ab128b923405afa"
+    },
+    "localisation/english/zz_v129l_name_localisation_l_english.yml": {
+      "source": "src/shared/localisation/english/zz_v129l_name_localisation_l_english.yml",
+      "sha256": "f7387092d8ebd44b9db5cddcaf1e72d62b1f905296e76fbd48482a70c2db2052"
+    },
+    "localisation/english/zz_v130c3_COL_verified_names_l_english.yml": {
+      "source": "src/shared/localisation/english/zz_v130c3_COL_verified_names_l_english.yml",
+      "sha256": "f1684822c04825c4c8c67d1c38d9892ad8b9824c4ffd19787099f63a50398fec"
+    },
+    "localisation/replace/simp_chinese/cbio_replace_name_overrides_whitelist_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/cbio_replace_name_overrides_whitelist_l_simp_chinese.yml",
+      "sha256": "e1b4ec3f18514764f5ec016194c1f9c352e2027d15536aa097ee1db1010cf0b1"
+    },
+    "localisation/replace/simp_chinese/cbx180_names_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/cbx180_names_l_simp_chinese.yml",
+      "sha256": "8b0f170ba08fdb1631e16cd2e09743f1731291dd5f1ca0f3a43e78b00403d16e"
+    },
+    "localisation/replace/simp_chinese/zz_v116c_ARG_date_spacing_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v116c_ARG_date_spacing_hotfix_l_simp_chinese.yml",
+      "sha256": "dcd1a670721595ed39ffa3def183543befdf8f303d4e71752d718419a81de23a"
+    },
+    "localisation/replace/simp_chinese/zz_v117a_PHI_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v117a_PHI_bios_l_simp_chinese.yml",
+      "sha256": "5086a02d756076e527992703f55d6394594740b2584afc01a820f2274a9afe96"
+    },
+    "localisation/replace/simp_chinese/zz_v118d_NOR_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v118d_NOR_bios_l_simp_chinese.yml",
+      "sha256": "957590708eca6ab7a8bf73faae9c6a3c8417b19d4fa9a300c61e45d200419f27"
+    },
+    "localisation/replace/simp_chinese/zz_v119c_BEL_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v119c_BEL_bios_l_simp_chinese.yml",
+      "sha256": "43be9d64628e76a638a7a1008bbe509927a1e354d5a76dc0f55da169e110615b"
+    },
+    "localisation/replace/simp_chinese/zz_v120c_B22_minor_tags_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v120c_B22_minor_tags_l_simp_chinese.yml",
+      "sha256": "ed8169aa0a221d0981e5918f25cac82fb485f3e5c00b3457d218e76c479cae44"
+    },
+    "localisation/replace/simp_chinese/zz_v121f_B23_minor_tags_logfix_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v121f_B23_minor_tags_logfix_l_simp_chinese.yml",
+      "sha256": "e2577eeac92314b18841099658d80d1860cb281761d96e7e36d9924000e52e85"
+    },
+    "localisation/replace/simp_chinese/zz_v124f_B26-B28_desc_alias_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v124f_B26-B28_desc_alias_l_simp_chinese.yml",
+      "sha256": "5f5a2ccb2c9948c1043d688e89bd53eea76bfb12f99b54c92e1561de3fcd741b"
+    },
+    "localisation/replace/simp_chinese/zz_v125b_B29-B31_desc_alias_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v125b_B29-B31_desc_alias_l_simp_chinese.yml",
+      "sha256": "a753cdf8ce20eb63db2a2721fa29b8dec39991c77d1263dbc46f8f511f4196c2"
+    },
+    "localisation/replace/simp_chinese/zz_v126a_B32_GRE_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v126a_B32_GRE_alias_l_simp_chinese.yml",
+      "sha256": "3883d0ddfb143cf0e4c2d7513e094a4fb7dfebbc33c4c29c2f0132c3387d0d71"
+    },
+    "localisation/replace/simp_chinese/zz_v126c_B33_B34_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v126c_B33_B34_alias_l_simp_chinese.yml",
+      "sha256": "5c918e94e8bde3060a8401aed9103529d8a187452c35685829580247b28e70ea"
+    },
+    "localisation/replace/simp_chinese/zz_v127a_B35_B36_DEN_CAN_alias_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v127a_B35_B36_DEN_CAN_alias_l_simp_chinese.yml",
+      "sha256": "9cd1c97d5f077676ca200f5cec3bf196f76d39502bba07c0b131c6dfb0d272d9"
+    },
+    "localisation/replace/simp_chinese/zz_v127b_dynamic_role_display_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/replace/simp_chinese/zz_v127b_dynamic_role_display_hotfix_l_simp_chinese.yml",
+      "sha256": "bf2c40d6b72dd6d8c1858e489d4e1986a92ed012791ad0bc7159b7157bec1343"
+    },
+    "localisation/replace/simp_chinese/zz_v128a_COG_IRE_PAR_desc_alias_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v128a_COG_IRE_PAR_desc_alias_l_simp_chinese.yml",
+      "sha256": "d9d1a86892b5e255a98232e39ed6a7df30941c44ae14ce87fecaac9d44e78ac4"
+    },
+    "localisation/replace/simp_chinese/zz_v129f_name_desc_aliases_and_restore_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v129f_name_desc_aliases_and_restore_l_simp_chinese.yml",
+      "sha256": "3b1af7099038091c498926a2e7327cbf69058374bdea8bd5c36054a4eb930c02"
+    },
+    "localisation/replace/simp_chinese/zz_v129g_B52-B62_name_desc_aliases_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/replace/simp_chinese/zz_v129g_B52-B62_name_desc_aliases_l_simp_chinese.yml",
+      "sha256": "7eb7bda5e8f984a1e9afeb25e035317b39379ff5fe69c20ed29db3f8fa33d96d"
+    },
+    "localisation/simp_chinese/cbio_hoi120_advisor_aliases_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/cbio_hoi120_advisor_aliases_l_simp_chinese.yml",
+      "sha256": "21c2ae0c727642c4495271c776fa60d1e80e4deb264aa1b5e72ff0a346222c22"
+    },
+    "localisation/simp_chinese/cbio_hoi120_generated_advisor_aliases_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/cbio_hoi120_generated_advisor_aliases_l_simp_chinese.yml",
+      "sha256": "1aca4a8d0c98921ebd5baa20f25a8b2c29fc9b0c0f55915cccda44d8f758bfb7"
+    },
+    "localisation/simp_chinese/cbio_hoi120_legacy_aliases_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/cbio_hoi120_legacy_aliases_l_simp_chinese.yml",
+      "sha256": "9462049ebcaa97efce2215f3f88e6e2f824671b01dbf0feaa766548fd997cd2b"
+    },
+    "localisation/simp_chinese/cbio_hoi120_romania_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/cbio_hoi120_romania_l_simp_chinese.yml",
+      "sha256": "5b73321cae9978f8b0be90a98e155807cbefe1fec1f22974df08c0c1a5e56c23"
+    },
+    "localisation/simp_chinese/cbio_hoi120_same_person_aliases_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/cbio_hoi120_same_person_aliases_l_simp_chinese.yml",
+      "sha256": "507a4e114d258534acc4d40b38c30f7d48e607d23291c1c8b801144a7189b0fb"
+    },
+    "localisation/simp_chinese/cbx180_archive_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/cbx180_archive_l_simp_chinese.yml",
+      "sha256": "e2f9f4ff4465dd5238d32c1cbdf4c6f7eeb31b61c34b3afead0fed63ed3cf2b1"
+    },
+    "localisation/simp_chinese/cbx45_biographies_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/cbx45_biographies_l_simp_chinese.yml",
+      "sha256": "826752df189d5c8826ec5beaf1b13a1caf1302fc764e18ca9a9b687ab456331d"
+    },
+    "localisation/simp_chinese/chi_all_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/chi_all_bio_l_simp_chinese.yml",
+      "sha256": "ffba42b681bb92feea78d6fadbd5c4d97d80dd8464268ae3daac6dc08c56b0f8"
+    },
+    "localisation/simp_chinese/east_asia_leaders_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/east_asia_leaders_bio_l_simp_chinese.yml",
+      "sha256": "0ee0f9b7060e7f7027267ab4d9bb8890338344a435e6ba07a445033649225d18"
+    },
+    "localisation/simp_chinese/prc_all_bio_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/prc_all_bio_l_simp_chinese.yml",
+      "sha256": "e9015f44d7990fccdf90c7ff27b4ce8730757744d884c700f56c56ff6bcf128b"
+    },
+    "localisation/simp_chinese/warlords_china_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/warlords_china_bio_l_simp_chinese.yml",
+      "sha256": "ea8266f990fee91308daac1a50b6861f782d7be832950f164e8bf8c418cca9be"
+    },
+    "localisation/simp_chinese/zz_asia_leaders_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_asia_leaders_bio_l_simp_chinese.yml",
+      "sha256": "a8afb0028e57e50a1a283148b67eaf3eb1b80f189d2cf4c55ceb13506efee3d6"
+    },
+    "localisation/simp_chinese/zz_hoi120_advisor_desc_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_hoi120_advisor_desc_alias_l_simp_chinese.yml",
+      "sha256": "6d687263e904ec752ca4e95c92c6be0ddbd244e415717b8c74911c7d44b84fc7"
+    },
+    "localisation/simp_chinese/zz_hoi120_biographies_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_hoi120_biographies_l_simp_chinese.yml",
+      "sha256": "b15cf05110d2b579a37ce9a72107332220f3dc3567ba927a333c5dd7d4789acb"
+    },
+    "localisation/simp_chinese/zz_hoi120_legacy_advisor_desc_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_hoi120_legacy_advisor_desc_alias_l_simp_chinese.yml",
+      "sha256": "9f781800ffcfc8b6d882cc5a815af4bb61caa67c231d0099cf808a96079a9ca5"
+    },
+    "localisation/simp_chinese/zz_japan_bio_v74_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_japan_bio_v74_l_simp_chinese.yml",
+      "sha256": "8a488f13e6783e22ced238e0353a6fd31aee6792ee16a69779abab07971456be"
+    },
+    "localisation/simp_chinese/zz_missing_1936_leaders_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_missing_1936_leaders_bio_l_simp_chinese.yml",
+      "sha256": "00f320c6d8d4ac8a096b145a452998b68c27d8f624378ef2ec2d4505043d2d6b"
+    },
+    "localisation/simp_chinese/zz_missing_1939_leaders_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_missing_1939_leaders_bio_l_simp_chinese.yml",
+      "sha256": "4d5dc37cd7e225594f467a0c9b5921b16082345f52ecc062b82fece5a5c8479e"
+    },
+    "localisation/simp_chinese/zz_missing_1939_leaders_v65_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_missing_1939_leaders_v65_l_simp_chinese.yml",
+      "sha256": "bdd9dd305ed320b6e980662d0129313b2db3c21c1a539151d39185bbdb7f2841"
+    },
+    "localisation/simp_chinese/zz_reviewed_leaders_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_reviewed_leaders_bio_l_simp_chinese.yml",
+      "sha256": "456120421d4d7da843a9c0d08865a72a7083bb040f6c97105b48f208930997ee"
+    },
+    "localisation/simp_chinese/zz_user_modified_china_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_user_modified_china_bios_l_simp_chinese.yml",
+      "sha256": "fd80dd5ee318f8c55170dc582d2c161ce8338c72bf883c417044c09481402c7f"
+    },
+    "localisation/simp_chinese/zz_v104_eng_dyn_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v104_eng_dyn_l_simp_chinese.yml",
+      "sha256": "6f2ba30abc6b7af3a3f820e9609599ebe80661a62fcbd501a91ce8650e545e08"
+    },
+    "localisation/simp_chinese/zz_v105_eng_cleanup_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v105_eng_cleanup_l_simp_chinese.yml",
+      "sha256": "a5fd9df4fab7687e0b104dee70ebde64f51fd2cb3c1cd4621ee6dc51bf9f8fb1"
+    },
+    "localisation/simp_chinese/zz_v106_targets_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v106_targets_l_simp_chinese.yml",
+      "sha256": "00f320c6d8d4ac8a096b145a452998b68c27d8f624378ef2ec2d4505043d2d6b"
+    },
+    "localisation/simp_chinese/zz_v108_world_ui_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v108_world_ui_l_simp_chinese.yml",
+      "sha256": "0e19432f58dc1fce0717012e3e5980505746a3922506344a6745e1dfe9ddc576"
+    },
+    "localisation/simp_chinese/zz_v110_repl_leader_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v110_repl_leader_l_simp_chinese.yml",
+      "sha256": "f1331b06d76edf7451d2a1f9c0c150b5b4278d4856529d1e99d7142a1c39c3e6"
+    },
+    "localisation/simp_chinese/zz_v112_italy_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v112_italy_l_simp_chinese.yml",
+      "sha256": "e15610c5b72a8d7ed47d2ebb06b4c7a4bd380ec39f87f61179b5ac279e28efce"
+    },
+    "localisation/simp_chinese/zz_v113_fr_dyn_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v113_fr_dyn_l_simp_chinese.yml",
+      "sha256": "845a263de1ce748f878a18cbbad8bf568abd57e3d2054b2565d630db20a86311"
+    },
+    "localisation/simp_chinese/zz_v113b_dyn_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v113b_dyn_alias_l_simp_chinese.yml",
+      "sha256": "b03f0e964d14f526fc0b20ce091da41f832b130ad3519eb374ac49f5412e0e73"
+    },
+    "localisation/simp_chinese/zz_v113c_china_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v113c_china_l_simp_chinese.yml",
+      "sha256": "fef8c012f757f9911a6cf29863cf55870cd33a68558227d2c82cbcee4c0e0afb"
+    },
+    "localisation/simp_chinese/zz_v113d_cnfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v113d_cnfix_l_simp_chinese.yml",
+      "sha256": "904e37bfcfeab560d62ed5fea761ac0cf3195d8e073983edaa047455d892974b"
+    },
+    "localisation/simp_chinese/zz_v113e_china_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v113e_china_l_simp_chinese.yml",
+      "sha256": "f8fb74665518d07d79e238f1a64c4b5452b53c6467218c01593c21cc622fd056"
+    },
+    "localisation/simp_chinese/zz_v114_chile_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v114_chile_l_simp_chinese.yml",
+      "sha256": "f0df034229959a1785d3fff8c0c17508c8be4bc7e92f152ac0518c41bc01f027"
+    },
+    "localisation/simp_chinese/zz_v114l_cze_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v114l_cze_l_simp_chinese.yml",
+      "sha256": "a010e3a6b22fb044e94b8039c5d10b6ef9c4794f30c8a982a824c2cfdffcceb5"
+    },
+    "localisation/simp_chinese/zz_v114n_raj_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v114n_raj_l_simp_chinese.yml",
+      "sha256": "3a568c03b906a77ede828bed713a245554db76c71cc5bfbbb5727c97728a245e"
+    },
+    "localisation/simp_chinese/zz_v114o_spr_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v114o_spr_l_simp_chinese.yml",
+      "sha256": "a4fe1b14bbdd30d9fbb923d865e167d043582dc7a4323c9629cafdc5dddf75d7"
+    },
+    "localisation/simp_chinese/zz_v114p_thoma_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v114p_thoma_hotfix_l_simp_chinese.yml",
+      "sha256": "7e5291307b2f0ae9b55180bd8a4bf3eb3b5d07c7528f69909417d19bc1c09d2c"
+    },
+    "localisation/simp_chinese/zz_v114r_ast_fin_hun_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v114r_ast_fin_hun_l_simp_chinese.yml",
+      "sha256": "f97554409da52b3dbb459ffc7db56a3b7358ece5b43cff75b04edb8a48dd1ab7"
+    },
+    "localisation/simp_chinese/zz_v114t_aut_tur_bra_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v114t_aut_tur_bra_bios_l_simp_chinese.yml",
+      "sha256": "193f4ea821c6776fb58ed057e6ee74eb55c7b3ca36d90e06d36f05bd71053df0"
+    },
+    "localisation/simp_chinese/zz_v115_8countries_bios_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v115_8countries_bios_l_simp_chinese.yml",
+      "sha256": "e36adca7063b2dfeaa947afbc4d0460359f556a491ceb0955275fac40c54aaa4"
+    },
+    "localisation/simp_chinese/zz_v115c_dynamic_slots_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v115c_dynamic_slots_alias_l_simp_chinese.yml",
+      "sha256": "3f5915ca3fa0844dc4024cd74c2d6663be52d593e8c474774c3352582d2c86f3"
+    },
+    "localisation/simp_chinese/zz_v115d_dynamic_slots_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v115d_dynamic_slots_alias_l_simp_chinese.yml",
+      "sha256": "291da9756c18ae7d0bdce51d441184696cfd74fde0d3f4134c267a2cd1bc3f73"
+    },
+    "localisation/simp_chinese/zz_v122a_B24_minor_tags_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v122a_B24_minor_tags_l_simp_chinese.yml",
+      "sha256": "21c3eb290051f6ce59b171e11abd1fe7ee4d1fa360716a2569ff76964e06af6d"
+    },
+    "localisation/simp_chinese/zz_v123e_B25_minor_tags_loc_key_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v123e_B25_minor_tags_loc_key_hotfix_l_simp_chinese.yml",
+      "sha256": "3468cddbc80d13909481c9534fb16aa061039026ab425c491a366ae6a066aad5"
+    },
+    "localisation/simp_chinese/zz_v124f_B26-B28_ETH_HOL_ROM_bios_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v124f_B26-B28_ETH_HOL_ROM_bios_l_simp_chinese.yml",
+      "sha256": "9afbb0cc22a13ecbe1e1b13fc2d448439336d69e5f4b98a07023a337aeaa7220"
+    },
+    "localisation/simp_chinese/zz_v125b_B29-B31_POR_MEX_YUG_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v125b_B29-B31_POR_MEX_YUG_bios_l_simp_chinese.yml",
+      "sha256": "664c81dc6d847aa08e9e184ec3bcc583b5f2b69c15795a8538b17470698ef83d"
+    },
+    "localisation/simp_chinese/zz_v126a_B32_GRE_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v126a_B32_GRE_bios_l_simp_chinese.yml",
+      "sha256": "2bbf12b9f549f53ac95a99a3081c29a60e49db430ae23bf25bf797daeb7d9273"
+    },
+    "localisation/simp_chinese/zz_v126c_B33_LIT_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v126c_B33_LIT_bios_l_simp_chinese.yml",
+      "sha256": "16c5f89447f2e9b37c8ac0b19605b3b32f0a41c7603f0f1c9f01632b3aacbd87"
+    },
+    "localisation/simp_chinese/zz_v126c_B34_AFG_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v126c_B34_AFG_bios_l_simp_chinese.yml",
+      "sha256": "529808965a1ed2e821a4ba234eccc9f3a9bc31e2e6bf651c1a6d97e8daacfbdf"
+    },
+    "localisation/simp_chinese/zz_v126c_GRE_tsarpalis_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v126c_GRE_tsarpalis_hotfix_l_simp_chinese.yml",
+      "sha256": "6af29dd20681dcad4feee7813a95afb8e27aacd4d4c7ee448381c568d4102745"
+    },
+    "localisation/simp_chinese/zz_v127a_B35_B36_DEN_CAN_bios_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v127a_B35_B36_DEN_CAN_bios_l_simp_chinese.yml",
+      "sha256": "51155f7bc84875b22dd7705c8edfba31c5102d4de56c5e4d2518d28664ebef43"
+    },
+    "localisation/simp_chinese/zz_v128a_COG_IRE_PAR_bios_l_simp_chinese.yml": {
+      "source": "src/unified/localisation/simp_chinese/zz_v128a_COG_IRE_PAR_bios_l_simp_chinese.yml",
+      "sha256": "ec9010a42150f9bd2b4f582613f54b2a1adc896c96a809d55a7ff830309b371f"
+    },
+    "localisation/simp_chinese/zz_v129b_B40_B45_COS_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129b_B40_B45_COS_bios_l_simp_chinese.yml",
+      "sha256": "104317458b702ea6c5b0bd638d4285f58306fcb40086554e9e8ba6f5229ccb87"
+    },
+    "localisation/simp_chinese/zz_v129d_zhou_lei_gxc_hon_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129d_zhou_lei_gxc_hon_hotfix_l_simp_chinese.yml",
+      "sha256": "e8a1e926bd98076dd0b45253a01a10045f20898a30de9c7cbc466c555c93ca97"
+    },
+    "localisation/simp_chinese/zz_v129e_name_display_and_hon_hotfix_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129e_name_display_and_hon_hotfix_l_simp_chinese.yml",
+      "sha256": "eefa1475922ad2cb6be7e58c5fea85025a79bfcb6aad3f679657f9cf9078632d"
+    },
+    "localisation/simp_chinese/zz_v129f_HON_ELS_NIC_NZL_LAT_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129f_HON_ELS_NIC_NZL_LAT_bios_l_simp_chinese.yml",
+      "sha256": "5e8f0fb962c1b522c0b581a46b92d8e866037af30befac7e9ac97bb26b68dfd3"
+    },
+    "localisation/simp_chinese/zz_v129g_B52-B62_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129g_B52-B62_bios_l_simp_chinese.yml",
+      "sha256": "1dfd8ad4f7fafe8312ab80f86d1dd7cc8bccc8835262c274b54e1d8f471b7380"
+    },
+    "localisation/simp_chinese/zz_v129h_PRU_ECU_advisor_desc_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129h_PRU_ECU_advisor_desc_l_simp_chinese.yml",
+      "sha256": "a2f5c104ce819a81807d82bbd1d64c9b68d0cb39e2af147aa591cb8e004d46b0"
+    },
+    "localisation/simp_chinese/zz_v129k_verified_real_names_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129k_verified_real_names_l_simp_chinese.yml",
+      "sha256": "adc2787a832aa22601cbf47f172db291adabca8a0b577e575518228d42241350"
+    },
+    "localisation/simp_chinese/zz_v129l_name_localisation_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v129l_name_localisation_l_simp_chinese.yml",
+      "sha256": "f677240ae569512a2e379dbabf3c3cfd6d3de7f83688a8542830092e24f8f171"
+    },
+    "localisation/simp_chinese/zz_v130c3_COL_verified_names_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v130c3_COL_verified_names_l_simp_chinese.yml",
+      "sha256": "6a0574cfe3c1836a2e567c43d2cc4790cae4a6b4c5a193812547163e90cf7a9b"
+    },
+    "localisation/simp_chinese/zz_v130c3_URG_COL_advisor_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v130c3_URG_COL_advisor_alias_l_simp_chinese.yml",
+      "sha256": "546742cb2764870874ec6cc7d7348713f28b8939c5cd0e2a3aa74e4f001eed4c"
+    },
+    "localisation/simp_chinese/zz_v130c3_URG_COL_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v130c3_URG_COL_bios_l_simp_chinese.yml",
+      "sha256": "c38cdebd15f74c381de7cd27bd90d6691f71be46bf060f256f3543226c3623cd"
+    },
+    "localisation/simp_chinese/zz_v130c6_fu_zuoyi_advisor_desc_alias_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zz_v130c6_fu_zuoyi_advisor_desc_alias_l_simp_chinese.yml",
+      "sha256": "ff38a1d0a8792e1a3fac06df9c084e14df6cdb6ae5245861985b2985c4b09b7f"
+    },
+    "localisation/simp_chinese/zzzz_dynamic_leader_fix_v86_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzz_dynamic_leader_fix_v86_l_simp_chinese.yml",
+      "sha256": "00f320c6d8d4ac8a096b145a452998b68c27d8f624378ef2ec2d4505043d2d6b"
+    },
+    "localisation/simp_chinese/zzzz_extra_germany_sov_white_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzz_extra_germany_sov_white_bios_l_simp_chinese.yml",
+      "sha256": "360386f37306b7ae9dc50faaa150c1fadd88a2d4f92ac82ae2890713b5db1666"
+    },
+    "localisation/simp_chinese/zzzz_ger_bio_v86_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzz_ger_bio_v86_l_simp_chinese.yml",
+      "sha256": "3696a4e6188b8af485c11bbb714148ae58f2657255cfde3134cf9776c13c064d"
+    },
+    "localisation/simp_chinese/zzzz_sov_bio_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzz_sov_bio_l_simp_chinese.yml",
+      "sha256": "602c229e5af1efd6e93ccc27c66e52a412e2c6f0cb500a00c86d4e638de92464"
+    },
+    "localisation/simp_chinese/zzzzz_ger_advisor_idea_desc_v86_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzzz_ger_advisor_idea_desc_v86_l_simp_chinese.yml",
+      "sha256": "81eff6aac2773e250355cc56e89c3a531a7d1123da4a1913b4c9807e7a8f0605"
+    },
+    "localisation/simp_chinese/zzzzzz_eng_user_reviewed_v103_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzzzz_eng_user_reviewed_v103_l_simp_chinese.yml",
+      "sha256": "8082797258972650e3f5a2efbcfbc8c4dfaa399d61cb7a8bf8ec372245bfaafc"
+    },
+    "localisation/simp_chinese/zzzzzzzzzzz_v109_usa_reviewed_bios_l_simp_chinese.yml": {
+      "source": "src/shared/localisation/simp_chinese/zzzzzzzzzzz_v109_usa_reviewed_bios_l_simp_chinese.yml",
+      "sha256": "947d874d4a6aacd04a8616b81740d321764f6a49a7f982600a4091bdc31450e0"
+    }
+  }
+}

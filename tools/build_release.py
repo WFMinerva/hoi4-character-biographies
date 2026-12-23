@@ -3,12 +3,65 @@ import argparse, shutil, zipfile, hashlib, json, re
 from pathlib import Path
 from common import ROOT, find_vanilla_reference, iter_source_files, load_json
 
+UNIFIED_GAME_VERSION = "1.20.2.1"
+
+
+def unified_version(version: str | None) -> bool:
+    """Prevent the legacy writer from accepting alternate spellings of v2."""
+    return bool(version and re.match(r"^v?2(?:\D|$)", version, re.I))
+
+
+def unified_members(version: str) -> dict[str, bytes]:
+    """Only the reviewed game files and the three distribution files belong in the ZIP."""
+    from check_unified import load_unified_files
+    if version != 'v2.0':
+        raise ValueError('合一发行清单只适用于 v2.0')
+    payload = load_unified_files(ROOT)
+    folder = 'china_bio_' + version
+    members = {folder + '/' + name: data for name, data in payload.items()}
+    packaging = ROOT / 'packaging/unified'
+    desc = (packaging / 'descriptor.mod').read_bytes()
+    outer = (packaging / 'outer.mod').read_bytes()
+    # Existing saves match the internal name. Workshop titles can change independently.
+    if desc != outer or hashlib.sha256(desc).hexdigest() != '9440366531113bd413e2ac56c87fc261589653c893df6bba6d97d34840fce941':
+        raise ValueError('合一包的名称、版本或注册信息未核准')
+    thumbnail = (ROOT / 'src/shared/thumbnail.png').read_bytes()
+    if hashlib.sha256(thumbnail).hexdigest() != '7749518a827c40bee7aa75ec07ab511f517ae3551eb6b2c197ed3c03d1473b08':
+        raise ValueError('包内缩略图与原包不符')
+    members[folder + '/descriptor.mod'] = desc
+    members[folder + '.mod'] = outer
+    members[folder + '/thumbnail.png'] = thumbnail
+    return members
+
+
+def build_unified(version: str) -> Path:
+    import io
+    members = unified_members(version)
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w') as z:
+        for name, data in sorted(members.items()):
+            entry = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            z.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    archive = buffer.getvalue()
+    path = ROOT / 'releases' / f'china_bio_{version}.zip'
+    path.parent.mkdir(exist_ok=True)
+    if path.exists():
+        if path.read_bytes() != archive:
+            raise FileExistsError(f'拒绝覆盖已有的不同发布包 {path}')
+    else:
+        with path.open('xb') as f:
+            f.write(archive)
+    print(f'unified: {path} ({len(members)} files) sha256={hashlib.sha256(archive).hexdigest()}')
+    return path
+
 def documented_version() -> str:
     path = ROOT / "docs/CURRENT_BASELINE.md"
-    version = re.search(r"^\s*- 当前版本：(\S+)", path.read_text(encoding="utf-8-sig"), re.M)
-    if not version or not re.fullmatch(r"v[0-9]+[a-z0-9]*", version[1]):
+    versions = re.findall(r"^[ \t]*- 当前版本：[ \t]*(.*)$", path.read_text(encoding="utf-8-sig"), re.M)
+    if len(versions) != 1 or not re.fullmatch(r"v[0-9]+[a-z0-9]*|v2\.0", versions[0].strip()):
         raise ValueError("基准卡缺少有效当前版本")
-    return version[1]
+    return versions[0].strip()
 
 
 def copy_tree(src:Path,dst:Path):
@@ -46,10 +99,17 @@ def build(target:str,version:str|None,baseline:bool):
     releases=ROOT/'releases'; releases.mkdir(exist_ok=True)
     zip_name=root_name+'.zip'
     zip_path=releases/zip_name
-    if zip_path.exists(): zip_path.unlink()
-    with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for p in sorted(build_root.rglob('*')):
-            if p.is_file(): z.write(p,p.relative_to(build_root).as_posix())
+    sources = {p.relative_to(build_root).as_posix(): p for p in sorted(build_root.rglob('*')) if p.is_file()}
+    if zip_path.exists():
+        # A re-download may use a different ZIP encoder. Retain its exact archive bytes.
+        with zipfile.ZipFile(zip_path) as z:
+            if (sorted(z.namelist()) != sorted(sources)
+                    or any(z.read(k) != p.read_bytes() for k, p in sources.items())):
+                raise FileExistsError(f'拒绝覆盖已有的不同发布包 {zip_path}')
+    else:
+        with zipfile.ZipFile(zip_path,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+            for name, p in sources.items():
+                z.write(p, name)
     digest=hashlib.sha256(zip_path.read_bytes()).hexdigest()
     print(f'{target}: {zip_path} sha256={digest}')
     return zip_path, digest, root_name, outer_name
@@ -64,7 +124,11 @@ def write_baseline_manifest(target:str,root_name:str,outer_name:str,zip_path:Pat
             data=z.read(i)
             rows.append({'path':rel,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()})
     manifest={'root':root_name,'outer_mod':outer_name,'file_count':len(rows),'files':rows}
+    if target == "unified":
+        manifest.update(baseline="v2.0", game_version=UNIFIED_GAME_VERSION,
+                        zip_sha256=hashlib.sha256(zip_path.read_bytes()).hexdigest())
     out=ROOT/'audit'/'baselines'/f'{target}_manifest.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(f'{target}: manifest -> {out} ({len(rows)} files)')
     return manifest
@@ -114,16 +178,29 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--baseline',action='store_true')
     ap.add_argument('--version')
-    ap.add_argument('--targets',default='lite,full')
+    ap.add_argument('--targets',help='v2.0 仅 unified，历史版本默认 lite,full')
     args=ap.parse_args()
-    targets = [t.strip() for t in args.targets.split(",") if t.strip()]
-    version = args.version
+    if args.baseline and args.version is not None:
+        ap.error("--baseline 从基准卡读取版本，unified 和历史包均不可同时指定 --version")
+    version = documented_version() if args.baseline else args.version
+    if unified_version(version):
+        if args.targets not in (None, 'unified') or version != 'v2.0':
+            ap.error('v2.0 只允许构建已审定的 unified 单包，不重写旧基线')
+        if args.baseline:
+            reference = find_vanilla_reference()
+            if (reference is None or not (reference / "launcher-settings.json").is_file()
+                    or load_json(reference / "launcher-settings.json").get("rawVersion") != UNIFIED_GAME_VERSION):
+                ap.error(f"--baseline 需要已核实的原版 {UNIFIED_GAME_VERSION}")
+        archive = build_unified(version)
+        if args.baseline:
+            write_baseline_manifest("unified", archive.stem, archive.stem + ".mod", archive)
+        return
+    targets = [t.strip() for t in (args.targets or 'lite,full').split(",") if t.strip()]
+    if not targets or not set(targets) <= {'lite', 'full'}:
+        ap.error('历史构建只允许 lite 或 full')
     if args.baseline:
         if len(targets) != 2 or set(targets) != {"lite", "full"}:
             ap.error("--baseline 必须同时构建 lite 与 full")
-        if args.version is not None:
-            ap.error("--baseline 从基准卡读取版本，无需 --version")
-        version = documented_version()
         reference = find_vanilla_reference()
         if reference is None or not (reference / "launcher-settings.json").is_file():
             ap.error("--baseline 需要已核实的原版安装目录及游戏版本")
@@ -142,6 +219,8 @@ def main():
         ap.error("--version 必填，除非使用 --baseline")
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", version):
         ap.error("无效版本名")
+    if unified_version(version):
+        ap.error("禁止使用历史双包构建 v2.0")
     infos = {}
     for target in targets:
         if target not in {"lite", "full"}:

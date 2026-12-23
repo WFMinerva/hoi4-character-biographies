@@ -1,5 +1,36 @@
 {
   "schema_version": 1,
-  "instructions": "默认脚本 diff 只允许小传赋值。非小传差异需逐项登记。v130h 至 v130i 的 17 份原版迁移和 1 项姓名例外已纳入基准，原登记见 f6c55f6 的本文件，比较起点为 6d0bb0a。",
-  "exceptions": []
+  "instructions": "默认脚本 diff 只允许小传赋值。非小传差异需逐项登记。v130h 至 v130i 的 17 份原版迁移和 1 项姓名例外已纳入基准，原登记见 f6c55f6 的本文件，比较起点为 6d0bb0a。 合一脚本仅允许批准包内三项从缺失到整文件 SHA256 的精确新增，禁止按行通配。",
+  "exceptions": [
+    {
+      "operation": "unified_script_addition",
+      "path": "src/unified/common/game_rules/cbx45_biographies.txt",
+      "approved_by_user": true,
+      "reason": "机主批准 v2.0 合一方案，加入标准、扩展、停止写入三档规则，默认标准。",
+      "candidate_sha256": "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab3587",
+      "allowed_regex": [
+        "^missing -> 5c097b78bfed38253297b6f6c1bb18decfe04e0e0479fc1e46273759a569ada2$"
+      ]
+    },
+    {
+      "operation": "unified_script_addition",
+      "path": "src/unified/common/on_actions/cbx45_biographies.txt",
+      "approved_by_user": true,
+      "reason": "机主批准 v2.0 合一方案，仅按已核实身份与规则写领袖、军官描述，含五处 DLC 条件。",
+      "candidate_sha256": "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab3587",
+      "allowed_regex": [
+        "^missing -> 65cb1e662ce5420e9e7db6b5ef8bae506d65a841fc53d0fdc1e5d7fd6cd83def$"
+      ]
+    },
+    {
+      "operation": "unified_script_addition",
+      "path": "src/unified/common/on_actions/cbx158_seven.txt",
+      "approved_by_user": true,
+      "reason": "机主批准 v2.0 合一方案，七国 18 个开局入口只写人物小传，保留原版国家历史。",
+      "candidate_sha256": "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab3587",
+      "allowed_regex": [
+        "^missing -> 605e4477d721622abd6df4e73b3a9f6922348872f173c694a2dc5a33ddf1f3d8$"
+      ]
+    }
+  ]
 }

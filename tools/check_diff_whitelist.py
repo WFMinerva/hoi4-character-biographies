@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 import re
 from common import ROOT, changed_source_paths, git_available, load_json, resolve_diff_base, run_git
+from check_unified import CANDIDATE_SHA256, OPERATION as UNIFIED, SCRIPT_HASHES, load_unified_files
 from rebase_evidence import OPERATION, rebase_version, validated_rebases
 
 FORBIDDEN=re.compile(r'\b(ideology|traits?|skill|attack_skill|defense_skill|planning_skill|logistics_skill|cost|allowed|available|visible|trigger|ai_will_do|complete_effect|hidden_effect|immediate|option|add_political_power|set_country_leader_ideology|recruit_character|promote_character)\b\s*=')
@@ -15,9 +16,41 @@ def load_exceptions():
     p=ROOT/'audit/allowlists/diff_exceptions.json'
     return load_json(p) if p.exists() else {}
 
+def validated_unified(base, changed, exceptions):
+    """An exact addition is exempt only for a base tree that lacked the script."""
+    entries = [ex for ex in exceptions if ex.get("operation") == UNIFIED]
+    paths = {p for p in changed if p.startswith("src/unified/")}
+    if not entries and not paths:
+        return set(), []
+    expected = {"src/unified/" + name: digest for name, digest in SCRIPT_HASHES.items()}
+    errors = []
+    try:
+        load_unified_files(ROOT)
+    except (ValueError, OSError) as exc:
+        return set(), [f"合一来源核对失败 {exc}"]
+    if len(entries) != len(expected) or {ex.get("path") for ex in entries} != set(expected):
+        return set(), ["合一脚本必须逐一登记三个精确路径"]
+    accepted = set()
+    for ex in entries:
+        path = ex["path"]
+        digest = expected[path]
+        if (set(ex) != {"path", "operation", "candidate_sha256", "reason", "approved_by_user", "allowed_regex"}
+                or ex["candidate_sha256"] != CANDIDATE_SHA256 or ex["approved_by_user"] is not True
+                or not isinstance(ex["reason"], str) or not ex["reason"].strip()
+                or ex["allowed_regex"] != [f"^missing -> {digest}$"]):
+            errors.append(f"合一新增脚本未获精确整文件批准 {path}")
+            continue
+        if path not in paths:
+            continue
+        if run_git(["ls-tree", "-z", base, "--", path]).stdout:
+            errors.append(f"合一新增例外不允许修改基准已有脚本 {path}")
+            continue
+        accepted.add(path)
+    return accepted, errors
+
 def permitted(path,direction,line,exceptions,actual_counts):
     for ex in exceptions:
-        if ex.get('operation') == OPERATION: continue
+        if ex.get('operation') in (OPERATION, UNIFIED): continue
         if not ex.get('approved_by_user',False) or not fnmatch.fnmatch(path,ex.get('path','')): continue
         exact=ex.get('exact_lines',[])
         if exact:
@@ -48,6 +81,13 @@ exceptions=document.get('exceptions',[])
 changed=set(changed_source_paths(args.base))
 actual_counts=defaultdict(int)
 rebases, errors=validated_rebases(base, changed, exceptions)
+unified, unified_errors = validated_unified(base, changed, exceptions)
+if unified_errors:
+    # Do not print thousands of irrelevant line errors after a failed exact-file check.
+    for error in errors + unified_errors:
+        print('ERROR', error)
+    raise SystemExit(1)
+approved_files = set(rebases) | unified
 if version:
     scripts={p for p in changed if p.endswith('.txt') and p.startswith(('src/full_only/', 'src/shared/common/characters/'))}
     errors.extend(f'版本重建脚本缺少精确例外: {p}' for p in sorted(scripts-set(rebases)))
@@ -61,10 +101,10 @@ for raw in cp.stdout.splitlines():
     if raw == '+++ /dev/null': continue
     if raw.startswith('--- ') or raw.startswith('@@') or raw.startswith('diff --git') or raw.startswith('index ') or raw.startswith('new file mode') or raw.startswith('deleted file mode'): continue
     if not current or not raw.startswith(('+','-')): continue
-    if current not in rebases:
+    if current not in approved_files:
         check_semantic_line(current,raw[0],raw[1:],exceptions,errors,actual_counts)
 tracked_diff=set(x.strip() for x in run_git(['-c','core.quotePath=false','diff','--no-renames','--name-only',base,'--','src']).stdout.splitlines() if x.strip())
-for path in sorted(changed-tracked_diff-set(rebases)):
+for path in sorted(changed-tracked_diff-approved_files):
     p=ROOT/path
     if not p.exists() or p.is_dir() or path.endswith(('.yml','.png')): continue
     try: lines=p.read_text(encoding='utf-8-sig').splitlines()
@@ -73,12 +113,12 @@ for path in sorted(changed-tracked_diff-set(rebases)):
     for line in lines:
         check_semantic_line(path,'+',line,exceptions,errors,actual_counts,prefix='未跟踪文件：')
 for ex in exceptions:
-    if ex.get('operation') == OPERATION or not ex.get('approved_by_user',False): continue
+    if ex.get('operation') in (OPERATION, UNIFIED) or not ex.get('approved_by_user',False): continue
     path=ex.get('path','')
     for row in ex.get('exact_lines',[]):
         key=(path,row.get('direction'),row.get('line'))
         expected=row.get('count',1); got=actual_counts.get(key,0)
         if got!=expected: errors.append(f'精确例外未命中或次数不符: {path} direction={key[1]} expected={expected} got={got} line={str(key[2])[:160]}')
 for e in errors: print('ERROR',e)
-print(f'diff_whitelist: base={base} changed_files={len(changed)} errors={len(errors)}')
+print(f'diff_whitelist: base={base} changed_files={len(changed)} unified_additions={len(unified)} errors={len(errors)}')
 raise SystemExit(1 if errors else 0)

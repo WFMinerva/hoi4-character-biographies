@@ -1,0 +1,9 @@
+﻿l_english:
+ CBX45_CHECKED:0 "Extended"
+ CBX45_CHECKED_DESC:0 "Adds selected opposition leaders to Standard. Other mods’ descriptions may be replaced. All modes share static text and keep existing save references. Biographies are in Simplified Chinese."
+ CBX45_GROUP:0 "Character biographies"
+ CBX45_KEEP:0 "Stop scripted assignments"
+ CBX45_KEEP_DESC:0 "Skips scripted assignments. Static text, advisors and existing save references can still appear. The original checksum is not restored."
+ CBX45_MODE:0 "Biography coverage"
+ CBX45_SERVING:0 "Standard"
+ CBX45_SERVING_DESC:0 "Officers, identified rulers and selected successions. Other mods’ descriptions may be replaced. All modes share static text and keep existing save references. Biographies are in Simplified Chinese."
