@@ -59,7 +59,7 @@
 
 - 玩家版（changenote、工坊更新说明）：写新增国家/人物、玩家可感知的修复、是否建议重新订阅；不写脚本路径、key名和debug过程。
 - 开发版（CHANGELOG、提交说明）：写数量、文件和证据分级；未经用户确认不得写"人工确认完成"。
-- 工坊页面固定说明含"Made in a Chinese-language environment; not tested in English"。
+- 页面语言说明应与待发布包和实测结果一致。双语候选见[发布准备](../workbench/rc04/发布准备.md)，保留旧版页面原文供回退。
 - 合一版的页面、更新说明和回退约定见[工坊流程](WORKSHOP_UPLOAD.md)。旧版页面原稿留作回退参考。
 
 ## 状态

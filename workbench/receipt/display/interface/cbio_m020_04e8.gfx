@@ -1,0 +1,7 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_cbio_m020_04e8_texticon"
+        texturefile = "gfx/texticons/cbio_m020_04e8.dds"
+        legacy_lazy_load = no
+    }
+}

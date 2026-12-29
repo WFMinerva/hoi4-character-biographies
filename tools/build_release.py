@@ -34,9 +34,9 @@ def unified_members(version: str) -> dict[str, bytes]:
     return members
 
 
-def build_unified(version: str) -> Path:
+def encode_unified_zip(members: dict[str, bytes]) -> bytes:
+    """Use the same deterministic ZIP format for approved and isolated test inputs."""
     import io
-    members = unified_members(version)
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w') as z:
         for name, data in sorted(members.items()):
@@ -44,7 +44,12 @@ def build_unified(version: str) -> Path:
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             z.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    archive = buffer.getvalue()
+    return buffer.getvalue()
+
+
+def build_unified(version: str) -> Path:
+    members = unified_members(version)
+    archive = encode_unified_zip(members)
     path = ROOT / 'releases' / f'china_bio_{version}.zip'
     path.parent.mkdir(exist_ok=True)
     if path.exists():
