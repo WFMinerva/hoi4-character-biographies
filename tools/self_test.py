@@ -205,6 +205,13 @@ def fault_ledger_marker_missing(fx: Path) -> None:
     p.write_text(text.replace(marker, "", 1), encoding="utf-8")
 
 
+def fault_english_release_scope(fx: Path) -> None:
+    p = fx / "workbench/decisions/human_decisions.json"
+    text = p.read_text(encoding="utf-8-sig")
+    assert '"publish": false' in text
+    p.write_text(text.replace('"publish": false', '"publish": true', 1), encoding="utf-8")
+
+
 def fault_snapshot_pointer_missing(fx: Path) -> None:
     p = fx / "AGENTS.md"
     text = p.read_text(encoding="utf-8-sig")
@@ -780,6 +787,7 @@ CASES = [
     ("check_human_decisions.py", fault_ledger_parity, None, None),
     ("check_human_decisions.py", fault_ledger_reverse_parity, None, None),
     ("check_human_decisions.py", fault_ledger_marker_missing, None, None),
+    ("check_human_decisions.py", fault_english_release_scope, None, None),
     ("check_snapshot.py", fault_snapshot_pointer_missing, None, None),
     ("check_snapshot.py", fault_snapshot_version_reembedded, None, None),
     ("check_script_structure.py", fault_unbalanced_brace, None, None),

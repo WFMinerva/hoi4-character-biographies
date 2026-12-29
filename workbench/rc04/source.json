@@ -1,0 +1,36 @@
+{
+  "parent": {
+    "china_bio_v2.0.zip": "c8280dbdd39b18d9cceff9410d9709b8d4bddb7880228902b2158e41a6d4dea6",
+    "manifest.json": "09b3c8c5cc37d51a251959d3d20e6ec180c4d885bef53e283cc8b9054c3bd21c",
+    "keys.jsonl": "f92c10bafc08a5ad10221d204eb75ba992542346ab200f6057cb376c0cff366e",
+    "display.jsonl": "19ca64a68fea63716a15161eef0f025678fc03dc2652e5628ab800be074ec20a"
+  },
+  "summary": "ab2ea547546e8a20adb22d9384d5b9a15600bd1ab5a52061eac9b063b2e16da5",
+  "routing": "439cd1cb1a94428569de9d8b3513e67e4c264304c8a7181ecaf2b62a3b4e36c8",
+  "decisions": "7515bf0df32fb5e25a94935a21f7759bd56c179497861d1d288c843938c8040b",
+  "groups": {
+    "decisions": "a8a9b4d6c1cdd3f904c728cb9b16fd830dc455de2d9e9a8c55c98bf07542dc29",
+    "revision": "3ed5f6bcd9eb1a9b6b3fc9dbe39e7f06eee6809ff41a0112b4c3479ae97577e7",
+    "evidence": "8ed4e547775181fced15e38a4d26a36e0dfec5c0dfcb136c15c88b0622fcdbf2",
+    "quality": "ffde5e6657c3ea16c3edbd9398d70c015d13caee802d851219e2e9cba215cb71",
+    "restore": "adf2f0b94f378f8fe323bd8656ac84268c857fe6723c67cdb356fd931ac4704b"
+  },
+  "patches": {
+    "zh": 16554,
+    "en": 16399
+  },
+  "guard": {
+    "en": [
+      331,
+      134,
+      "6000a21be54411ce297b85f0899a68971ed15de13ac1945041809e864e4153d7"
+    ],
+    "zh": [
+      93,
+      20,
+      "c9992064297e694e245ff4efd833e87d1ba7aa38b774a4fcbab7adef84754d6a"
+    ]
+  },
+  "master_sha": "9bc94cc5bf48dca64520afe325cd31e3841281060c76e2ff58aed9c20a51cff1",
+  "locked": true
+}

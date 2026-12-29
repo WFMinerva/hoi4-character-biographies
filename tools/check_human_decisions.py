@@ -30,6 +30,17 @@ require(pu_ref>=1,'完整版溥仪动态身份desc补挂缺失')
 
 decisions=load_json(ROOT/'workbench/decisions/human_decisions.json')
 
+english_rules = [r for r in decisions.get('rules', []) if r.get('id') == 'en_equivalent_candidate']
+require(len(english_rules) == 1 and english_rules[0].get('status') == 'confirmed'
+        and english_rules[0].get('scope') == {
+            'source': 'v2.0-stable', 'language': 'english',
+            'content': 'equivalent_biographies_only', 'admission': 'isolated_candidate_only',
+            'human_reviewed': False, 'waive_owner_playtest': False, 'publish': False,
+        }, '等义英译仅限隔离候选，不得冒记人工、免测或发布')
+require(any(r.get('id') == 'ai_text_review' and r.get('status') == 'confirmed'
+            and r.get('decision') == 'AI或外部写手正文未经人工审核不得进入发布源码。'
+            for r in decisions.get('rules', [])), '通用人工审核规则须保留')
+
 # Parity: machine and human ledgers must expose the exact same item IDs and
 # statuses. Markers are HTML comments, so the human document stays readable.
 md_path=ROOT/'docs/HUMAN_DECISIONS.md'

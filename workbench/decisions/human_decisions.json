@@ -28,6 +28,21 @@
       "decision": "AI或外部写手正文未经人工审核不得进入发布源码。"
     },
     {
+      "id": "en_equivalent_candidate",
+      "status": "confirmed",
+      "date": "2026-12-27",
+      "decision": "机主授权 AI 对 v2.0 已定简中小传等义英译实施独立翻译、双向复核、英文单读、盲测、返修复审和候选裁决。未通过隔离，不记人工通过。其余规则不变。",
+      "scope": {
+        "source": "v2.0-stable",
+        "language": "english",
+        "content": "equivalent_biographies_only",
+        "admission": "isolated_candidate_only",
+        "human_reviewed": false,
+        "waive_owner_playtest": false,
+        "publish": false
+      }
+    },
+    {
       "id": "edition_scope",
       "status": "confirmed",
       "decision": "v2.0 合一版沿用原兼容版物品，独立路径，标准默认，扩展和停止脚本写入手选。旧全量版 v130i 保留原文件并停止更新。"

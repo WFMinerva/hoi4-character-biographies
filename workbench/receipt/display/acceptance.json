@@ -1,0 +1,100 @@
+{
+  "version": "rc03",
+  "date": "2026-12-27",
+  "scope": "统筹根据双语实机字形测试授权，只改显示层。原文、身份、挂接、停撤、姓名和发行状态均沿用 rc02。",
+  "release_approved": false,
+  "game_verified_by_packager": false,
+  "parent": "3331dc334862fe79226a49af5485b719c7ed531319d5b92efe399fabe8940955",
+  "source_authority_sha": "9e55f74a81c45b9ff262db21842a6d0174b36026f9e9d2740eceb3234b7e8892",
+  "inputs_sha": "69a8095edae65bde304d6e435d4a10ab875120a5201c1bc88770f21db6622f36",
+  "zip_sha": "c8280dbdd39b18d9cceff9410d9709b8d4bddb7880228902b2158e41a6d4dea6",
+  "manifest_sha": "09b3c8c5cc37d51a251959d3d20e6ec180c4d885bef53e283cc8b9054c3bd21c",
+  "keys_sha": "f92c10bafc08a5ad10221d204eb75ba992542346ab200f6057cb376c0cff366e",
+  "display_sha": "19ca64a68fea63716a15161eef0f025678fc03dc2652e5628ab800be074ec20a",
+  "counts": {
+    "zh": {
+      "direct": 25,
+      "keys": 25,
+      "ids": [
+        80,
+        81,
+        402,
+        413,
+        1915,
+        1923,
+        1930,
+        1953,
+        1957,
+        1961,
+        1962,
+        3325
+      ]
+    },
+    "en": {
+      "direct": 22,
+      "keys": 39,
+      "ids": [
+        680,
+        704,
+        707,
+        1213,
+        1215,
+        1216,
+        1450,
+        1451,
+        2268,
+        2281,
+        2295,
+        2324,
+        2331,
+        2373,
+        2601,
+        2822,
+        2924,
+        2928,
+        2931,
+        3570,
+        3577
+      ]
+    }
+  },
+  "assets": {
+    "gfx/texticons/cbio_m020_04e8.dds": "7c52ed2a2e58d4dab7372b968b242f7506d586df81994fc0028f5a463fd7434c",
+    "interface/cbio_m020_04e8.gfx": "10dc3df798149792d92b5737443aff6021ad6c507067fb087c65a285da4aae28"
+  },
+  "wordbooks": [
+    "china_bio_v2.0/localisation/english/cbio_biographies_l_english.yml",
+    "china_bio_v2.0/localisation/simp_chinese/zz_v113c_china_l_simp_chinese.yml",
+    "china_bio_v2.0/localisation/simp_chinese/zz_v114l_cze_l_simp_chinese.yml"
+  ],
+  "english": {
+    "Ș": "Ş",
+    "ș": "ş",
+    "ț": "ţ",
+    "ạ": "a",
+    "ả": "a",
+    "ấ": "â",
+    "ầ": "â",
+    "ậ": "â",
+    "ế": "ê",
+    "ễ": "ê",
+    "ố": "ô"
+  },
+  "chinese": {
+    "Č": "C",
+    "ř": "r"
+  },
+  "L005": {
+    "id": 2601,
+    "scope": "英文仅去英文名后括注，原文及中文保留下村治。",
+    "before": "Osamu Shimomura (下村治) was an economist",
+    "after": "Osamu Shimomura was an economist"
+  },
+  "M020": {
+    "id": 3325,
+    "key": "MON_olziytrygyn_badrak_desc",
+    "source": "Өлзийтийн Бадрах",
+    "screen": "£GFX_cbio_m020_04e8_texticon£лзийтийн Бадрах",
+    "decision": "机主保留蒙古文全名。统筹依据自绘单字图标实测准许该键原位显示首字，无空格，不覆盖全局字体。"
+  }
+}
