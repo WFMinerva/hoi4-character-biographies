@@ -16,7 +16,7 @@
 | 发布闸门 / 工坊上传 | `docs/RELEASE_CHECKLIST.md` / `docs/WORKSHOP_UPLOAD.md` |
 | 工程 / 文本 / 环境 / 底库手册 | `docs/ENGINEERING_PLAYBOOK.md`、`docs/TEXT_PROCESSING_PLAYBOOK.md`、`docs/LOCAL_REPOSITORY_GUIDE.md`、`docs/AUDIT_DATA_GUIDE.md`（按任务选读） |
 | 高风险任务卡机制 | `docs/scaffold/任务卡机制说明.md` |
-| 实机证据制度 | `docs/testing/`（仅发布、稳定版转正与高风险回归要求完整归档） |
+| 实机验收 | [证据分层与临时游戏副本清理](docs/maintenance/维护与重构标准流程_适配版.md#实机验收收尾) · [完整归档制度](docs/testing/实机回归归档制度_钢四裁剪版.md)（仅发布、稳定版转正与高风险回归要求完整归档） |
 | 历史文档 | `docs/archive/`（只读追溯，不得反向覆盖现行规则） |
 
 机器环境（Python、游戏路径、steamcmd、模型配置）以本机运行时识别为准，不写入共享文档。
