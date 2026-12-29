@@ -28,3 +28,37 @@ jobs:
           python tools/verify_build.py --version v2.1
           python tools/build_release.py --version v2.0
           python tools/verify_build.py --version v2.0
+
+  # Run once on the corrective push. Exercise the original tag with a canonical Windows TEMP.
+  verify-v21-tag:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '5252f851a950151c31da4200a4de9d2aedec883e'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check out and audit the unmodified v2.1 release
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tag = git rev-parse 'refs/tags/v2.1-stable^{commit}'
+          if ($tag -ne '5252f851a950151c31da4200a4de9d2aedec883e' -or (git rev-parse 'HEAD^') -ne $tag) {
+            throw 'Unexpected v2.1 release or parent'
+          }
+          git diff --exit-code $tag HEAD -- . ':(exclude)tools/test_unified.py' ':(exclude).github/workflows/audit.yml'
+          git switch --detach $tag
+          $env:TEMP = python -c "from pathlib import Path; import tempfile; print(Path(tempfile.gettempdir()).resolve(strict=True))"
+          $env:TMP = $env:TEMP
+          $env:TMPDIR = $env:TEMP
+          python tools/self_test.py
+          python tools/audit_all.py --skip-vanilla
+          python tools/report_baseline.py
+          python tools/plan_unified.py
+          python tools/build_release.py
+          python tools/verify_build.py --version v2.1
+          python tools/build_release.py --version v2.0
+          python tools/verify_build.py --version v2.0

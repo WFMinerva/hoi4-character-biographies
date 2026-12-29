@@ -140,8 +140,12 @@ def test_unified(root, run, setup_git_fixture, git):
 def exercise_inherited_eof(root, fx, setup_git_fixture, git, vanilla):
     from check_rebuild_whitespace import GER_ADVISORS, unauthorized_whitespace
 
-    def scan():
-        return unauthorized_whitespace(fx, vanilla, "HEAD")
+    # Windows TEMP may use an 8.3 alias. Match the canonical root used by common.ROOT.
+    fx = fx.resolve(strict=True)
+
+    def expect_inherited(stage):
+        errors, count = unauthorized_whitespace(fx, vanilla, "HEAD")
+        assert not errors and count == 1, (stage, errors, count)
 
     current = fx / "src/unified_v21" / GER_ADVISORS
     previous = fx / "src/shared" / GER_ADVISORS
@@ -152,9 +156,9 @@ def exercise_inherited_eof(root, fx, setup_git_fixture, git, vanilla):
     current.parent.mkdir(parents=True)
     shutil.copyfile(root / current.relative_to(fx), current)
     # New files must receive identical scrutiny before and after staging.
-    assert scan() == ([], 1)
+    expect_inherited("untracked")
     git(fx, "add", current.relative_to(fx).as_posix())
-    assert scan() == ([], 1)
+    expect_inherited("staged")
     for path, corrupt in (
         (current, lambda b: b + b"\n"),
         (current, lambda b: b.replace(b":", b": ", 1)),
@@ -164,15 +168,15 @@ def exercise_inherited_eof(root, fx, setup_git_fixture, git, vanilla):
     ):
         data = path.read_bytes()
         path.write_bytes(corrupt(data))
-        errors, count = scan()
-        assert count == 0 and any(GER_ADVISORS in e for e in errors), path
+        errors, count = unauthorized_whitespace(fx, vanilla, "HEAD")
+        assert count == 0 and any(GER_ADVISORS in e for e in errors), (path.relative_to(fx), errors, count)
         path.write_bytes(data)
     elsewhere = current.with_name("elsewhere.yml")
     elsewhere.write_bytes(current.read_bytes())
-    errors, count = scan()
-    assert count == 1 and any("elsewhere.yml" in e for e in errors)
+    errors, count = unauthorized_whitespace(fx, vanilla, "HEAD")
+    assert count == 1 and any("elsewhere.yml" in e for e in errors), ("other file", errors, count)
     elsewhere.unlink()
-    assert scan() == ([], 1)
+    expect_inherited("restored")
     print("OK  v2.1: 旧词表尾行继承、两版正文与批准摘要、未跟踪及暂存空白")
 
 
