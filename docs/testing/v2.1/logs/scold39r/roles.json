@@ -1,0 +1,629 @@
+{
+  "run": "scold39r",
+  "date": "1939.11.1.2",
+  "digest": "6d2d09cc086a5cfb8f70182f845fd9d5ec7cb85b4b87a96434bd7cd899d7314a",
+  "total": 13189,
+  "held": 1217,
+  "unresolved": [],
+  "unclaimedAdvisors": [],
+  "targets": [
+    {
+      "sid": "65/country_leader/1",
+      "token": "ALB_tefik_mborja",
+      "tag": "ALB",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "CBIO_ALB_tefik_mborja_desc",
+      "key": "CBIO_ALB_tefik_mborja_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 267,
+        "source": "mod",
+        "sha256": "c87f5b93d8f08ef2a05128bdf616b18ec40dd1c920919439c4b2c008d0cc246e"
+      }
+    },
+    {
+      "sid": "1064/country_leader/1",
+      "token": "COS_lisandro_barillas",
+      "tag": "COS",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "CBIO_COS_lisandro_barillas_desc",
+      "key": "CBIO_COS_lisandro_barillas_desc",
+      "lookup": {
+        "status": "missing",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1745/advisor/1",
+      "token": "FRA_leon_blum",
+      "tag": "FRA",
+      "role": "advisor",
+      "slot": "political_advisor",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "CBIO_FRA_leon_blum_desc",
+      "key": "leon_blum_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 423,
+        "source": "mod",
+        "sha256": "6097cd2d1f9a496486c2252466570336adc61fe2ba5c14cdc216fc5b9359dc8d"
+      }
+    },
+    {
+      "sid": "1745/country_leader/1",
+      "token": "FRA_leon_blum",
+      "tag": "FRA",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1801/country_leader/1",
+      "token": "GER_adolf_hitler",
+      "tag": "GER",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "GER_adolf_hitler_desc",
+      "key": "GER_adolf_hitler_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 683,
+        "source": "mod",
+        "sha256": "09a2b25699a70589e0364cff911956602fc4bde9d3095bc87cc627e78c6c6345"
+      }
+    },
+    {
+      "sid": "1813/country_leader/1",
+      "token": "GER_wilhelm_pieck",
+      "tag": "GER",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "CBIO_GER_wilhelm_pieck_desc",
+      "key": "CBIO_GER_wilhelm_pieck_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 263,
+        "source": "mod",
+        "sha256": "b50bb81d08643b2e96580122d11eb090af1ed72cb672163b67568df775abdadc"
+      }
+    },
+    {
+      "sid": "4141/advisor/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "advisor",
+      "slot": "political_advisor",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "CBIO_ROM_ion_antonescu_desc",
+      "key": "ROM_ion_antonescu_advisor_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "4141/advisor/2",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "advisor",
+      "slot": "army_chief",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "CBIO_ROM_ion_antonescu_desc",
+      "key": "ROM_ion_antonescu_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "4141/country_leader/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "4141/corps_commander/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "corps_commander",
+      "slot": "",
+      "held": true,
+      "category": "unit_roster",
+      "field": "CBIO_ROM_ion_antonescu_desc",
+      "key": "CBIO_ROM_ion_antonescu_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "6195/country_leader/1",
+      "token": "LIB_edwin_barclay",
+      "tag": "LIB",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "POLITICS_EDWIN_BARCLAY_DESC",
+      "key": "POLITICS_EDWIN_BARCLAY_DESC",
+      "lookup": {
+        "status": "ok",
+        "chars": 334,
+        "source": "mod",
+        "sha256": "6bd1b03d0616632a927bb98d797348c0c011d4102bb7299fc9ca35b93fe21286"
+      }
+    },
+    {
+      "sid": "6234/country_leader/1",
+      "token": "ANG_jonas_lote",
+      "tag": "ANG",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "no_territory",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "6235/country_leader/1",
+      "token": "MZB_eduardo_tsonga",
+      "tag": "MZB",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "no_territory",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    }
+  ],
+  "control": {
+    "source": "v2.0/cold39/positions.csv",
+    "sha256": "b0e54dbaf441753f71d4af0bc2c77f57d22f11306d6f7dccb5c1061c0b520c53",
+    "expected": 4419,
+    "paired": 4419,
+    "changedFields": [],
+    "oldAndNowActive": 946,
+    "stockOrMissing": [
+      {
+        "sid": "523/advisor/1",
+        "token": "BRA_floriano_peixoto",
+        "tag": "BRA",
+        "role": "advisor",
+        "slot": "navy_chief",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_BRA_floriano_peixoto_desc",
+        "key": "CBIO_BRA_floriano_peixoto_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "c191a7733ccf0754fe699e0372cc8d63c55c448573e93a0e168598a489b3fe20",
+        "formerVerdict": "same"
+      },
+      {
+        "sid": "816/corps_commander/1",
+        "token": "CHI_zhu_shaoliang",
+        "tag": "CHI",
+        "role": "corps_commander",
+        "slot": "",
+        "held": true,
+        "category": "unit_roster",
+        "field": "CHI_zhu_shaoliang_desc",
+        "key": "CHI_zhu_shaoliang_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "324c5346e6c63b8b03327828b0ef94d392f15ef25ee1251128b3609f188b29ad",
+        "formerVerdict": "missing"
+      },
+      {
+        "sid": "1365/advisor/1",
+        "token": "ECU_hugo_endara_penaherrera",
+        "tag": "ECU",
+        "role": "advisor",
+        "slot": "theorist",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "ECU_hugo_endara_penaherrera_desc",
+        "key": "ECU_hugo_endara_penaherrera_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "3c7d5aee0e0043802f38fb06325dc685ba807c1230336898792f14a1d8776244",
+        "formerVerdict": "same"
+      },
+      {
+        "sid": "1366/advisor/1",
+        "token": "ECU_juan_ramon_castro",
+        "tag": "ECU",
+        "role": "advisor",
+        "slot": "navy_chief",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "ECU_juan_ramon_castro_desc",
+        "key": "ECU_juan_ramon_castro_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "8a5bc3df92881d5f162e409a2c8f134af0b748f6219ccf89366f21672428d876",
+        "formerVerdict": "same"
+      },
+      {
+        "sid": "1401/advisor/1",
+        "token": "ENG_bernard_montgomery",
+        "tag": "ENG",
+        "role": "advisor",
+        "slot": "theorist",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_ENG_bernard_montgomery_desc",
+        "key": "bernard_montgomery_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 30,
+          "source": "vanilla",
+          "sha256": "b3670a87a267c1d953ee044f170f9c7c269f2e37021abb682f32e2af53d83fd2"
+        },
+        "old": "35173e0aedccc236d95edefbf23343f4b60a6fb3b08ee935927d993b9e951965",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "1866/advisor/1",
+        "token": "GER_ludwig_beck",
+        "tag": "GER",
+        "role": "advisor",
+        "slot": "army_chief",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_GER_ludwig_beck_desc",
+        "key": "ludwig_beck_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 19,
+          "source": "vanilla",
+          "sha256": "471767f7068e9d01b05306fd092e513aac0fa123a3126aee8c19bf77b0f84f73"
+        },
+        "old": "d4470b66ebc41d08b27cd62b122de4228f8cb9eeb281895a97c1028a9914ecce",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "1871/advisor/2",
+        "token": "GER_hermann_goring",
+        "tag": "GER",
+        "role": "advisor",
+        "slot": "air_chief",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_GER_hermann_goring_desc",
+        "key": "goering_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 57,
+          "source": "vanilla",
+          "sha256": "9f3495ef0331a77dc504d0010ae7be5678967d418c1050b5df1b8735b23d85cd"
+        },
+        "old": "65bb8aded790e1af68471589182ea4365d3e8d1e7e06222ef6ea204a813f328e",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "3038/advisor/1",
+        "token": "MEX_abelardo_rodriguez",
+        "tag": "MEX",
+        "role": "advisor",
+        "slot": "high_command",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_MEX_abelardo_rodriguez_desc",
+        "key": "MEX_abelardo_rodriguez_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 95,
+          "source": "vanilla",
+          "sha256": "f8017ce13c04ab6c14d7a8d1a3f7086806822bac67632b0531d1106fc5e46d39"
+        },
+        "old": "a9ea6ac6b93e0d3cb1b3c0672995db49d4a7b0820514b1ec76cf612ae6f0b73f",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "3040/advisor/1",
+        "token": "MEX_othon_blanco",
+        "tag": "MEX",
+        "role": "advisor",
+        "slot": "navy_chief",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_MEX_othon_blanco_desc",
+        "key": "MEX_othon_blanco_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 59,
+          "source": "vanilla",
+          "sha256": "02b171f48cffb72d208ac055b9b85a1609fc6d1022aa60f4d98154ff54bd1ecf"
+        },
+        "old": "8706d567ffc1e493519e45f4af9644fbc623f83b18c33f8190bdd334164cd8e5",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "3057/advisor/1",
+        "token": "MEX_vicente_lombardo",
+        "tag": "MEX",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_MEX_vicente_lombardo_desc",
+        "key": "MEX_vicente_lombardo_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 39,
+          "source": "vanilla",
+          "sha256": "e5bb20a51ef6ccb9d416fba8a11993bd54a39ed9c3d714c33c5d48ec0946deee"
+        },
+        "old": "d3780a61a506be5a5c0cb286d9129b55ad8217f5804081121e6f5a17596ae9f6",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "3059/advisor/1",
+        "token": "MEX_bartolome_garcia_correa",
+        "tag": "MEX",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_MEX_bartolome_garcia_correa_desc",
+        "key": "MEX_bartolome_garcia_correa_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 53,
+          "source": "vanilla",
+          "sha256": "0d0ac487d60379f1b53b175b9dc5afdd40ac1975fdfa8a6e709f7a7d2f437720"
+        },
+        "old": "6bf5442d0ad9a931963baa8ea9f9883e1b3584035a6701812b280834d3879bbe",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "3187/advisor/1",
+        "token": "MON_dansrabilegyin_dogsam",
+        "tag": "MON",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "MON_dansrabilegyin_dogsam_desc",
+        "key": "MON_dansrabilegyin_dogsam_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "26f37f02e0482770cdafc2e028e39010b6a5a70f7e3124266f2ad0081b81dd33",
+        "formerVerdict": "missing"
+      },
+      {
+        "sid": "3310/advisor/1",
+        "token": "NIC_leonardo_arguello_vargas",
+        "tag": "NIC",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_NIC_leonardo_arguello_vargas_desc",
+        "key": "CBIO_NIC_leonardo_arguello_vargas_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "b2cb2b69be5c943ef3b053b00c69d51d869a14881725d56f43b5a40e2b53f2f8",
+        "formerVerdict": "same"
+      },
+      {
+        "sid": "3484/advisor/1",
+        "token": "OMA_rashid_al_kharusi",
+        "tag": "OMA",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "OMA_rashid_al_kharusi_desc",
+        "key": "OMA_rashid_al_kharusi_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "e5505de6780136643ad2e11962b8be2b4298793d530f8274e4fc2d5aa06a1c13",
+        "formerVerdict": "same"
+      },
+      {
+        "sid": "3981/advisor/1",
+        "token": "RAJ_bahadur_jayla_of_khoch_bahur",
+        "tag": "RAJ",
+        "role": "advisor",
+        "slot": "theorist",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_RAJ_bahadur_jayla_of_khoch_bahur_desc",
+        "key": "CBIO_RAJ_bahadur_jayla_of_khoch_bahur_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "a6b52d2d25d5378215006d36cda7aef01931275231eab679fa4a0a577b6b8b71",
+        "formerVerdict": "same"
+      },
+      {
+        "sid": "4430/advisor/1",
+        "token": "SOV_ivan_konev",
+        "tag": "SOV",
+        "role": "advisor",
+        "slot": "high_command",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_SOV_ivan_konev_desc",
+        "key": "ivan_konev_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 46,
+          "source": "vanilla",
+          "sha256": "90ca7fe015ffb541f4a4625040291e0c5af1d7472c18369340da2e48b7adfd9c"
+        },
+        "old": "9b6986ec87610d97912cdf5de52d1a85c7e43ae59623cce1e3dc5c1202b03e40",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "4845/advisor/1",
+        "token": "TIB_khemey_sonam_wangdi",
+        "tag": "TIB",
+        "role": "advisor",
+        "slot": "high_command",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "TIB_khemey_sonam_wangdi_desc",
+        "key": "TIB_khemey_sonam_wangdi_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "293d6667941177962e6923be96298492ee5d086dbc6e50b4b7029f10e07fe206",
+        "formerVerdict": "missing"
+      },
+      {
+        "sid": "4847/advisor/1",
+        "token": "TIB_reting_rimpoche",
+        "tag": "TIB",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "TIB_reting_rimpoche_desc",
+        "key": "TIB_reting_rimpoche_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "3b228c2513c2d4329396d31fce032afb35940a1abdf89a1d34b8fb4f9eef0628",
+        "formerVerdict": "missing"
+      },
+      {
+        "sid": "5250/corps_commander/1",
+        "token": "SIK_ishaq_musonov",
+        "tag": "SIK",
+        "role": "corps_commander",
+        "slot": "",
+        "held": true,
+        "category": "unit_roster",
+        "field": "SIK_ishaq_musonov_desc",
+        "key": "SIK_ishaq_musonov_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "5415d495e192e4953503df40e0981be9fe31a2cf7f3533539b2c725a8cceae72",
+        "formerVerdict": "missing"
+      },
+      {
+        "sid": "5381/advisor/1",
+        "token": "YEM_ahmad_al_hamid",
+        "tag": "YEM",
+        "role": "advisor",
+        "slot": "army_chief",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "YEM_ahmad_al_hamid_desc",
+        "key": "YEM_ahmad_al_hamid_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "b72c3f997a4e28ca83441aa757b4f4760ddb05a75972be1efbd08ab90ebddb87",
+        "formerVerdict": "same"
+      }
+    ],
+    "diff": {
+      "mod_ok": 802,
+      "none_missing": 12,
+      "mod_composite": 6,
+      "vanilla_ok": 8,
+      "heldChangedFromV20": 14
+    }
+  }
+}

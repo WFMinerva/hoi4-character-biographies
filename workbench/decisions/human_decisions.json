@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline": "v2.0-stable",
+  "baseline": "v2.1-stable",
   "rules": [
     {
       "id": "project_pure_bio",
@@ -40,6 +40,19 @@
         "human_reviewed": false,
         "waive_owner_playtest": false,
         "publish": false
+      }
+    },
+    {
+      "id": "rc04_promotion",
+      "status": "confirmed",
+      "date": "2026-12-29",
+      "decision": "机主授权按代理实测结果将已上架的 RC04 实测包转正为 v2.1，更新基准和记录、提交推送、打标签并发布 GitHub Release。本次免本人复测，不追认逐篇人工审核。",
+      "scope": {
+        "version": "v2.1",
+        "zip_sha256": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+        "waive_owner_playtest": true,
+        "human_reviewed": false,
+        "github_release": true
       }
     },
     {

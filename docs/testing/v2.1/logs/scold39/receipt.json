@@ -1,0 +1,45 @@
+{
+  "round": "scold39",
+  "aborted": true,
+  "version": "1.20.2.1",
+  "registration": "9a70d1eeaee45a34f7fd471ea8d12d8617250f72c8eac26f1780786c722b8392",
+  "innerFiles": 100,
+  "archive": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+  "lang": "simp_chinese",
+  "resolution": "1280x720",
+  "driver": "aa4b799a309376c5d42e0ebc3be16c7ee11dd4a43ed3b223dd2a9d013f6f07d6",
+  "settings": "2fbc3d5b475470dcdcc7853f7eed3d84ade6cf5200032f3752f2579e8d53b652",
+  "requested": {
+    "enabled_mods": [
+      "mod/ugc_3736859636.mod",
+      "mod/wslab.mod"
+    ],
+    "disabled_dlcs": []
+  },
+  "privateSamples": 2,
+  "focusHits": 0,
+  "protection": {
+    "profileUnchanged": true,
+    "protectedSteamFiles": 26,
+    "steamFilesExceptRemotecacheAndSocialUnchanged": true,
+    "steamSocialChanged": true,
+    "steamMetadataUnchanged": false,
+    "when": "2026-12-29T23:06:07+08:00"
+  },
+  "systemLog": "6436bf62d5d23a47ef64be4c2c66c0065f2f2d2924e4239de7846674aaf376c4",
+  "mods": [],
+  "dlc": 0,
+  "inGameStart": [],
+  "reason": "Interrupted before game load. Parent read a partially written worker start record. Repeated with atomic record publication.",
+  "raw": {
+    "error": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "game": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "setup": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_revisions": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verdict": "PASS",
+  "signatures": 0,
+  "errorLines": 0,
+  "logHash": ""
+}

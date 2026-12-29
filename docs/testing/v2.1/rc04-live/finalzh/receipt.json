@@ -1,0 +1,84 @@
+{
+  "original_receipt_sha256": "5194d25872a90f7beaf5c3d36103fcf7df5d5e1b4021571c44c4d2bbbe7e59a7",
+  "load": {
+    "input": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+    "registration": [
+      "WS Lab finalzh",
+      "china_bio_lite_v130i"
+    ],
+    "status": "LOADED",
+    "language": "simp_chinese",
+    "dates": [
+      "1939.8.14.12"
+    ],
+    "version": [
+      "Operation Postern v1.20.2.1.0f3f (263d)"
+    ],
+    "exitCode": 0
+  },
+  "raw_log_sha256": {
+    "game.log": "6f7cc49b426d10ed0e85a922760195711f836ae05ed8b4309bc73c9f1eb28782",
+    "error.log": "385ccde09bdfe129520a00398ef9c280ccff1e0839ba612667309558624bc4a1",
+    "text.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "setup.log": "fbe94253dac6fa729ec2c33877b10c6b54384f4675a6850e3c7757e30b1be117",
+    "code_revisions.log": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "check_logs_cbio": {
+    "verdict": "FAIL",
+    "counts": {
+      "error.log": 67
+    },
+    "setup": {
+      "exists": true,
+      "total_lines": 1555,
+      "cbio_lines": 0
+    }
+  },
+  "error_comparison": {
+    "reference": "basezh",
+    "state_names": {},
+    "new": {},
+    "absent": {}
+  },
+  "readback": {
+    "total": 7783,
+    "matched": 7783,
+    "observed": 7783,
+    "modes": [
+      "KEEP"
+    ],
+    "byoperation": {
+      "原转引": 1025,
+      "范围外": 872,
+      "改正文": 5632,
+      "label": 235,
+      "配套姓名": 3,
+      "沿用原文": 16
+    },
+    "dlc": [
+      "Man the Guns yes",
+      "By Blood Alone no",
+      "Gotterdammerung no",
+      "Arms Against Tyranny no",
+      "No Step Back no",
+      "To The Bitter End no"
+    ],
+    "extra": 0,
+    "missing": 0,
+    "scope": {
+      "active": 7548,
+      "other": 224,
+      "special": 2,
+      "external": 1,
+      "rules": 8
+    },
+    "groupsMatched": {
+      "active": 7548,
+      "other": 224,
+      "special": 2,
+      "external": 1,
+      "rules": 8
+    },
+    "referenceLines": 7783
+  }
+}

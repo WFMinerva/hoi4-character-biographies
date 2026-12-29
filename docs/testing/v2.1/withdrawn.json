@@ -1,0 +1,80 @@
+{
+  "szh1": {
+    "COS_lisandro_barillas": {
+      "sid": "1064/country_leader/1",
+      "field": "",
+      "category": "opposition",
+      "party": "fascism"
+    },
+    "COS_jorge_peralta": {
+      "sid": "1065/country_leader/1",
+      "field": "",
+      "category": "opposition",
+      "party": "neutrality"
+    },
+    "ANG_jonas_lote": {
+      "sid": "6234/country_leader/1",
+      "field": "",
+      "category": "no_territory",
+      "party": "neutrality"
+    },
+    "MZB_eduardo_tsonga": {
+      "sid": "6235/country_leader/1",
+      "field": "",
+      "category": "no_territory",
+      "party": "neutrality"
+    }
+  },
+  "szh2r": {
+    "COS_lisandro_barillas": {
+      "sid": "1064/country_leader/1",
+      "field": "",
+      "category": "opposition",
+      "party": "fascism"
+    },
+    "COS_jorge_peralta": {
+      "sid": "1065/country_leader/1",
+      "field": "",
+      "category": "opposition",
+      "party": "neutrality"
+    },
+    "ANG_jonas_lote": {
+      "sid": "6234/country_leader/1",
+      "field": "",
+      "category": "no_territory",
+      "party": "neutrality"
+    },
+    "MZB_eduardo_tsonga": {
+      "sid": "6235/country_leader/1",
+      "field": "",
+      "category": "no_territory",
+      "party": "neutrality"
+    }
+  },
+  "szh3": {
+    "COS_lisandro_barillas": {
+      "sid": "1064/country_leader/1",
+      "field": "",
+      "category": "opposition",
+      "party": "fascism"
+    },
+    "COS_jorge_peralta": {
+      "sid": "1065/country_leader/1",
+      "field": "",
+      "category": "opposition",
+      "party": "neutrality"
+    },
+    "ANG_jonas_lote": {
+      "sid": "6234/country_leader/1",
+      "field": "",
+      "category": "no_territory",
+      "party": "neutrality"
+    },
+    "MZB_eduardo_tsonga": {
+      "sid": "6235/country_leader/1",
+      "field": "",
+      "category": "no_territory",
+      "party": "neutrality"
+    }
+  }
+}

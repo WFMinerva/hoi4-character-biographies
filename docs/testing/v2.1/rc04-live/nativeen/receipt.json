@@ -1,0 +1,42 @@
+{
+  "original_receipt_sha256": "9653ff72f034787ebfb8da1105da56133ce33aa9e3e6185862f2057cca6b5a83",
+  "load": {
+    "input": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+    "registration": [
+      "china_bio_lite_v130i"
+    ],
+    "status": "LOADED",
+    "language": "english",
+    "dates": [
+      "1936.1.1.12"
+    ],
+    "version": [
+      "Operation Postern v1.20.2.1.0f3f (5f1a)"
+    ],
+    "exitCode": 0
+  },
+  "raw_log_sha256": {
+    "game.log": "edb1c6fce19a251536a35f6afdfe34be6559f64e3a2d14cfb675bbdc1fdac1d3",
+    "error.log": "ccc1d24c5a497ca0271c085be079f57c04990412c1c2bf625e1b0a029ca5e0dd",
+    "text.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "setup.log": "7b633bfffe8e614b519d79c2e4614b5be3af2d9de6f8c20dc660d20d6ee6cd39",
+    "code_revisions.log": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "check_logs_cbio": {
+    "verdict": "FAIL",
+    "counts": {
+      "error.log": 54
+    },
+    "setup": {
+      "exists": true,
+      "total_lines": 1555,
+      "cbio_lines": 0
+    }
+  },
+  "error_comparison": {
+    "reference": "baseen",
+    "state_names": {},
+    "new": {},
+    "absent": {}
+  }
+}

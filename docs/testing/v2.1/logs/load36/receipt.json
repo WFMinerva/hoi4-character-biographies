@@ -1,0 +1,55 @@
+{
+  "round": "load36",
+  "aborted": true,
+  "version": "1.20.2.1",
+  "registration": "9a70d1eeaee45a34f7fd471ea8d12d8617250f72c8eac26f1780786c722b8392",
+  "innerFiles": 100,
+  "archive": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+  "lang": "simp_chinese",
+  "resolution": "1280x720",
+  "driver": "551c837332c20f4d9caedffbb2fffe4025acbff52534f95318ca94eec604af72",
+  "settings": "2fbc3d5b475470dcdcc7853f7eed3d84ade6cf5200032f3752f2579e8d53b652",
+  "requested": {
+    "enabled_mods": [
+      "mod/ugc_3736859636.mod",
+      "mod/wslab.mod"
+    ],
+    "disabled_dlcs": []
+  },
+  "privateSamples": 93,
+  "focusHits": 0,
+  "started": "2026-12-29T22:59:27+08:00",
+  "ended": "2026-12-29T23:00:00+08:00",
+  "flags": [
+    "-gdpr-compliant",
+    "-nosound",
+    "-continuelastsave",
+    "-start_speed=5"
+  ],
+  "exit": 0,
+  "forced": false,
+  "protection": {
+    "profileUnchanged": true,
+    "platformUnchanged": true,
+    "when": "2026-12-29T23:00:04+08:00"
+  },
+  "systemLog": "9d40e6ce1efa8ddf3d50cacdbc06133fe3e60097969d28b2690833b40144c563",
+  "mods": [
+    "WS Lab cbxlite36",
+    "china_bio_lite_v130i"
+  ],
+  "dlc": 0,
+  "inGameStart": [],
+  "reason": "Offline diagnostic stopped with 0 DLC",
+  "raw": {
+    "error": "00e5020281efbe9c8a34230ac8d12d8321725d0aae6fb2058f48baeaa8ae8dd8",
+    "game": "478690117318215c1463457f9d0ee706a92a6ba150eb0da9323da4c03e891909",
+    "setup": "b3afc2753cf0b31108cafa4941ca63ed56e101e6834d3406dcfd0c093d36a22e",
+    "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_revisions": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "verdict": "FAIL",
+  "signatures": 54,
+  "errorLines": 54,
+  "logHash": "0f3f565d9"
+}

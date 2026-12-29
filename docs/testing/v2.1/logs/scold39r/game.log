@@ -1,0 +1,106 @@
+[23:06:19][no_game_date]: 4497 defines loaded
+[23:06:34][no_game_date]: Loaded 13414 provinces.
+[23:06:38][no_game_date]: Resetting game
+[23:06:39][1939.08.14.12]: Executing History from -1.1.1.1 to  2.1.1.1
+[23:06:40][1939.08.14.12]: Executing History from 2.1.1.1 to  1939.8.14.12
+[23:06:40][1939.08.14.12]: Fully cantons activated
+[23:06:40][1939.08.14.12]: Very cantons activated
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Enumerating effects:
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4440: 1 SumSoFar=0
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4441: 1 SumSoFar=1
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4442: 1 SumSoFar=2
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4443: 1 SumSoFar=3
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Total=4.0000
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Rolled=1.5892
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Executing=common/scripted_effects/00_scripted_effects.txt:4441
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Enumerating effects:
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4440: 1 SumSoFar=0
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4441: 1 SumSoFar=1
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4442: 1 SumSoFar=2
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4443: 1 SumSoFar=3
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Total=4.0000
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Rolled=3.4293
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Executing=common/scripted_effects/00_scripted_effects.txt:4443
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Enumerating effects:
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4440: 1 SumSoFar=0
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4441: 1 SumSoFar=1
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4442: 1 SumSoFar=2
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4443: 1 SumSoFar=3
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Total=4.0000
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Rolled=1.3063
+[23:06:40][1939.08.14.12]: common/scripted_effects/00_scripted_effects.txt:4436: random_list: Executing=common/scripted_effects/00_scripted_effects.txt:4441
+[23:06:52][1939.10.01.02]:
+
+		[[ Launching SINGLEPLAYER-game ]]
+	Start-date: 1939.10.1.2
+
+[23:06:53][1939.10.01.02]: Start RestoreDeviceObjects
+[23:06:54][1939.10.01.02]: End RestoreDeviceObjects
+[23:06:56][1939.10.01.24]: WS cbxv21cold39 DAY GER count=1 ships=111
+[23:06:56][1939.10.01.24]: WS cbxv21cold39 HUMAN GER
+[23:06:56][1939.10.01.24]: WS cbxv21cold39 DAILY_BBA yes
+[23:06:57][1939.10.02.24]: WS cbxv21cold39 DAY GER count=2 ships=111
+[23:06:57][1939.10.02.24]: WS cbxv21cold39 HUMAN GER
+[23:06:58][1939.10.03.24]: WS cbxv21cold39 DAY GER count=3 ships=112
+[23:06:58][1939.10.03.24]: WS cbxv21cold39 HUMAN GER
+[23:06:59][1939.10.04.24]: WS cbxv21cold39 DAY GER count=4 ships=112
+[23:06:59][1939.10.04.24]: WS cbxv21cold39 HUMAN GER
+[23:06:59][1939.10.05.24]: WS cbxv21cold39 DAY GER count=5 ships=112
+[23:06:59][1939.10.05.24]: WS cbxv21cold39 HUMAN GER
+[23:07:00][1939.10.06.24]: WS cbxv21cold39 DAY GER count=6 ships=112
+[23:07:00][1939.10.06.24]: WS cbxv21cold39 HUMAN GER
+[23:07:01][1939.10.07.24]: WS cbxv21cold39 DAY GER count=7 ships=112
+[23:07:01][1939.10.07.24]: WS cbxv21cold39 HUMAN GER
+[23:07:02][1939.10.08.24]: WS cbxv21cold39 DAY GER count=8 ships=112
+[23:07:02][1939.10.08.24]: WS cbxv21cold39 HUMAN GER
+[23:07:03][1939.10.09.24]: WS cbxv21cold39 DAY GER count=9 ships=112
+[23:07:03][1939.10.09.24]: WS cbxv21cold39 HUMAN GER
+[23:07:04][1939.10.10.24]: WS cbxv21cold39 DAY GER count=10 ships=112
+[23:07:04][1939.10.10.24]: WS cbxv21cold39 HUMAN GER
+[23:07:05][1939.10.11.24]: WS cbxv21cold39 DAY GER count=11 ships=112
+[23:07:05][1939.10.11.24]: WS cbxv21cold39 HUMAN GER
+[23:07:05][1939.10.12.24]: WS cbxv21cold39 DAY GER count=12 ships=112
+[23:07:05][1939.10.12.24]: WS cbxv21cold39 HUMAN GER
+[23:07:06][1939.10.13.24]: WS cbxv21cold39 DAY GER count=13 ships=112
+[23:07:06][1939.10.13.24]: WS cbxv21cold39 HUMAN GER
+[23:07:07][1939.10.14.24]: WS cbxv21cold39 DAY GER count=14 ships=112
+[23:07:07][1939.10.14.24]: WS cbxv21cold39 HUMAN GER
+[23:07:08][1939.10.15.24]: WS cbxv21cold39 DAY GER count=15 ships=112
+[23:07:08][1939.10.15.24]: WS cbxv21cold39 HUMAN GER
+[23:07:09][1939.10.16.24]: WS cbxv21cold39 DAY GER count=16 ships=112
+[23:07:09][1939.10.16.24]: WS cbxv21cold39 HUMAN GER
+[23:07:10][1939.10.17.21]: Very cantons activated
+[23:07:10][1939.10.17.24]: WS cbxv21cold39 DAY GER count=17 ships=112
+[23:07:10][1939.10.17.24]: WS cbxv21cold39 HUMAN GER
+[23:07:11][1939.10.18.24]: WS cbxv21cold39 DAY GER count=18 ships=112
+[23:07:11][1939.10.18.24]: WS cbxv21cold39 HUMAN GER
+[23:07:12][1939.10.19.24]: WS cbxv21cold39 DAY GER count=19 ships=112
+[23:07:12][1939.10.19.24]: WS cbxv21cold39 HUMAN GER
+[23:07:12][1939.10.20.24]: WS cbxv21cold39 DAY GER count=20 ships=112
+[23:07:12][1939.10.20.24]: WS cbxv21cold39 HUMAN GER
+[23:07:13][1939.10.21.24]: WS cbxv21cold39 DAY GER count=21 ships=112
+[23:07:13][1939.10.21.24]: WS cbxv21cold39 HUMAN GER
+[23:07:14][1939.10.22.24]: WS cbxv21cold39 DAY GER count=22 ships=112
+[23:07:14][1939.10.22.24]: WS cbxv21cold39 HUMAN GER
+[23:07:15][1939.10.23.24]: WS cbxv21cold39 DAY GER count=23 ships=112
+[23:07:15][1939.10.23.24]: WS cbxv21cold39 HUMAN GER
+[23:07:16][1939.10.24.24]: WS cbxv21cold39 DAY GER count=24 ships=112
+[23:07:16][1939.10.24.24]: WS cbxv21cold39 HUMAN GER
+[23:07:17][1939.10.25.24]: WS cbxv21cold39 DAY GER count=25 ships=112
+[23:07:17][1939.10.25.24]: WS cbxv21cold39 HUMAN GER
+[23:07:18][1939.10.26.24]: WS cbxv21cold39 DAY GER count=26 ships=112
+[23:07:18][1939.10.26.24]: WS cbxv21cold39 HUMAN GER
+[23:07:19][1939.10.27.24]: WS cbxv21cold39 DAY GER count=27 ships=112
+[23:07:19][1939.10.27.24]: WS cbxv21cold39 HUMAN GER
+[23:07:20][1939.10.28.24]: WS cbxv21cold39 DAY GER count=28 ships=112
+[23:07:20][1939.10.28.24]: WS cbxv21cold39 HUMAN GER
+[23:07:20][1939.10.29.24]: WS cbxv21cold39 DAY GER count=29 ships=112
+[23:07:20][1939.10.29.24]: WS cbxv21cold39 HUMAN GER
+[23:07:21][1939.10.30.24]: WS cbxv21cold39 DAY GER count=30 ships=112
+[23:07:21][1939.10.30.24]: WS cbxv21cold39 HUMAN GER
+[23:07:22][1939.10.31.24]: WS cbxv21cold39 DAY GER count=31 ships=113
+[23:07:22][1939.10.31.24]: WS cbxv21cold39 HUMAN GER
+[23:07:24][1939.11.01.24]: WS cbxv21cold39 DAY GER count=32 ships=113
+[23:07:24][1939.11.01.24]: WS cbxv21cold39 HUMAN GER
+[23:07:25][1939.11.02.24]: WS cbxv21cold39 DAY GER count=33 ships=113
+[23:07:25][1939.11.02.24]: WS cbxv21cold39 HUMAN GER

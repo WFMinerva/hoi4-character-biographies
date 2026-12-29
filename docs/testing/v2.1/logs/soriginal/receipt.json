@@ -1,0 +1,51 @@
+{
+  "round": "soriginal",
+  "aborted": false,
+  "version": "1.20.2.1",
+  "registration": null,
+  "innerFiles": 0,
+  "archive": null,
+  "lang": "simp_chinese",
+  "resolution": "1440x900",
+  "driver": "b8624b4593e993a5aa13b72b40b9003e4666fdbae9b32b64cc69f1a2ca3fe9f3",
+  "settings": "9498396b88bde9dae4941ad39f4ef24254b4ecdf6d837b675a95369282c19cc5",
+  "requested": {
+    "enabled_mods": [],
+    "disabled_dlcs": []
+  },
+  "privateSamples": 195,
+  "focusHits": 0,
+  "started": "2026-12-29T23:17:50+08:00",
+  "ended": "2026-12-29T23:19:00+08:00",
+  "flags": [
+    "-gdpr-compliant",
+    "-nosound",
+    "-pause"
+  ],
+  "exit": 0,
+  "forced": false,
+  "protection": {
+    "profileUnchanged": true,
+    "protectedSteamFiles": 26,
+    "steamFilesExceptRemotecacheAndSocialUnchanged": true,
+    "steamSocialChanged": true,
+    "steamMetadataUnchanged": false,
+    "when": "2026-12-29T23:19:04+08:00"
+  },
+  "systemLog": "eb6966d2e32b6bbb40fd02ac40156ec6b94f1b6c8000528113b00803816cb162",
+  "mods": [],
+  "dlc": 43,
+  "inGameStart": [],
+  "menuOnly": true,
+  "raw": {
+    "error": "f0e08cb40e115db85871d3016ce61606d32dc0fa0bf0107c7e8450a706b21c5b",
+    "game": "dc0b12f519b6c362f12c23640a861ab483753059182f1a7792a6857972594e94",
+    "setup": "4e7314b0b7c820d415a363a4c3dc7b8333728b9e9ea22023e8a5c092386d8f35",
+    "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_revisions": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "verdict": "FAIL",
+  "signatures": 4,
+  "errorLines": 51,
+  "logHash": "0f3f565d9"
+}

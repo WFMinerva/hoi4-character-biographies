@@ -1,0 +1,290 @@
+{
+  "run": "sload36",
+  "date": "1936.3.1.2",
+  "digest": "9f6efbc06f5ca3e3b9546ebcae93e8ecf840f09359b5980ef293911fb93b326f",
+  "total": 13175,
+  "held": 502,
+  "unresolved": [],
+  "unclaimedAdvisors": [],
+  "targets": [
+    {
+      "sid": "65/country_leader/1",
+      "token": "ALB_tefik_mborja",
+      "tag": "ALB",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "CBIO_ALB_tefik_mborja_desc",
+      "key": "CBIO_ALB_tefik_mborja_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 267,
+        "source": "mod",
+        "sha256": "c87f5b93d8f08ef2a05128bdf616b18ec40dd1c920919439c4b2c008d0cc246e"
+      }
+    },
+    {
+      "sid": "1064/country_leader/1",
+      "token": "COS_lisandro_barillas",
+      "tag": "COS",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "CBIO_COS_lisandro_barillas_desc",
+      "key": "CBIO_COS_lisandro_barillas_desc",
+      "lookup": {
+        "status": "missing",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1745/advisor/1",
+      "token": "FRA_leon_blum",
+      "tag": "FRA",
+      "role": "advisor",
+      "slot": "political_advisor",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "CBIO_FRA_leon_blum_desc",
+      "key": "leon_blum_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 423,
+        "source": "mod",
+        "sha256": "6097cd2d1f9a496486c2252466570336adc61fe2ba5c14cdc216fc5b9359dc8d"
+      }
+    },
+    {
+      "sid": "1801/country_leader/1",
+      "token": "GER_adolf_hitler",
+      "tag": "GER",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "GER_adolf_hitler_desc",
+      "key": "GER_adolf_hitler_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 683,
+        "source": "mod",
+        "sha256": "09a2b25699a70589e0364cff911956602fc4bde9d3095bc87cc627e78c6c6345"
+      }
+    },
+    {
+      "sid": "1813/country_leader/1",
+      "token": "GER_wilhelm_pieck",
+      "tag": "GER",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "CBIO_GER_wilhelm_pieck_desc",
+      "key": "CBIO_GER_wilhelm_pieck_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 263,
+        "source": "mod",
+        "sha256": "b50bb81d08643b2e96580122d11eb090af1ed72cb672163b67568df775abdadc"
+      }
+    },
+    {
+      "sid": "4141/advisor/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "advisor",
+      "slot": "political_advisor",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "CBIO_ROM_ion_antonescu_desc",
+      "key": "ROM_ion_antonescu_advisor_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "4141/advisor/2",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "advisor",
+      "slot": "army_chief",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "CBIO_ROM_ion_antonescu_desc",
+      "key": "ROM_ion_antonescu_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "4141/corps_commander/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "corps_commander",
+      "slot": "",
+      "held": true,
+      "category": "unit_roster",
+      "field": "CBIO_ROM_ion_antonescu_desc",
+      "key": "CBIO_ROM_ion_antonescu_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "6195/country_leader/1",
+      "token": "LIB_edwin_barclay",
+      "tag": "LIB",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "POLITICS_EDWIN_BARCLAY_DESC",
+      "key": "POLITICS_EDWIN_BARCLAY_DESC",
+      "lookup": {
+        "status": "ok",
+        "chars": 334,
+        "source": "mod",
+        "sha256": "6bd1b03d0616632a927bb98d797348c0c011d4102bb7299fc9ca35b93fe21286"
+      }
+    },
+    {
+      "sid": "6234/country_leader/1",
+      "token": "ANG_jonas_lote",
+      "tag": "ANG",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "no_territory",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "6235/country_leader/1",
+      "token": "MZB_eduardo_tsonga",
+      "tag": "MZB",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "no_territory",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    }
+  ],
+  "control": {
+    "source": "v2.0/first36/positions.csv",
+    "sha256": "acb851a233af278dff7101cfbeaa37ce949a6e1f90ec9e274e235fe56ddf69fa",
+    "expected": 4416,
+    "paired": 4416,
+    "changedFields": [],
+    "oldAndNowActive": 466,
+    "stockOrMissing": [
+      {
+        "sid": "816/corps_commander/1",
+        "token": "CHI_zhu_shaoliang",
+        "tag": "CHI",
+        "role": "corps_commander",
+        "slot": "",
+        "held": true,
+        "category": "unit_roster",
+        "field": "CHI_zhu_shaoliang_desc",
+        "key": "CHI_zhu_shaoliang_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "324c5346e6c63b8b03327828b0ef94d392f15ef25ee1251128b3609f188b29ad",
+        "formerVerdict": "missing"
+      },
+      {
+        "sid": "2236/advisor/1",
+        "token": "HUN_gyula_gombos_de_jakfa",
+        "tag": "HUN",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_HUN_gyula_gombos_de_jakfa_desc",
+        "key": "HUN_gyula_gombos_de_jakfa_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 62,
+          "source": "vanilla",
+          "sha256": "ba37368fa1c8e9ceb5990d37d48a7e98d5a9bc39bddca51a6f7d686d46b0e67a"
+        },
+        "old": "58e4e7598fc4babf069fc5149c5090c4e10a8cbcaac4301dd568cd3bed0b9a14",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "2361/advisor/1",
+        "token": "IRQ_ghazi_i",
+        "tag": "IRQ",
+        "role": "advisor",
+        "slot": "political_advisor",
+        "held": true,
+        "category": "advisor_enabled",
+        "field": "CBIO_IRQ_ghazi_i_desc",
+        "key": "IRQ_ghazi_i_desc",
+        "lookup": {
+          "status": "ok",
+          "chars": 117,
+          "source": "vanilla",
+          "sha256": "5501eb7f2ee8ab94ea54e0fb372ebdace769a355b9228f6553fdc86cd76f85a2"
+        },
+        "old": "09f84cd28f415e6f947e5ced430de6cd73c1d6d265c7667a37f76f838a2891dd",
+        "formerVerdict": "stock"
+      },
+      {
+        "sid": "5250/corps_commander/1",
+        "token": "SIK_ishaq_musonov",
+        "tag": "SIK",
+        "role": "corps_commander",
+        "slot": "",
+        "held": true,
+        "category": "unit_roster",
+        "field": "SIK_ishaq_musonov_desc",
+        "key": "SIK_ishaq_musonov_desc",
+        "lookup": {
+          "status": "missing",
+          "chars": 0,
+          "source": "none",
+          "sha256": ""
+        },
+        "old": "5415d495e192e4953503df40e0981be9fe31a2cf7f3533539b2c725a8cceae72",
+        "formerVerdict": "missing"
+      }
+    ],
+    "diff": {
+      "mod_ok": 406,
+      "none_missing": 2,
+      "vanilla_ok": 2,
+      "heldChangedFromV20": 1
+    }
+  }
+}

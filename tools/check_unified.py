@@ -16,6 +16,15 @@ CANDIDATE_SHA256 = "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab
 # Pin the mapping as well as its bytes. Editing both the manifest and a file must fail.
 MAPPING_SHA256 = "829a4457473bd9964edce96fcc758132c7bdd7488c0040f1da83210a7e1e6681"
 MANIFEST = "audit/allowlists/unified.json"
+V21_SHA256 = "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8"
+V21_MAPPING = "c05399bcb0121e99c3ee4c146a1307cf4947ffb5714811bfce48923bd2671ead"
+V21_MANIFEST = "audit/allowlists/unified_v21.json"
+V21_ADD = "unified_v21_addition"
+V21_MAIN_SHA = "462e7f690d5d757f3ecfdc69e664768cf89a0838c862696cede2d522449b0a4e"
+ICONS = {
+    "gfx/texticons/cbio_m020_04e8.dds": "7c52ed2a2e58d4dab7372b968b242f7506d586df81994fc0028f5a463fd7434c",
+    "interface/cbio_m020_04e8.gfx": "10dc3df798149792d92b5737443aff6021ad6c507067fb087c65a285da4aae28",
+}
 RULE = "common/game_rules/cbx45_biographies.txt"
 MAIN = "common/on_actions/cbx45_biographies.txt"
 SEVEN = "common/on_actions/cbx158_seven.txt"
@@ -50,38 +59,44 @@ def check_path(root: Path, path: Path):
     require(not path.is_symlink() and not path.is_junction(), f"不允许链接 {path}")
 
 
-def approved_entries(root: Path = ROOT):
+def approved_entries(root: Path = ROOT, version="v2.0"):
     """Read the pinned mapping independently of proposed edits to the source files."""
     root = Path(root).resolve()
-    manifest = root / MANIFEST
+    require(version in ("v2.0", "v2.1"), "未知合一版本")
+    if version == "v2.1":
+        filename, expected, pin, size = V21_MANIFEST, V21_SHA256, V21_MAPPING, 98
+    else:
+        filename, expected, pin, size = MANIFEST, CANDIDATE_SHA256, MAPPING_SHA256, 95
+    manifest = root / filename
     check_path(root, manifest)
     doc = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-    require(isinstance(doc, dict) and doc.get("version") == "v2.0"
-            and doc.get("candidate_sha256") == CANDIDATE_SHA256, "合一版本或批准包 SHA256 不符")
+    require(isinstance(doc, dict) and doc.get("version") == version
+            and doc.get("candidate_sha256") == expected, "合一版本或批准包 SHA256 不符")
     entries = doc.get("files")
-    require(isinstance(entries, dict) and len(entries) == 95, "合一清单应有 95 项")
+    require(isinstance(entries, dict) and len(entries) == size, f"合一清单应有 {size} 项")
     canonical = json.dumps(entries, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-    require(sha256_bytes(canonical) == MAPPING_SHA256, "合一清单文件、来源或哈希偏离批准包")
+    require(sha256_bytes(canonical) == pin, "合一清单文件、来源或哈希偏离批准包")
     return entries
 
 
-def load_unified_files(root: Path = ROOT) -> dict[str, bytes]:
-    """Return only the 95 approved game-relative payloads. No descriptors or cover."""
+def load_unified_files(root: Path = ROOT, version="v2.0") -> dict[str, bytes]:
+    """Return only the approved game-relative payloads. No descriptors or cover."""
     root = Path(root).resolve()
-    entries = approved_entries(root)
-    wanted = {v["source"] for v in entries.values() if v["source"].startswith("src/unified/")}
+    entries = approved_entries(root, version)
+    folder, expected = ("src/unified_v21/", 70) if version == "v2.1" else ("src/unified/", 25)
+    wanted = {v["source"] for v in entries.values() if v["source"].startswith(folder)}
     actual = set()
-    base = root / "src/unified"
+    base = root / folder
     check_path(root, base)
     for p in base.rglob("*"):
         check_path(root, p)
         if not p.is_dir() and p.relative_to(base).as_posix() != "AGENTS.md":
             actual.add(p.relative_to(root).as_posix())
-    require(actual == wanted and len(actual) == 25, f"合一源码缺失或多余 {sorted(actual ^ wanted)}")
+    require(actual == wanted and len(actual) == expected, f"合一源码缺失或多余 {sorted(actual ^ wanted)}")
     files = {}
     for rel, row in entries.items():
         src = row["source"]
-        require(src in ("src/unified/" + rel, "src/shared/" + rel), f"合一来源路径不符 {src}")
+        require(src in ("src/unified/" + rel, "src/shared/" + rel, folder + rel), f"合一来源路径不符 {src}")
         path = root / src
         check_path(root, path)
         data = path.read_bytes()
@@ -109,7 +124,7 @@ def loose_dlc_roots(vanilla: Path):
         yield root
 
 
-def check_vanilla(files: dict[str, bytes], vanilla: Path):
+def check_vanilla(files: dict[str, bytes], vanilla: Path, version="v2.0"):
     require(vanilla and vanilla.is_dir(), "合一审计需要原版参考目录或 HOI4_VANILLA_PATH")
     # Match case-insensitively on CI and Windows alike, including compressed DLC files.
     folded = {k.casefold() for k in files}
@@ -125,9 +140,13 @@ def check_vanilla(files: dict[str, bytes], vanilla: Path):
         with zipfile.ZipFile(archive) as z:
             for name in z.namelist():
                 require(name.replace("\\", "/").casefold() not in folded, f"覆盖 DLC 路径 {archive.name}/{name}")
-    lines = (vanilla / VANILLA_NAME_FILE).read_text("utf-8-sig").splitlines()
-    names = [m[2] for line in lines if (m := ENTRY.fullmatch(line)) and m[1] == VANILLA_NAME]
-    require(len(names) == 1 and names[0].strip() and "$" not in names[0], f"原版姓名转引异常 {VANILLA_NAME}")
+    sources = [VANILLA_NAME_FILE]
+    if version == "v2.1":
+        sources.append("localisation/english/nsb_characters_l_english.yml")
+    for source in sources:
+        lines = (vanilla / source).read_text("utf-8-sig").splitlines()
+        names = [m[2] for line in lines if (m := ENTRY.fullmatch(line)) and m[1] == VANILLA_NAME]
+        require(len(names) == 1 and names[0].strip() and "$" not in names[0], f"原版姓名转引异常 {source}")
 
 
 def decode(path: str, raw: bytes) -> str:
@@ -137,12 +156,16 @@ def decode(path: str, raw: bytes) -> str:
     return text
 
 
-def check_localisation(files):
+def check_localisation(files, version="v2.0"):
     books = defaultdict(dict)
     counts = Counter()
     aliases = 0
+    bilingual = version == "v2.1"
+    if bilingual:
+        for path, digest in ICONS.items():
+            require(path in files and sha256_bytes(files[path]) == digest, f"字形资源异常 {path}")
     for path, data in files.items():
-        if path in SCRIPT_HASHES:
+        if path in SCRIPT_HASHES or (bilingual and path in ICONS):
             continue
         lang = path.split("/")[-2]
         require(lang in ("simp_chinese", "english") and path.endswith(".yml"), f"未知合一文件 {path}")
@@ -169,7 +192,7 @@ def check_localisation(files):
             require(key not in stack, f"{lang} 转引循环 {key}")
             stack.add(key)
             for ref in PLACEHOLDER.findall(words[key]):
-                if lang == "simp_chinese" and key == VANILLA_NAME + "_desc" and ref == VANILLA_NAME:
+                if (lang == "simp_chinese" or bilingual) and key == VANILLA_NAME + "_desc" and ref == VANILLA_NAME:
                     continue
                 require(ref in words, f"{lang} 转引缺失 {key} -> {ref}")
                 visit(ref)
@@ -178,13 +201,16 @@ def check_localisation(files):
 
         for key in words:
             visit(key)
-    require(counts == {"simp_chinese": 88, "english": 4}, "合一本地化文件数量错误")
-    require({k: len(v) for k, v in books.items()} == {"simp_chinese": 7842, "english": 170}
-            and aliases == 1292, "合一词表键数或转引数量不符")
+    expected = {"simp_chinese": 87, "english": 6} if bilingual else {"simp_chinese": 88, "english": 4}
+    keys = {"simp_chinese": 7782, "english": 7719} if bilingual else {"simp_chinese": 7842, "english": 170}
+    require(counts == expected, "合一本地化文件数量错误")
+    require({k: len(v) for k, v in books.items()} == keys
+            and aliases == (2570 if bilingual else 1292), "合一词表键数或转引数量不符")
     return books
 
 
-def check_scripts(files, books):
+def check_scripts(files, books, version="v2.0"):
+    bilingual = version == "v2.1"
     fields = {"name", "group", "text", "desc", "set_leader_description", "rule", "option", "has_dlc"}
     for path in SCRIPT_HASHES:
         parsed = parse_script(decode(path, files[path]), fields)
@@ -227,7 +253,8 @@ def check_scripts(files, books):
                         and stack[-1] == ("if" if a.field == "set_leader_description"
                                          else "set_country_leader_description"),
                         f"说明写入位置异常 {path}:{a.line}")
-                require(key in books["simp_chinese"], f"说明引用缺失 {path}:{a.line} {key}")
+                require(key in books["simp_chinese"] and (not bilingual or key in books["english"]),
+                        f"说明引用缺失 {path}:{a.line} {key}")
                 writes[stack[1], a.field] += 1
                 if path == SEVEN:
                     country = stack[4]
@@ -238,35 +265,43 @@ def check_scripts(files, books):
                     and writes == {("on_startup", "desc"): 18}, "七国开局 18 处写入异常")
             require(options == {"cbx45_mode": 20, "CHECKED": 18, "SERVING": 2}, "七国规则保护异常")
         else:
-            require(writes == {("on_startup", "set_leader_description"): 1027, ("on_startup", "desc"): 700,
+            require(writes == {("on_startup", "set_leader_description"): 1027, ("on_startup", "desc"): (694 if bilingual else 700),
                                ("on_ruling_party_change", "desc"): 2, ("on_daily_BOL", "desc"): 1},
                     "领袖、将领或回调计数异常")
-            require(options == {"cbx45_mode": 114, "CHECKED": 110, "SERVING": 4}, "写入档位保护异常")
-            for n in (207, 9752, 2132, 2139, 12657):
-                dlc = "Graveyard of Empires" if n in (207, 9752) else "No Compromise, No Surrender"
+            checked = 108 if bilingual else 110
+            require(options == {"cbx45_mode": checked + 4, "CHECKED": checked, "SERVING": 4}, "写入档位保护异常")
+            goi = (195, 9710) if bilingual else (207, 9752)
+            ncs = (2120, 2127, 12615) if bilingual else (2132, 2139, 12657)
+            for n in goi + ncs:
+                dlc = "Graveyard of Empires" if n in goi else "No Compromise, No Surrender"
                 require(gates.get(n) == (dlc, "NOT"), f"关闭 DLC 条件异常 {path}:{n}")
 
 
-def audit(root=ROOT, *, vanilla=None, skip_vanilla=False):
-    files = load_unified_files(root)
+def audit(root=ROOT, *, vanilla=None, skip_vanilla=False, version="v2.0"):
+    files = load_unified_files(root, version)
     if not skip_vanilla:
-        check_vanilla(files, vanilla)
-    books = check_localisation(files)
-    check_scripts(files, books)
+        check_vanilla(files, vanilla, version)
+    books = check_localisation(files, version)
+    check_scripts(files, books, version)
     return files
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-vanilla", action="store_true", help="仅 CI 跳过本体目录检查")
+    parser.add_argument("--version", choices=("v2.0", "v2.1"))
     args = parser.parse_args()
+    from build_release import documented_version
     try:
-        audit(vanilla=None if args.skip_vanilla else find_vanilla_reference(), skip_vanilla=args.skip_vanilla)
+        version = args.version or documented_version()
+        audit(version=version, vanilla=None if args.skip_vanilla else find_vanilla_reference(),
+              skip_vanilla=args.skip_vanilla)
     except (OSError, ValueError, zipfile.BadZipFile) as exc:
         print(f"ERROR unified: {exc}")
         return 1
-    print("unified: shared=70 unified=25 scripts=3 yml=92 keys=7842+170 aliases=1292 "
-          "writes=1730+18 vanilla=" + ("SKIPPED" if args.skip_vanilla else "checked"))
+    summary = ("payload=98 yml=93 keys=7782+7719 aliases=2570 writes=1724+18" if version == "v2.1"
+               else "payload=95 yml=92 keys=7842+170 aliases=1292 writes=1730+18")
+    print(f"unified {version}: {summary} vanilla=" + ("SKIPPED" if args.skip_vanilla else "checked"))
     return 0
 
 

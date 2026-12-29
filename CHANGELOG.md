@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.1-stable · Character Biographies 中英双语版（HOI4 1.20.2.1，2026-12-29）
+
+- 在游戏语言中选择英文或简体中文即可阅读 3,724 篇人物小传。开局前在自定义游戏规则里向下找到“人物小传”，可选标准、扩展、停止脚本写入。主物品 [3736859636](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) 已更新，继续使用原订阅即可。
+- 手动安装下载 [china_bio_v2.1.zip](https://github.com/WFMinerva/hoi4-character-biographies/releases/download/v2.1-stable/china_bio_v2.1.zip)。先备份存档、退出游戏和启动器。升级时将用户 `Hearts of Iron IV/mod/` 下原有的 `china_bio_v2.0.mod` 和整个 `china_bio_v2.0/` 目录移出，再解压到该目录。包内注册名和版本保留 `china_bio_lite_v130i` 和 2.0，每个播放集只开一份。新版内层 100 件，外层 1 件，ZIP 的 SHA-256 为 `1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8`。
+- [原兼容版两份测试存档](docs/testing/v2.1/README.md)均可续玩。部分岗位沿用原版提示，1939 测试档中另有 7 位在审人物的小传暂不显示。布鲁姆、安东内斯库在旧档后续新增的领袖岗仍可能空白，其他岗位保留小传。建议先用副本试读，另存新档。旧全量版仍保留原件。
+- 本次沿用[已发布的 RC04](docs/WORKSHOP_UPLOAD.md#双语版发布记录) 100 个内件，含 93 个本地化文件、3 个脚本、2 个字形资源、缩略图和描述文件。两语各有 7,548 个启用的小传键，脚本共 1,742 次写入。暂停 48 键、撤下 12 键。[发布前实测与日志复核](docs/testing/v2.1/rc04-live/README.md)和[发行卡](workbench/cards/011_v2.1双语转正.md)分别记录实测与转正依据。
+
 ## v2.0-stable · 钢四人物小传（HOI4 1.20.2.1，2026-12-23）
 
 - 原兼容版旧档依赖 `china_bio_lite_v130i`。内外注册沿用该名称，页面标题使用《钢四人物小传》。

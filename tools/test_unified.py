@@ -41,8 +41,10 @@ def test_unified(root, run, setup_git_fixture, git):
                 p = fx / row["source"]
                 p.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / row["source"], p)
+        shutil.copyfile(root / check.V21_MANIFEST, fx / check.V21_MANIFEST)
         setup_git_fixture(fx)
         shutil.copytree(root / "src/unified", fx / "src/unified")
+        shutil.copytree(root / "src/unified_v21", fx / "src/unified_v21")
         for folder in ("unified", "shared", "full_only"):
             rules = fx / "src" / folder / "AGENTS.md"
             rules.parent.mkdir(parents=True, exist_ok=True)
@@ -54,10 +56,17 @@ def test_unified(root, run, setup_git_fixture, git):
         files = check.audit(fx, vanilla=vanilla)
         from test_unified_build import exercise_build
         exercise_build(root, fx, files, expect_cli)
+        # Leave the original suite on v2.0, including its deliberately corrupted card and descriptor cases.
+        card = fx / "docs/CURRENT_BASELINE.md"
+        card.write_text("- 当前版本：v2.0\n", encoding="utf-8")
+        shutil.copyfile(root / "packaging/unified/outer.mod", fx / "packaging/unified/outer.mod")
         from test_plan_unified import exercise_plan
         exercise_plan(fx, files, run)
         expect_cli("check_unified.py", "--skip-vanilla")
         expect_cli("check_diff_whitelist.py", "--base", "HEAD")
+        exercise_v21(fx, expect_cli, vanilla)
+        with TemporaryDirectory(prefix="cbio_eof_") as eof:
+            exercise_inherited_eof(root, Path(eof), setup_git_fixture, git, vanilla)
         original = permit.read_bytes()
         broad = json.loads(original)
         broad["exceptions"][0]["allowed_regex"] = [".*"]
@@ -126,3 +135,89 @@ def test_unified(root, run, setup_git_fixture, git):
         bad = files | {path: files[path].replace(old, new, 1)}
         expect_failure(reason, lambda: check.check_scripts(bad, words))
     print("OK  check_unified.py: 清单、内容、脚本例外、原版、转引、规则与身份入口")
+
+
+def exercise_inherited_eof(root, fx, setup_git_fixture, git, vanilla):
+    from check_rebuild_whitespace import GER_ADVISORS, unauthorized_whitespace
+
+    def scan():
+        return unauthorized_whitespace(fx, vanilla, "HEAD")
+
+    current = fx / "src/unified_v21" / GER_ADVISORS
+    previous = fx / "src/shared" / GER_ADVISORS
+    for source in (check.MANIFEST, check.V21_MANIFEST, previous.relative_to(fx), ".gitattributes"):
+        (fx / source).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / source, fx / source)
+    setup_git_fixture(fx)
+    current.parent.mkdir(parents=True)
+    shutil.copyfile(root / current.relative_to(fx), current)
+    # New files must receive identical scrutiny before and after staging.
+    assert scan() == ([], 1)
+    git(fx, "add", current.relative_to(fx).as_posix())
+    assert scan() == ([], 1)
+    for path, corrupt in (
+        (current, lambda b: b + b"\n"),
+        (current, lambda b: b.replace(b":", b": ", 1)),
+        (previous, lambda b: b.replace(b":", b": ", 1)),
+        (fx / check.MANIFEST, lambda b: b"{}"),
+        (fx / check.V21_MANIFEST, lambda b: b"{}"),
+    ):
+        data = path.read_bytes()
+        path.write_bytes(corrupt(data))
+        errors, count = scan()
+        assert count == 0 and any(GER_ADVISORS in e for e in errors), path
+        path.write_bytes(data)
+    elsewhere = current.with_name("elsewhere.yml")
+    elsewhere.write_bytes(current.read_bytes())
+    errors, count = scan()
+    assert count == 1 and any("elsewhere.yml" in e for e in errors)
+    elsewhere.unlink()
+    assert scan() == ([], 1)
+    print("OK  v2.1: 旧词表尾行继承、两版正文与批准摘要、未跟踪及暂存空白")
+
+
+def exercise_v21(fx, expect, vanilla):
+    """The public archive name changes, the installed name and path must not."""
+    card = fx / "docs/CURRENT_BASELINE.md"
+    old_card = card.read_bytes()
+    card.write_text("- 当前版本：v2.1\n", encoding="utf-8")
+    en = vanilla / "localisation/english/nsb_characters_l_english.yml"
+    en.parent.mkdir(parents=True)
+    en.write_text('l_english:\n BUL_dimitrana_ivanova: "fixture"\n', encoding="utf-8-sig")
+    files = check.audit(fx, version="v2.1", vanilla=vanilla)
+    expect("check_unified.py", "--skip-vanilla")
+    expect("plan_unified.py", "--check-vanilla")
+    expect("build_release.py", "--version", "v2.1", "--targets", "full", error="unified")
+    expect("build_release.py")
+    expect("verify_build.py", "--version", "v2.1")
+    expect("verify_build.py", "--version", "v2.0")
+    archive = fx / "releases/china_bio_v2.1.zip"
+    with ZipFile(archive) as z:
+        assert len(z.namelist()) == 101
+        assert z.read("china_bio_v2.0.mod") == z.read("china_bio_v2.0/descriptor.mod")
+        assert all(z.read("china_bio_v2.0/" + k) == v for k, v in files.items())
+    stable = fx / "audit/baselines/unified_manifest.json"
+    before = stable.read_bytes()
+    if sha256_bytes(archive.read_bytes()) == check.V21_SHA256:
+        expect("build_release.py", "--baseline")
+        expect("verify_build.py")
+        expect("report_baseline.py")
+        with ZipFile(archive, "a") as z:
+            z.comment = b"tampered"
+        expect("verify_build.py", error="合一基准清单")
+    else:
+        expect("build_release.py", "--baseline", error="仅可登记")
+    assert stable.read_bytes() == before
+    # Also test semantic checks in memory, without relying on the mapping pins to fail first.
+    books = check.check_localisation(files, "v2.1")
+    missing = dict(books, english={k:v for k,v in books["english"].items() if k != "CBIO_KAL_im_badmayev_desc"})
+    expect_failure("说明引用缺失", lambda: check.check_scripts(files, missing, "v2.1"))
+    bad = files | {check.MAIN: files[check.MAIN].replace(b"Graveyard of Empires", b"Unknown", 1)}
+    expect_failure("关闭 DLC", lambda: check.check_scripts(bad, books, "v2.1"))
+    for rel in (check.MAIN, *check.ICONS, "localisation/english/cbio_biographies_l_english.yml"):
+        p = fx / "src/unified_v21" / rel
+        p.write_bytes(files[rel] + b"tampered")
+        expect_failure("SHA256", lambda: check.load_unified_files(fx, "v2.1"))
+        p.write_bytes(files[rel])
+    card.write_bytes(old_card)
+    print("OK  v2.1: 双语脚本、字形、双版本并存、默认构建与整包锁")

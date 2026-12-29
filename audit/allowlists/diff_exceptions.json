@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "instructions": "默认脚本 diff 只允许小传赋值。非小传差异需逐项登记。v130h 至 v130i 的 17 份原版迁移和 1 项姓名例外已纳入基准，原登记见 f6c55f6 的本文件，比较起点为 6d0bb0a。 合一脚本仅允许批准包内三项从缺失到整文件 SHA256 的精确新增，禁止按行通配。",
+  "instructions": "默认脚本 diff 只允许小传赋值。非小传差异需逐项登记。v130h 至 v130i 的 17 份原版迁移和 1 项姓名例外已纳入基准，原登记见 f6c55f6 的本文件，比较起点为 6d0bb0a。 合一脚本仅允许批准包内三项从缺失到整文件 SHA256 的精确新增，禁止按行通配。 v2.1 在独立来源目录增加已验主脚本和一对行内字形文件，按各自整文件摘要核验。",
   "exceptions": [
     {
       "operation": "unified_script_addition",
@@ -30,6 +30,36 @@
       "candidate_sha256": "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab3587",
       "allowed_regex": [
         "^missing -> 605e4477d721622abd6df4e73b3a9f6922348872f173c694a2dc5a33ddf1f3d8$"
+      ]
+    },
+    {
+      "operation": "unified_v21_addition",
+      "path": "src/unified_v21/common/on_actions/cbx45_biographies.txt",
+      "approved_by_user": true,
+      "reason": "机主授权已发布 RC04 原件转正为 v2.1。主脚本仅撤出已停用人物的写入块，保留已恢复入口。",
+      "candidate_sha256": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+      "allowed_regex": [
+        "^missing -> 462e7f690d5d757f3ecfdc69e664768cf89a0838c862696cede2d522449b0a4e$"
+      ]
+    },
+    {
+      "operation": "unified_v21_addition",
+      "path": "src/unified_v21/gfx/texticons/cbio_m020_04e8.dds",
+      "approved_by_user": true,
+      "reason": "机主授权已发布 RC04 原件转正为 v2.1。保留经实测的蒙文行内字形及其精确引用。",
+      "candidate_sha256": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+      "allowed_regex": [
+        "^missing -> 7c52ed2a2e58d4dab7372b968b242f7506d586df81994fc0028f5a463fd7434c$"
+      ]
+    },
+    {
+      "operation": "unified_v21_addition",
+      "path": "src/unified_v21/interface/cbio_m020_04e8.gfx",
+      "approved_by_user": true,
+      "reason": "机主授权已发布 RC04 原件转正为 v2.1。保留经实测的蒙文行内字形及其精确引用。",
+      "candidate_sha256": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+      "allowed_regex": [
+        "^missing -> 10dc3df798149792d92b5737443aff6021ad6c507067fb087c65a285da4aae28$"
       ]
     }
   ]

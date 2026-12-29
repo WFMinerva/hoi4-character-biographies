@@ -30,13 +30,46 @@ The goal is not to rewrite history, but to provide additional context while pres
 
 ---
 
-## One package for new campaigns
+## Character Biographies v2.1
 
-Version 2.0 brings three choices to the custom game rules. Standard adds biographies to officers and identified rulers. Extended also prepares biographies for selected opposition leaders. The third option stops scripted additions. Advisor text and descriptions already in a save may still appear.
+Read **3,724 biographies in English or Simplified Chinese**. Set your game language, then hover over a leader, advisor or commander's portrait.
 
-Get v2.0 from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) or the [ZIP release](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.0-stable). The [legacy Full item](https://steamcommunity.com/sharedfiles/filedetails/?id=3762643540) keeps its existing files for ongoing campaigns. Enable only one package per playset. Some leadership changes covered by the Full edition can still lack biographies in Extended.
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) subscribers already have the bilingual update. Enable one copy per playset.
+- For a local installation, download **[china_bio_v2.1.zip](https://github.com/WFMinerva/hoi4-character-biographies/releases/download/v2.1-stable/china_bio_v2.1.zip)** from the [v2.1 release](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.1-stable). The two GitHub source archives are for developers.
+- The [legacy Full item](https://steamcommunity.com/sharedfiles/filedetails/?id=3762643540) keeps its existing files for ongoing campaigns. Finish those campaigns before switching.
 
-Existing saves use the internal name `china_bio_lite_v130i`. You may still see it in the launcher with version 2.0. Keep local copies and the Workshop subscription in separate playsets.
+### Installing the ZIP
+
+The mod files keep the registered name **china_bio_lite_v130i** and version **2.0**. The new download retains the registration and installation paths used by existing saves. It contains **100 files** inside the mod folder and one registration file alongside it.
+
+1. Back up your saves and close the game and launcher. If you already installed a local copy, move both `china_bio_v2.0.mod` and the entire `china_bio_v2.0/` folder out of your user `Hearts of Iron IV/mod/` directory. This prevents files from the previous version from carrying over.
+2. Extract the ZIP into that `mod/` directory. Keep the folder and the .mod file side by side, with their original names.
+3. Enable the local copy in your playset and disable the Workshop copy and older editions. Load a copy of an old save first and save to a new file. Some biographies are temporarily unavailable while their subjects are being identified.
+
+SHA-256 of `china_bio_v2.1.zip` — `1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8`
+
+### Choosing coverage before a 1936 or 1939 start
+
+Open **Custom Game Rules**, scroll down to **Character biographies → Biography coverage**, choose an option and click **Apply**.
+
+![Biography coverage in Custom Game Rules](docs/workshop/rc04/rules-en.png)
+
+- **Standard** is the default. It adds biographies to officers, ruling leaders whose identities are known and some successors.
+- **Extended** also covers selected opposition leaders at the start of the campaign.
+- **Stop scripted assignments** leaves scripted descriptions to other mods. Static advisor text and earlier save references can still appear.
+
+### 中文安装说明
+
+订阅[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636)的玩家已收到双语更新。手动安装请下载 [china_bio_v2.1.zip](https://github.com/WFMinerva/hoi4-character-biographies/releases/download/v2.1-stable/china_bio_v2.1.zip)。为兼容旧档，包内注册名和版本仍为 `china_bio_lite_v130i` 和 2.0。新版目录内有 100 个文件，另有一份外部注册文件。
+
+1. 先备份存档，退出游戏和启动器。若已手动安装旧版，把原来的 `china_bio_v2.0.mod` 和整个 `china_bio_v2.0/` 文件夹一并移出用户的 `Hearts of Iron IV/mod/`。
+2. 将新包解压到该目录。每个播放集只开一份，续档时先加载副本，再另存新档。原兼容版两份测试存档均可续玩，部分在审小传暂不显示。
+
+ZIP 的 SHA-256 为 `1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8`。
+
+1936 或 1939 开局前，进入**自定义游戏规则**，向下找到**人物小传 → 人物小传范围**，选好后点**应用**。保留默认即可开玩。扩展档额外提供部分在野领袖的小传。希望由别的 MOD 写入介绍时，可选停止脚本写入。
+
+![自定义游戏规则中的人物小传范围](docs/workshop/rc04/rules-zh.png)
 
 ---
 
@@ -68,7 +101,7 @@ Important historical figures are checked carefully before inclusion.
 
 ## Compatibility
 
-Version 2.0 targets Hearts of Iron IV 1.20.2.1 and Simplified Chinese. Back up old saves before testing an update. The mod uses separate file paths. Mods that write descriptions for the same characters can still replace each other's text.
+Version 2.1 targets Hearts of Iron IV 1.20.2.1 and supports English and Simplified Chinese. Back up old saves before testing an update. The mod uses separate file paths. Mods that write descriptions for the same characters can still replace each other's text.
 
 ---
 
@@ -104,7 +137,7 @@ Other Hearts of Iron IV projects:
 
 ### 快速上手
 
-合一版的发行范围、限制和验收记录见[转正任务卡](workbench/cards/005_合一发行准备.md)。稳定基准仍以本仓基准卡为准。
+双语版发行范围、验收和回退见[转正任务卡](workbench/cards/011_v2.1双语转正.md)。稳定基准仍以本仓基准卡为准。
 
 ```powershell
 git clone https://github.com/WFMinerva/hoi4-character-biographies.git
@@ -114,11 +147,11 @@ python tools/plan_unified.py
 # 配好原版参考后，在含合一源码的工作树中执行
 python tools/self_test.py
 python tools/audit_all.py
-python tools/build_release.py --version v2.0
-python tools/verify_build.py --version v2.0
+python tools/build_release.py
+python tools/verify_build.py
 ```
 
-- 工具使用 Python 3.12 或更新版本。本次发行使用 Windows Python 3.14。不同压缩库可能产出不同 ZIP。显式验包核对 98 件的内容，无参 `python tools/verify_build.py` 另核[正式清单](audit/baselines/unified_manifest.json)和 ZIP 摘要。核发行原件请比对[基准卡](docs/CURRENT_BASELINE.md)中的 SHA-256，不要用重建清单覆盖发行记录。
+- 工具使用 Python 3.12 或更新版本。本次发行使用 Windows Python 3.14.6（`1.3.1.zlib-ng`）。不同压缩库可能产出不同 ZIP。显式指定 `--version v2.1` 验包核对 101 件内容，无参 `python tools/verify_build.py` 另核[正式清单](audit/baselines/unified_v21_manifest.json)和 ZIP 摘要。核发行原件请比对[基准卡](docs/CURRENT_BASELINE.md)中的 SHA-256，不要用重建清单覆盖发行记录。
 - 完整审计前按 [原版参考说明](reference/README.md) 配置游戏目录。下版先在隔离副本只读比较，见[升级步骤](docs/UNIFIED_MAINTENANCE.md)。清单和源码有差异时须按授权核查。
 - 发布构建与工坊上传纪律见 [`docs/RELEASE_CHECKLIST.md`](./docs/RELEASE_CHECKLIST.md) 与 [`docs/WORKSHOP_UPLOAD.md`](./docs/WORKSHOP_UPLOAD.md)。
 
@@ -126,7 +159,7 @@ python tools/verify_build.py --version v2.0
 
 | 路径 | 用途 |
 | --- | --- |
-| `src/unified/` | [合一规则](src/unified/AGENTS.md)管新增与替换，[来源映射](audit/allowlists/unified.json)逐项选择游戏文件 |
+| `src/unified_v21/`、`src/unified/` | [双语规则](src/unified_v21/AGENTS.md)管新增与替换，[来源映射](audit/allowlists/unified_v21.json)逐项选择游戏文件 |
 | `src/shared/` | 合一复用部分词表与缩略图，历史双包共用此目录 |
 | `src/full_only/` | 历史全量版的动态覆盖，主线不包含 |
 | `packaging/` | 合一版读取 unified 下的两份注册文件。lite 和 full 留作旧版复核 |

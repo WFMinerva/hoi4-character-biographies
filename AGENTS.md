@@ -45,13 +45,13 @@
 
 | 路径 | 用途 | 能不能动 |
 | --- | --- | --- |
-| `src/unified/` | 合一专用的新增与替换文件 | 先读局部规则。按游戏相对路径逐项取用 |
+| `src/unified_v21/`、`src/unified/` | 合一版分代保存的新增与替换文件 | 先读局部规则。按对应来源清单逐项取用 |
 | `src/shared/` | 合一复用词表、缩略图和历史双包共同来源 | 先核来源映射与旧版影响 |
 | `src/full_only/` | 历史全量版的动态覆盖 | 合一版不取用。旧版专项见第 11 节 |
 | `packaging/unified/` | 合一包内外注册 | 保留旧档识别名。lite 和 full 目录仅供历史复核 |
 | `tools/` | 审计/构建/校验脚本 | 可维护，先读`tools/AGENTS.md`；默认只读、不得静默改src |
 | `audit/baselines/` | 合一发行清单及历史双包基准 | 保留原件，不用本地重建结果覆盖稳定记录 |
-| `audit/allowlists/` | 合一载荷来源和脚本精确例外 | 来源由 unified.json 指定，批准按第 8 节办理 |
+| `audit/allowlists/` | 合一载荷来源和脚本精确例外 | 来源由基准卡指向的版本清单指定，批准按第 8 节办理 |
 | `audit/data/` | 历史机器底库 | 只读参考资料，不得当作确认BUG |
 | `audit/reports/` | 审计报告输出目录 | 工具写入 |
 | `workbench/` | 人工工作台（待审/审定正文、裁定、对账底账） | 日常工作区，见`workbench/README.md`；`workbench/cards/`为高风险任务卡存放区 |
@@ -65,7 +65,7 @@
 | `reference/` | 原版游戏路径配置 | 只改`vanilla_path.json`指向本机安装路径 |
 | `.git/` | Git仓库 | 禁止`reset --hard`/`clean -fd`等破坏性操作 |
 
-接手前读 `src/unified/`、`src/shared/`、`src/full_only/`、`tools/` 各目录的 `AGENTS.md`。三份源码目录根规则不入包。
+接手前读 `src/unified_v21/`、`src/unified/`、`src/shared/`、`src/full_only/`、`tools/` 各目录的 `AGENTS.md`。源码目录根规则不入包。
 
 ## 5. 来源优先级
 
@@ -81,7 +81,7 @@
 
 ## 6. 源码模型
 
-主线只取 `audit/allowlists/unified.json` 列出的游戏文件，加共享缩略图及合一内外注册。保留独立的简中词表、移植后的开局写入与三档规则。不要整体叠加目录、复制旧版原版覆盖、混入旧人物定义或复制两套完整源码。
+主线只取[基准卡](docs/CURRENT_BASELINE.md)对应的版本清单列出的游戏文件，加共享缩略图及合一内外注册。保留独立的中英词表、行内字形、移植后的开局写入与三档规则。不要整体叠加目录、复制旧版原版覆盖、混入旧人物定义或复制两套完整源码。
 
 历史兼容版取 shared，历史全量版取 shared 加 full_only。两者沿用各自的旧 packaging 目录。合一变更先查来源，以免改动旧档回退材料。
 

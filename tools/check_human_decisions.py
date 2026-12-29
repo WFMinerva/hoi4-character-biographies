@@ -53,6 +53,14 @@ expected_baseline=f'{baseline_match.group(1)}-stable' if baseline_match else Non
 require(baseline_match is not None,'docs/CURRENT_BASELINE.md缺少“当前版本：”行')
 require(decisions.get('baseline')==expected_baseline,f'机器裁定台账baseline与当前基准不一致: 台账={decisions.get("baseline")} 基准={expected_baseline}')
 
+if expected_baseline == "v2.1-stable":
+    from check_unified import V21_SHA256
+    approved = [r for r in decisions.get("rules", []) if r.get("id") == "rc04_promotion"]
+    require(len(approved) == 1 and approved[0].get("status") == "confirmed" and approved[0].get("scope") == {
+        "version": "v2.1", "zip_sha256": V21_SHA256, "waive_owner_playtest": True,
+        "human_reviewed": False, "github_release": True,
+    }, "v2.1 整包授权范围与实测材料不符")
+
 def slug(value):
     return re.sub(r'[^a-z0-9]+','_',value.lower()).strip('_')
 

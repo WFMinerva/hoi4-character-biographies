@@ -5,28 +5,35 @@ from collections import defaultdict
 from pathlib import Path
 import re
 from common import ROOT, changed_source_paths, git_available, load_json, resolve_diff_base, run_git
-from check_unified import CANDIDATE_SHA256, OPERATION as UNIFIED, SCRIPT_HASHES, load_unified_files
+from check_unified import (CANDIDATE_SHA256, ICONS, MAIN, OPERATION as UNIFIED, SCRIPT_HASHES,
+                           V21_ADD, V21_MAIN_SHA, V21_SHA256, load_unified_files)
 from rebase_evidence import OPERATION, rebase_version, validated_rebases
 
 FORBIDDEN=re.compile(r'\b(ideology|traits?|skill|attack_skill|defense_skill|planning_skill|logistics_skill|cost|allowed|available|visible|trigger|ai_will_do|complete_effect|hidden_effect|immediate|option|add_political_power|set_country_leader_ideology|recruit_character|promote_character)\b\s*=')
 DESC_ONLY=re.compile(r'^\s*desc\s*=')
 COMMENT_OR_BLANK=re.compile(r'^\s*(?:#.*)?$')
-SOURCE_RULES = {f"src/{folder}/AGENTS.md" for folder in ("shared", "full_only", "unified")}
+SOURCE_RULES = {f"src/{folder}/AGENTS.md" for folder in ("shared", "full_only", "unified", "unified_v21")}
 
 def load_exceptions():
     p=ROOT/'audit/allowlists/diff_exceptions.json'
     return load_json(p) if p.exists() else {}
 
-def validated_unified(base, changed, exceptions):
+def validated_unified(base, changed, exceptions, version="v2.0"):
     """An exact addition is exempt only for a base tree that lacked the script."""
-    entries = [ex for ex in exceptions if ex.get("operation") == UNIFIED]
-    paths = {p for p in changed if p.startswith("src/unified/")}
-    if not entries and not paths:
+    if version == "v2.1":
+        folder, op, pin = "src/unified_v21/", V21_ADD, V21_SHA256
+        hashes = {MAIN: V21_MAIN_SHA, **ICONS}
+    else:
+        folder, op, pin = "src/unified/", UNIFIED, CANDIDATE_SHA256
+        hashes = SCRIPT_HASHES
+    entries = [ex for ex in exceptions if ex.get("operation") == op]
+    paths = {p for p in changed if p.startswith(folder)}
+    if not entries and not paths and not (ROOT / folder).exists():
         return set(), []
-    expected = {"src/unified/" + name: digest for name, digest in SCRIPT_HASHES.items()}
+    expected = {folder + name: digest for name, digest in hashes.items()}
     errors = []
     try:
-        load_unified_files(ROOT)
+        load_unified_files(ROOT, version)
     except (ValueError, OSError) as exc:
         return set(), [f"合一来源核对失败 {exc}"]
     if len(entries) != len(expected) or {ex.get("path") for ex in entries} != set(expected):
@@ -36,7 +43,7 @@ def validated_unified(base, changed, exceptions):
         path = ex["path"]
         digest = expected[path]
         if (set(ex) != {"path", "operation", "candidate_sha256", "reason", "approved_by_user", "allowed_regex"}
-                or ex["candidate_sha256"] != CANDIDATE_SHA256 or ex["approved_by_user"] is not True
+                or ex["candidate_sha256"] != pin or ex["approved_by_user"] is not True
                 or not isinstance(ex["reason"], str) or not ex["reason"].strip()
                 or ex["allowed_regex"] != [f"^missing -> {digest}$"]):
             errors.append(f"合一新增脚本未获精确整文件批准 {path}")
@@ -51,7 +58,7 @@ def validated_unified(base, changed, exceptions):
 
 def permitted(path,direction,line,exceptions,actual_counts):
     for ex in exceptions:
-        if ex.get('operation') in (OPERATION, UNIFIED): continue
+        if ex.get('operation') in (OPERATION, UNIFIED, V21_ADD): continue
         if not ex.get('approved_by_user',False) or not fnmatch.fnmatch(path,ex.get('path','')): continue
         exact=ex.get('exact_lines',[])
         if exact:
@@ -85,6 +92,9 @@ changed=set(changed_source_paths(args.base))
 actual_counts=defaultdict(int)
 rebases, errors=validated_rebases(base, changed, exceptions)
 unified, unified_errors = validated_unified(base, changed, exceptions)
+extra, extra_errors = validated_unified(base, changed, exceptions, "v2.1")
+unified.update(extra)
+unified_errors.extend(extra_errors)
 if unified_errors:
     # Do not print thousands of irrelevant line errors after a failed exact-file check.
     for error in errors + unified_errors:
@@ -116,7 +126,7 @@ for path in sorted(changed-tracked_diff-approved_files):
     for line in lines:
         check_semantic_line(path,'+',line,exceptions,errors,actual_counts,prefix='未跟踪文件：')
 for ex in exceptions:
-    if ex.get('operation') in (OPERATION, UNIFIED) or not ex.get('approved_by_user',False): continue
+    if ex.get('operation') in (OPERATION, UNIFIED, V21_ADD) or not ex.get('approved_by_user',False): continue
     path=ex.get('path','')
     for row in ex.get('exact_lines',[]):
         key=(path,row.get('direction'),row.get('line'))

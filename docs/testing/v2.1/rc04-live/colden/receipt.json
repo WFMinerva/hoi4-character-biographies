@@ -1,0 +1,55 @@
+{
+  "original_receipt_sha256": "4bc8a9a2b06bf0406f347566c899dea4c720b0203c8a309116adc047b7c5d593",
+  "load": {
+    "input": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+    "registration": [
+      "china_bio_lite_v130i"
+    ],
+    "status": "LOADED",
+    "language": "english",
+    "dates": [
+      "1939.8.14.12"
+    ],
+    "version": [
+      "Operation Postern v1.20.2.1.0f3f (c45e)"
+    ],
+    "exitCode": 0
+  },
+  "raw_log_sha256": {
+    "game.log": "33945148da4ad7a1b743915ee1bb1c83bbead7c15b027718a3dc91e45bd685a6",
+    "error.log": "e3a32f209a22e1606e91d5ed55c6c474520adcf22b8f1378f1288818d03310bc",
+    "text.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "setup.log": "f2f71d9015c64f1f94628e466032595a57f324c8483765af02a5c3605c47f1d6",
+    "code_revisions.log": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "check_logs_cbio": {
+    "verdict": "FAIL",
+    "counts": {
+      "error.log": 65
+    },
+    "setup": {
+      "exists": true,
+      "total_lines": 1555,
+      "cbio_lines": 0
+    }
+  },
+  "error_comparison": {
+    "reference": "basezh",
+    "state_names": {
+      "Böhmen": "波默恩",
+      "Mähren": "摩拉维亚"
+    },
+    "new": {},
+    "absent": {
+      "[1939.08.14.12]: Error: \"State 11 has no air base: {, near line: 5\" in file: \"history/units/LIT_1939_air_legacy.txt\" near line: 9": 1,
+      "[1939.08.14.12]: Error: \"State 354 has no air base: {, near line: 16\" in file: \"history/units/TUR_1939_air_legacy.txt\" near line: 20": 1
+    }
+  },
+  "save": {
+    "tag": "JAP",
+    "date": "1939.8.14.12",
+    "size": 52995595,
+    "sha256": "6e5ff49008eb6c9d2f168e2deaecd860a4e7622955a5d4105a48c2c5fbd71a31",
+    "remote": false
+  }
+}

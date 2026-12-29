@@ -1,0 +1,88 @@
+{
+  "round": "sload39",
+  "aborted": false,
+  "version": "1.20.2.1",
+  "registration": "9a70d1eeaee45a34f7fd471ea8d12d8617250f72c8eac26f1780786c722b8392",
+  "innerFiles": 100,
+  "archive": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+  "lang": "simp_chinese",
+  "resolution": "1280x720",
+  "driver": "aa4b799a309376c5d42e0ebc3be16c7ee11dd4a43ed3b223dd2a9d013f6f07d6",
+  "settings": "2fbc3d5b475470dcdcc7853f7eed3d84ade6cf5200032f3752f2579e8d53b652",
+  "requested": {
+    "enabled_mods": [
+      "mod/ugc_3736859636.mod",
+      "mod/wslab.mod"
+    ],
+    "disabled_dlcs": []
+  },
+  "privateSamples": 218,
+  "focusHits": 0,
+  "started": "2026-12-29T23:04:16+08:00",
+  "ended": "2026-12-29T23:05:34+08:00",
+  "flags": [
+    "-gdpr-compliant",
+    "-nosound",
+    "-continuelastsave",
+    "-start_speed=5"
+  ],
+  "exit": 0,
+  "forced": false,
+  "protection": {
+    "profileUnchanged": true,
+    "protectedSteamFiles": 26,
+    "steamFilesExceptRemotecacheAndSocialUnchanged": true,
+    "steamSocialChanged": true,
+    "steamMetadataUnchanged": false,
+    "when": "2026-12-29T23:05:38+08:00"
+  },
+  "systemLog": "0c8d71443de9723a7ea3b6a2bcec6dd2fc150cd5e577eb1c6a85930a43cd4f8e",
+  "mods": [
+    "WS Lab cbxlite39",
+    "china_bio_lite_v130i"
+  ],
+  "dlc": 43,
+  "inGameStart": [
+    "1939.9.1.2"
+  ],
+  "chain": {
+    "output": {
+      "date": "1939.10.1.2",
+      "player": "GER",
+      "mods": [
+        "WS Lab cbxlite39",
+        "china_bio_lite_v130i"
+      ],
+      "sha": "b479f4e21c7ed704d8f1f85584d9c1a3536b650fb2c75bbb35aebae6c6f1c8ff",
+      "size": 68211401
+    },
+    "input": {
+      "date": "1939.9.1.2",
+      "player": "GER",
+      "mods": [
+        "WS Lab cbxlite39",
+        "china_bio_lite_v130i"
+      ],
+      "sha": "364d1795417498d66f1c1f8a911c203dda6f059f62e22dca66e193d2a962bb27",
+      "size": 67959087
+    }
+  },
+  "opened": true,
+  "fixture": {
+    "common/defines/zz_ws_speed.lua": "ad26d815d5ad7305714e47d9269eff0336962f2b9a163214900f1f1465b131e8",
+    "common/on_actions/zz_ws_clock.txt": "e63ceab75ce235e2e8d483f4e5f42c13d98932694b13ae10cf0b12e1570e26b1",
+    "common/on_actions/zzz_ws_lab.txt": "433aaadfccbf7c35bd0bf532c900053224903db8b6bd370f8252d55e1d64a37e",
+    "descriptor.mod": "9b56df13652b506b4522c9c8abc579a87f48e3dc5fd659f983364bdc9b037018"
+  },
+  "raw": {
+    "error": "d2bdf6baae1b5113a9b725a2a84915b0ed9d8f948ab35de2641725173cf72651",
+    "game": "255d25c46f9cadec691078768ffae97282d469793eb5e46daa615ffdd82c4e30",
+    "setup": "a34016ba0cc4ac45815c08f52eb3b4d6531f379c0f77771fd464f85a14a9a700",
+    "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_revisions": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "verdict": "FAIL",
+  "signatures": 7,
+  "errorLines": 47,
+  "logHash": "0f3f565d9"
+}

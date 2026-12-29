@@ -19,9 +19,9 @@
 
 合一版以单包检查代替以下两项旧版分包检查，继续执行其余通用检查。
 
-- [ ] `tools/self_test.py`、完整原版比对和合一专项通过，95 份载荷与审定输入逐一对应。
-- [ ] 使用相同源码运行 `tools/build_release.py --version v2.0` 和 `tools/verify_build.py --version v2.0`。核对内层 97 份文件、外部注册和最终 ZIP 摘要。
-- [ ] 主物品沿用原兼容版 ID。旧全量版只准备页面说明，禁止复用历史双传步骤。
+- [ ] `tools/self_test.py`、完整原版比对和合一专项通过，按[来源映射](../audit/allowlists/unified_v21.json)逐件核对 98 份载荷。
+- [ ] 从干净检出运行 `python tools/build_release.py` 和 `python tools/verify_build.py`，核对 v2.1 的 100 个内件、外部注册和整包摘要。显式传 `--version v2.0` 另核旧版 97 个内件和外部注册。
+- [ ] 主物品沿用原兼容版 ID。v2.1 发布 GitHub 原件时只读取已更新的工坊物品，保留旧全量版及所有历史发布。
 - [ ] 两份描述均保留原兼容版存档识别名 `china_bio_lite_v130i`。RC04 将主物品的展示标题从《钢四人物小传》改为 [Character Biographies](workshop/rc04/title.txt)。
 - [ ] 提交前单独核暂存区。确认新增的脚本、清单、注册、测试和文案都已纳入拟提交内容，并与实测版本逐文件一致。
 
@@ -63,6 +63,12 @@
 - [ ] RC04 的正式 VDF 已核对 `title`、`previewfile`、`description` 和 `changenote`。确认两条图片直链可匿名访问，类型和摘要与[菜单截图](../workbench/rc04/发布准备.md#工坊简介与插图)一致。按[封面记录](../workbench/rc04/发布准备.md#工坊封面)逐字节比对 Neon 交件和 `workshop/preview.jpg`，确认预览图位于 `content/` 外、包内 `thumbnail.png` 不变，并保留发布前的线上封面供回退。新图缺失或摘要不符时暂停发布。
 - 合一版的页面、更新说明和回退约定见[工坊流程](WORKSHOP_UPLOAD.md)。旧版页面原稿留作回退参考。
 
+## GitHub 发行
+
+- [ ] 以本次明确授权和实测归档为准，完成独立复核，确认主线与新标签指向同一提交。保留旧标签，核远端 CI。
+- [ ] 安装包保留既有内部路径与注册。附整包校验值，写清移走旧文件、备份旧档和每个播放集只开一份。核 Latest 指向和反下载文件的字节。
+- [ ] [工坊实物与 GitHub 的关系](WORKSHOP_UPLOAD.md#双语版发布记录)有据可查。更新一个平台前先核当次授权。
+
 ## 状态
 
-Codex只能写“静态检查通过”或“测试包已生成”。只有用户实机确认后，才能写“稳定版”。
+Codex只能写“静态检查通过”或“测试包已生成”。稳定版按[基准卡](CURRENT_BASELINE.md)的转正条件办理。v2.1 仅本次采用机主明确批准的代理实测和免本人复测决定。

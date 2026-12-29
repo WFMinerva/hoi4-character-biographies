@@ -1,0 +1,215 @@
+{
+  "run": "szh3",
+  "date": "1939.9.1.2",
+  "digest": "239777a298d7ea5429c997c5431e4bedbad2a5782306c089a311b9d4d2f6b153",
+  "total": 13199,
+  "held": 1192,
+  "unresolved": [],
+  "unclaimedAdvisors": [],
+  "targets": [
+    {
+      "sid": "65/country_leader/1",
+      "token": "ALB_tefik_mborja",
+      "tag": "ALB",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1064/country_leader/1",
+      "token": "COS_lisandro_barillas",
+      "tag": "COS",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1745/advisor/1",
+      "token": "FRA_leon_blum",
+      "tag": "FRA",
+      "role": "advisor",
+      "slot": "political_advisor",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "",
+      "key": "leon_blum_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 423,
+        "source": "mod",
+        "sha256": "6097cd2d1f9a496486c2252466570336adc61fe2ba5c14cdc216fc5b9359dc8d"
+      }
+    },
+    {
+      "sid": "1745/country_leader/1",
+      "token": "FRA_leon_blum",
+      "tag": "FRA",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1801/country_leader/1",
+      "token": "GER_adolf_hitler",
+      "tag": "GER",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "1813/country_leader/1",
+      "token": "GER_wilhelm_pieck",
+      "tag": "GER",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "opposition",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "4141/advisor/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "advisor",
+      "slot": "political_advisor",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "",
+      "key": "ROM_ion_antonescu_advisor_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "4141/advisor/2",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "advisor",
+      "slot": "army_chief",
+      "held": false,
+      "category": "advisor_enabled",
+      "field": "",
+      "key": "ROM_ion_antonescu_desc",
+      "lookup": {
+        "status": "ok",
+        "chars": 445,
+        "source": "mod",
+        "sha256": "cdad806cbcf16ab01d8737d0a67fd8d55d10a8b5aec38df058c0c9947fe0a84c"
+      }
+    },
+    {
+      "sid": "4141/corps_commander/1",
+      "token": "ROM_ion_antonescu",
+      "tag": "ROM",
+      "role": "corps_commander",
+      "slot": "",
+      "held": true,
+      "category": "unit_roster",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "6195/country_leader/1",
+      "token": "LIB_edwin_barclay",
+      "tag": "LIB",
+      "role": "country_leader",
+      "slot": "",
+      "held": true,
+      "category": "ruling",
+      "field": "POLITICS_EDWIN_BARCLAY_DESC",
+      "key": "POLITICS_EDWIN_BARCLAY_DESC",
+      "lookup": {
+        "status": "ok",
+        "chars": 334,
+        "source": "mod",
+        "sha256": "6bd1b03d0616632a927bb98d797348c0c011d4102bb7299fc9ca35b93fe21286"
+      }
+    },
+    {
+      "sid": "6234/country_leader/1",
+      "token": "ANG_jonas_lote",
+      "tag": "ANG",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "no_territory",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    },
+    {
+      "sid": "6235/country_leader/1",
+      "token": "MZB_eduardo_tsonga",
+      "tag": "MZB",
+      "role": "country_leader",
+      "slot": "",
+      "held": false,
+      "category": "no_territory",
+      "field": "",
+      "key": "",
+      "lookup": {
+        "status": "not_applicable",
+        "chars": 0,
+        "source": "none",
+        "sha256": ""
+      }
+    }
+  ]
+}

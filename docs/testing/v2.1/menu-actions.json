@@ -1,0 +1,350 @@
+{
+  "szh1": [
+    {
+      "index": 1,
+      "time": "2026-12-29T23:08:05+08:00",
+      "action": "area 510 100 420 660",
+      "sha256": "d359d0fdaa1cb4ada20b225d5138a534d7df72e2e7a764d544ab1a886310d1bf"
+    },
+    {
+      "index": 2,
+      "time": "2026-12-29T23:08:09+08:00",
+      "action": "area 510 100 420 660",
+      "sha256": "d359d0fdaa1cb4ada20b225d5138a534d7df72e2e7a764d544ab1a886310d1bf"
+    },
+    {
+      "index": 3,
+      "time": "2026-12-29T23:08:16+08:00",
+      "action": "wait 2300;area 510 100 420 660",
+      "sha256": "da8eb52d3177070098e12591c6f48c23753e614a58c143127d532f25bb2641cb"
+    },
+    {
+      "index": 4,
+      "time": "2026-12-29T23:08:19+08:00",
+      "action": "area 510 128 420 530",
+      "sha256": "c3f8e4e56dd0aaa2875bd98463727f04ed699d0bfe519308e1051fc9c470e2d6"
+    },
+    {
+      "index": 5,
+      "time": "2026-12-29T23:08:23+08:00",
+      "action": "shot",
+      "sha256": "e827a5df9fccd069cabebe664ea24b8592c6474b03e44dace8f3c364fb605188"
+    },
+    {
+      "index": 6,
+      "time": "2026-12-29T23:08:30+08:00",
+      "action": "click 716 260;area 540 150 360 500",
+      "sha256": "1c08299d2b78b6fe5ad24ab9de62901c2a3d2bda38d6312c06834d6493fbfcc5"
+    },
+    {
+      "index": 7,
+      "time": "2026-12-29T23:08:34+08:00",
+      "action": "shot",
+      "sha256": "6c5ece22e90ddb8feb2a429d4b0660cc93643e89e851b7649764d15cc09d18f9"
+    },
+    {
+      "index": 8,
+      "time": "2026-12-29T23:08:43+08:00",
+      "action": "click 720 330;shot",
+      "sha256": "a3882f5d95cf7f66874fe755dda7b20dcac5a436500a7d3cd481cec880a9d912"
+    },
+    {
+      "index": 9,
+      "time": "2026-12-29T23:09:01+08:00",
+      "action": "click 846 333;click 855 665;wait 800",
+      "sha256": "49420ca08ca89b60c7ddfdf8b94af95fb8c9473b4734397f133978100245ae4f"
+    },
+    {
+      "index": 10,
+      "time": "2026-12-29T23:09:19+08:00",
+      "action": "click 805 784;wait 700;click 1309 649;wheel 627 398 -85;move 280 440",
+      "sha256": "5895a3e024e189ef42a740646c555ea1ce8ec39cbceb5585b1905809a1e8fe29"
+    },
+    {
+      "index": 11,
+      "time": "2026-12-29T23:09:29+08:00",
+      "action": "wheel 627 398 -25;click 1007 610;move 280 440",
+      "sha256": "0229abe84dfe409d968ec89e1792ce64c0e6053cb35d39d9ee8f21de385f3fe6"
+    },
+    {
+      "index": 12,
+      "time": "2026-12-29T23:09:37+08:00",
+      "action": "click 840 639;move 280 440",
+      "sha256": "fea2dc405265e61a68dedfc349448cee38bc85ea63e9d70c13807d391d05cb4e"
+    },
+    {
+      "index": 13,
+      "time": "2026-12-29T23:09:39+08:00",
+      "action": "click 469 653;move 280 440",
+      "sha256": "de37d768324ac6918199f4a95134db63939ad4af9ec0db6764dc363c70170409"
+    },
+    {
+      "index": 14,
+      "time": "2026-12-29T23:09:46+08:00",
+      "action": "click 1294 858;wait 5500",
+      "sha256": "dcf43cc6209ea76773b1538d83f9bd77d4860ba9496294546165c3f141755b52"
+    },
+    {
+      "index": 15,
+      "time": "2026-12-29T23:09:51+08:00",
+      "action": "wait 5000;shot",
+      "sha256": "48488ed7b084db94b467cbef72d17330fe0603b25bbe11b5fe7b4fe8a8decbe0"
+    },
+    {
+      "index": 16,
+      "time": "2026-12-29T23:09:52+08:00",
+      "action": "shot",
+      "sha256": "08b856a6a79ed91948983cd3608827fd37e970ac785bdafb221d2aa1df502b6b"
+    },
+    {
+      "index": 17,
+      "time": "2026-12-29T23:10:00+08:00",
+      "action": "click 48 30;move 83 220;wait 1550",
+      "sha256": "b9da5575885696da8d2522e8230d6114760978746aff4488eeb31120427cae80"
+    },
+    {
+      "index": 18,
+      "time": "2026-12-29T23:10:07+08:00",
+      "action": "click 48 30;wheel 785 670 -5;move 754 640",
+      "sha256": "4cc3a1c76ab221128f1f73d606c5aae51473075df51cfa1f3941085e59e686d8"
+    },
+    {
+      "index": 19,
+      "time": "2026-12-29T23:10:14+08:00",
+      "action": "click 1244 859;move 80 520",
+      "sha256": "c005399138a3e5abfad9ce72225b0a8aa20b615f19492ead394fdc503d1764ad"
+    },
+    {
+      "index": 20,
+      "time": "2026-12-29T23:10:20+08:00",
+      "action": "click 1244 832;move 80 520",
+      "sha256": "0a29dfd17454be4daf742d5155073fd100d7d99860cccdd8acefc5abe65fee89"
+    },
+    {
+      "index": 21,
+      "time": "2026-12-29T23:10:26+08:00",
+      "action": "wheel 738 554 6;move 80 520",
+      "sha256": "fb29412f89843b4cd37337fb7b194f226ad3671883ac5afb3b0927558cd96182"
+    },
+    {
+      "index": 22,
+      "time": "2026-12-29T23:10:33+08:00",
+      "action": "click 859 471;move 80 520",
+      "sha256": "23fbe90b51841ab9761d297c69dcd62bde03308aa171788afcecc6467ff1f607"
+    },
+    {
+      "index": 23,
+      "time": "2026-12-29T23:10:44+08:00",
+      "action": "click 1310 17;click 1310 17;click 1310 17;click 1310 17;key 32 57;move 750 706;wait 700",
+      "sha256": "39ec576f32da8a680c3103b5d7bd3553817d4cd631dee71a2e2c924f8b4555c6"
+    },
+    {
+      "index": 24,
+      "time": "2026-12-29T23:10:53+08:00",
+      "action": "shot",
+      "sha256": "6d46c4f12a6a7ea8ed79658e41b459c578ef11c3695ef7d5437d71bae4e898eb"
+    },
+    {
+      "index": 25,
+      "time": "2026-12-29T23:11:03+08:00",
+      "action": "shot",
+      "sha256": "4e569ece35f9bc40991bdc2d7016a020c0efacc6046f54a1b5c50914523cf315"
+    },
+    {
+      "index": 26,
+      "time": "2026-12-29T23:11:10+08:00",
+      "action": "key 32 57;click 53 322;move 750 720",
+      "sha256": "7ca94435c3bd8aaa948ed908c39a5dc4d2bfab1c6868301fa329720ef373fad0"
+    },
+    {
+      "index": 27,
+      "time": "2026-12-29T23:11:17+08:00",
+      "action": "move 78 298;wait 1400",
+      "sha256": "5e80d8da95ce97e159ad2681efe5885c5aa18e1fb58a1121fd3fe5f3923e7ebd"
+    }
+  ],
+  "szh2r": [
+    {
+      "index": 1,
+      "time": "2026-12-29T23:13:25+08:00",
+      "action": "wait 1300;shot",
+      "sha256": "9d8d69c296459a7ad981376dc5e1e5d0be581f360fdd92cab2066c883e86a4ad"
+    },
+    {
+      "index": 2,
+      "time": "2026-12-29T23:13:28+08:00",
+      "action": "click 716 260;click 720 330;move 80 520",
+      "sha256": "a3882f5d95cf7f66874fe755dda7b20dcac5a436500a7d3cd481cec880a9d912"
+    },
+    {
+      "index": 3,
+      "time": "2026-12-29T23:13:33+08:00",
+      "action": "click 846 333;click 855 665;wait 800;move 80 520",
+      "sha256": "49420ca08ca89b60c7ddfdf8b94af95fb8c9473b4734397f133978100245ae4f"
+    },
+    {
+      "index": 4,
+      "time": "2026-12-29T23:13:51+08:00",
+      "action": "click 805 784;wait 700;click 1309 649;wheel 627 398 -110;move 280 440;click 1007 610;move 280 440",
+      "sha256": "197aa1cf73d7a7d3b7b93870b860966739f507f0611d99cb61edf0b98bdebaf2"
+    },
+    {
+      "index": 5,
+      "time": "2026-12-29T23:13:53+08:00",
+      "action": "click 840 662;move 280 440",
+      "sha256": "896d9725434858753a8e24fbae01c6687c03914aeb644b469aa8ec85be0a0167"
+    },
+    {
+      "index": 6,
+      "time": "2026-12-29T23:13:56+08:00",
+      "action": "click 469 653;move 280 440",
+      "sha256": "fc92c837fb9e978003895679826d4aa025b8ef87f91f0d1e8ffa9d090975750f"
+    },
+    {
+      "index": 7,
+      "time": "2026-12-29T23:14:03+08:00",
+      "action": "click 1294 858;wait 5500",
+      "sha256": "861cadc72b583ca57181b4c0bc687fa89f71c646f0e1548169e4be490cdcbac6"
+    },
+    {
+      "index": 8,
+      "time": "2026-12-29T23:14:05+08:00",
+      "action": "wait 2200;shot",
+      "sha256": "2138ad9117e3c39b4b8a3129db51ed8e1c2d8e4baaf43c3019cc74ad15d49bab"
+    },
+    {
+      "index": 9,
+      "time": "2026-12-29T23:14:09+08:00",
+      "action": "click 48 30;move 83 220;wait 1550",
+      "sha256": "4873d47894c4021355505c61817bdcc67c456a04b540d00ee9e1ccb380842d20"
+    },
+    {
+      "index": 10,
+      "time": "2026-12-29T23:14:16+08:00",
+      "action": "click 48 30;wheel 785 670 -5;move 754 640;click 1244 832;move 80 520;wheel 738 554 6;move 80 520",
+      "sha256": "ae72d41b9ab5b8721bbdc2ede7cecc937078c6b98d7b226e3dc405aed5532175"
+    },
+    {
+      "index": 11,
+      "time": "2026-12-29T23:14:18+08:00",
+      "action": "click 859 471;move 80 520",
+      "sha256": "a7002a1f1e159ed26453981628c2d19b524b22ba402626c24d66b3b526a1087a"
+    },
+    {
+      "index": 12,
+      "time": "2026-12-29T23:14:25+08:00",
+      "action": "click 1310 17;click 1310 17;click 1310 17;click 1310 17;key 32 57;move 750 706;wait 700",
+      "sha256": "edc162ec1ef586a43e418750dab7b5f38fdf204ad18ccccc2d41e7f0f19a993c"
+    },
+    {
+      "index": 13,
+      "time": "2026-12-29T23:14:46+08:00",
+      "action": "key 32 57;move 622 678;wait 500",
+      "sha256": "050936b46e46ab4244d7e2735f0f83492c9090e2cdf1a6609db4db0ad823af96"
+    },
+    {
+      "index": 14,
+      "time": "2026-12-29T23:14:48+08:00",
+      "action": "click 53 322;move 750 720",
+      "sha256": "5176a8e4ee919b31ff04c1e9476952a400c932da24b9413cc09a34d8c91b20b0"
+    },
+    {
+      "index": 15,
+      "time": "2026-12-29T23:14:51+08:00",
+      "action": "move 78 298;wait 1400",
+      "sha256": "254ce2c323a9342038d5e734ffc95a5b94bda3e8d912e0a3c0064b6d294e0cf7"
+    }
+  ],
+  "szh3": [
+    {
+      "index": 1,
+      "time": "2026-12-29T23:15:57+08:00",
+      "action": "wait 1300;shot",
+      "sha256": "f08f712f004657d06503974b23d33835a5eb60f44fc820e11442001b3909983b"
+    },
+    {
+      "index": 2,
+      "time": "2026-12-29T23:16:01+08:00",
+      "action": "click 716 260;click 720 330;move 80 520",
+      "sha256": "a3882f5d95cf7f66874fe755dda7b20dcac5a436500a7d3cd481cec880a9d912"
+    },
+    {
+      "index": 3,
+      "time": "2026-12-29T23:16:06+08:00",
+      "action": "click 846 333;click 855 665;wait 800;move 80 520",
+      "sha256": "49420ca08ca89b60c7ddfdf8b94af95fb8c9473b4734397f133978100245ae4f"
+    },
+    {
+      "index": 4,
+      "time": "2026-12-29T23:16:23+08:00",
+      "action": "click 805 784;wait 700;click 1309 649;wheel 627 398 -110;move 280 440;click 1007 610;move 280 440",
+      "sha256": "c0bc1de1a0b9cf61a8e0899ae9b3b8268432c3950b123c816f7bd9e615f32615"
+    },
+    {
+      "index": 5,
+      "time": "2026-12-29T23:16:26+08:00",
+      "action": "click 840 686;move 280 440",
+      "sha256": "ccbee99e1cc76b85083d3de51de35da43fbc9a63e6a8849bbca142faed87387f"
+    },
+    {
+      "index": 6,
+      "time": "2026-12-29T23:16:28+08:00",
+      "action": "click 469 653;move 280 440",
+      "sha256": "9748785c53a0ab3cb430c2b910f3d58b6f1a7cd82baeec4f47a7b02872b865a7"
+    },
+    {
+      "index": 7,
+      "time": "2026-12-29T23:16:35+08:00",
+      "action": "click 1294 858;wait 5500",
+      "sha256": "ec87bcf80856795b525eff687ef52651fb8e042532f64b65ca3a2e5586626ef8"
+    },
+    {
+      "index": 8,
+      "time": "2026-12-29T23:16:38+08:00",
+      "action": "wait 2200;shot",
+      "sha256": "3488735b3a428254f0972c262f8b1ad4dc70a54a43184c65ebd7fa6994472771"
+    },
+    {
+      "index": 9,
+      "time": "2026-12-29T23:16:41+08:00",
+      "action": "click 48 30;move 83 220;wait 1550",
+      "sha256": "9e4121ffb5377a854013c371c17af6d8336c9e8f69e40e7e1d151877fdca2dec"
+    },
+    {
+      "index": 10,
+      "time": "2026-12-29T23:16:48+08:00",
+      "action": "click 48 30;wheel 785 670 -5;move 754 640;click 1244 832;move 80 520;wheel 738 554 6;move 80 520",
+      "sha256": "8710777e89989bae8c722040429eb63a581b0ace721efa6d0e94d69db32f07c1"
+    },
+    {
+      "index": 11,
+      "time": "2026-12-29T23:16:50+08:00",
+      "action": "click 859 471;move 80 520",
+      "sha256": "6cf4c02fb3cc3fe43215f8b35d4de864952d2f215273029c54b12de4d2598745"
+    },
+    {
+      "index": 12,
+      "time": "2026-12-29T23:16:57+08:00",
+      "action": "click 1310 17;click 1310 17;click 1310 17;click 1310 17;key 32 57;move 750 706;wait 700",
+      "sha256": "2e114f6a69e1de3ff3db040d142f1298abee58ad6004c8d0b2012c5faf0173b0"
+    },
+    {
+      "index": 13,
+      "time": "2026-12-29T23:17:19+08:00",
+      "action": "key 32 57;move 622 678;wait 500",
+      "sha256": "451bdf8606e46651b1fa2588fc2275e51de64ba133f111082c342a2379ef4b94"
+    },
+    {
+      "index": 14,
+      "time": "2026-12-29T23:17:21+08:00",
+      "action": "click 53 322;move 750 720",
+      "sha256": "0c80e4843c5b21870643bc98770889e733f6b81f8ac82a517a3d4fb09109f6f9"
+    },
+    {
+      "index": 15,
+      "time": "2026-12-29T23:17:24+08:00",
+      "action": "move 78 298;wait 1400",
+      "sha256": "466a00c5ac81bafc4a276d768f1aaa52aae92841f772bfd557a7d7d53f47ee1b"
+    }
+  ]
+}

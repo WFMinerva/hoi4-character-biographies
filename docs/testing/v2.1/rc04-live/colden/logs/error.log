@@ -1,0 +1,81 @@
+[21:15:02][no_game_date]: Could not find DLC 'Allied Speeches Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Anniversary Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Allied Radio Music Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Allied Armor Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Arms Against Tyranny' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Historical German Portraits' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'La Resistance Preorder Bonus' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Battle for the Bosporus' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'British Tanks Unit Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Peace For Our Time' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Poland: United and Ready' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Prototype Vehicles' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Radio Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'By Blood Alone' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Sabaton Soundtrack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Sabaton Soundtrack Vol.2' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Songs of the Eastern Front' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Soviet Tanks Unit Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Thunder at Our Gates' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'To The Bitter End' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Trial of Allegiance' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Trial of Allegiance Preorder Bonus' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'US Tanks Unit Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Warships of the Pacific' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Graveyard of Empires' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Heavy Cruisers Unit Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'German Tanks Unit Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Arms Against Tyranny Preorder Bonus' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'By Blood Alone Preorder Bonus' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Eastern Front Planes Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'French Tanks Unit Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Content Creator Pack - Soviet Union 2D Art' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'La Resistance' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Axis Armor Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'No Step Back Preorder Bonus' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Expansion Pass 1: Ride of the Valkyries' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'German March Order Music Pack' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Expansion Pass 2: Seaplane Tenders' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Expansion Pass 3: Songs of Liberty' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'No Compromise, No Surrender' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Gotterdammerung' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'No Step Back' in store backend.
+[21:15:02][no_game_date]: Could not find DLC 'Rocket Launcher Unit Pack' in store backend.
+[21:15:10][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_aa_chassis
+[21:15:10][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_chassis
+[21:15:10][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_destroyer_chassis
+[21:15:10][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_artillery_chassis
+[21:15:10][no_game_date]: Entity referenced in equipment graphic database does not exist: "SOV_super_heavy_armor_entity", associated with SOV super_heavy_tank_chassis
+[21:15:14][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:77: has_game_rule: game rule LIT_ai_behavior does not exist
+[21:15:14][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:83: has_game_rule: game rule LIT_ai_behavior does not exist
+[21:15:14][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:213: has_game_rule: game rule EST_ai_behavior does not exist
+[21:15:14][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:219: has_game_rule: game rule EST_ai_behavior does not exist
+[21:15:16][1939.08.14.12]: Invalid effect 'IRQ_kamil_shabib' in history/countries/IRQ - Iraq.txt line : 116
+[21:15:16][1939.08.14.12]: Error: "Unknown effect-type: IRQ_kamil_shabib, near line: 116" in file: "history/countries/IRQ - Iraq.txt" near line: 127
+[21:15:16][1939.08.14.12]: common/decisions/GER.txt:6552: add_compliance Böhmen does not have resistance
+[21:15:16][1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance Böhmen does not have resistance
+[21:15:16][1939.08.14.12]: common/decisions/GER.txt:6575: add_compliance Mähren does not have resistance
+[21:15:16][1939.08.14.12]: common/national_focus/italy.txt:2759: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: common/national_focus/romania.txt:1314: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: common/national_focus/finland.txt:10819: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: common/national_focus/finland.txt:10630: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: common/national_focus/finland.txt:10634: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: common/national_focus/finland.txt:10233: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: common/national_focus/hungary.txt:1775: add_resource can't be called from a history file!
+[21:15:16][1939.08.14.12]: history/countries/ARG - Argentina.txt:360: recruit_character: Character ARG_roberto_maria_ortiz cannot be assigned to ARG as it is already assigned to ARG
+[21:15:16][1939.08.14.12]: history/countries/ARG - Argentina.txt:362: retire_character: Unknown character
+[21:15:16][1939.08.14.12]: history/countries/IRQ - Iraq.txt:398: recruit_character: Character IRQ_faisal_ii cannot be assigned to IRQ as it is already assigned to IRQ
+[21:15:17][1939.08.14.12]: common/national_focus/mexico.txt:966: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/mexico.txt:966: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/mexico.txt:966: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/mexico.txt:966: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/new_zealand.txt:1648: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/new_zealand.txt:1654: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/new_zealand.txt:1535: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/national_focus/new_zealand.txt:1609: add_resource can't be called from a history file!
+[21:15:17][1939.08.14.12]: common/scripted_effects/WTT_warlord_scripted_effects.txt:445: add_country_leader_role: Character does not exist
+[21:15:17][1939.08.14.12]: common/scripted_effects/WTT_warlord_scripted_effects.txt:456: add_country_leader_role: Character does not exist
+[21:15:17][1939.08.14.12]: common/scripted_effects/WTT_warlord_scripted_effects.txt:468: add_country_leader_role: Character does not exist
+[21:15:17][1939.08.14.12]: common/scripted_effects/WTT_warlord_scripted_effects.txt:765: add_country_leader_role: Character does not exist
+[21:15:17][1939.08.14.12]: common/scripted_effects/WTT_warlord_scripted_effects.txt:776: add_country_leader_role: Character does not exist
+[21:15:17][1939.08.14.12]: common/scripted_effects/WTT_warlord_scripted_effects.txt:788: add_country_leader_role: Character does not exist

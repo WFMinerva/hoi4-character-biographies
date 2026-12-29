@@ -4,8 +4,16 @@
 
 ## 版本状态
 
-- 当前版本：v2.0
-- 当前主线：钢四人物小传合一版，稳定标签 `v2.0-stable`，适配 HOI4 1.20.2.1（`0f3f565d9`），默认测试 1936、1939。
+- 当前版本：v2.1
+- 主线为 Character Biographies 中英双语版，稳定标签 [v2.1-stable](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.1-stable)。适配 HOI4 1.20.2.1（`0f3f565d9`），测试剧本 1936、1939。
+- 2026-12-29 机主授权依据代理实测将 RC04 转正，本次免本人复测。[五局实测和日志复核](testing/v2.1/rc04-live/README.md) · [订阅版与旧档补验](testing/v2.1/README.md) · [发行卡 011](../workbench/cards/011_v2.1双语转正.md)
+- 安装包 [china_bio_v2.1.zip](https://github.com/WFMinerva/hoi4-character-biographies/releases/download/v2.1-stable/china_bio_v2.1.zip) 共 5,344,998 字节，SHA-256 为 `1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8`。与 RC04 实测 ZIP 逐字节相同。安装时先移出同名旧目录和外部注册，见[说明](../README.md#中文安装说明)。
+- [正式清单](../audit/baselines/unified_v21_manifest.json)共有 101 件。外层 `china_bio_v2.0.mod` 和内层 `china_bio_v2.0/descriptor.mod` 沿用 `china_bio_lite_v130i` 和版本 2.0。内层 100 件中有 3 个脚本、93 份本地化、2 个行内字形文件、缩略图和描述文件。[来源映射](../audit/allowlists/unified_v21.json) · [构建与复验](UNIFIED_MAINTENANCE.md)
+- [主物品 3736859636](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) 已发布双语版，Manifest 为 `5137532831139979948`。回下载和订阅目录均与 100 个内件逐字节一致，见[发布记录](WORKSHOP_UPLOAD.md#双语版发布记录)。[旧全量版](https://steamcommunity.com/sharedfiles/filedetails/?id=3762643540)仍保留 v130i。每个播放集只开一份。
+
+## 历史合一基准 v2.0
+
+- 当时主线：钢四人物小传合一版，稳定标签 `v2.0-stable`，适配 HOI4 1.20.2.1（`0f3f565d9`），默认测试 1936、1939。
 - 2026-12-23 机主使用最终候选直接进入 1936 利比里亚，确认“测试了，没问题”，授权转正、提交、合并、标签、推送、正式发布和两页更新。[实测与已知缺口](testing/v2.0-prep/README.md) · [任务与复验](../workbench/cards/005_合一发行准备.md)
 - 正式包 `china_bio_v2.0.zip` 的 SHA-256 为 `9b199e4f79dee381be9f03eeeea6e502324d074b0a9cc4f65ce33eedb25bdacb`。外部注册一份，内部目录 `china_bio_v2.0` 共 97 件，含 3 个独立脚本、92 个本地化文件、缩略图和描述文件。注册名保留 `china_bio_lite_v130i`，版本号 2.0。
 - [主物品 3736859636](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) 沿用原兼容版入口。标准为默认选项，扩展与停止脚本写入由玩家手选。未覆盖原版同路径文件。同人物写入仍可能冲突，第三方专项留待后续更新。
@@ -91,6 +99,8 @@
 - v130c7-stable：见git标签与`baseline_inputs/`原始包。
 
 ## 变更基准的条件
+
+机主于 2026-12-29 明确批准 v2.1 按本轮代理实测替代本人试玩，范围见[双语包决定](HUMAN_DECISIONS.md)。以后版本仍按下列规则执行。
 
 只有在用户完成实机测试并明确确认后，才允许：
 

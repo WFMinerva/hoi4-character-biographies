@@ -1,0 +1,175 @@
+{
+  "base39": {
+    "date": "1939.9.1.2",
+    "save": "26d6f2581039b93285877520d9dae5f36474fefe63ab4531bebaf1c6ba3b0885",
+    "flag": "1939.8.31.11",
+    "mods": [
+      "WS Lab cbxbase39"
+    ],
+    "package": [],
+    "dlc": 43,
+    "rule": [],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "",
+      "FRA_leon_blum": "",
+      "GER_adolf_hitler": "",
+      "GER_wilhelm_pieck": "",
+      "LIB_edwin_barclay": "POLITICS_EDWIN_BARCLAY_DESC"
+    }
+  },
+  "lite39": {
+    "date": "1939.9.1.2",
+    "save": "364d1795417498d66f1c1f8a911c203dda6f059f62e22dca66e193d2a962bb27",
+    "flag": "1939.8.31.11",
+    "mods": [
+      "WS Lab cbxlite39",
+      "china_bio_lite_v130i"
+    ],
+    "package": [
+      "e2b7de3dd51650de8dd224e738b4a77d77e2692e3d6cc9457a14920ce12f8f78"
+    ],
+    "dlc": 43,
+    "rule": [],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "CBIO_ALB_tefik_mborja_desc",
+      "FRA_leon_blum": "",
+      "GER_adolf_hitler": "GER_adolf_hitler_desc",
+      "GER_wilhelm_pieck": "CBIO_GER_wilhelm_pieck_desc",
+      "LIB_edwin_barclay": "POLITICS_EDWIN_BARCLAY_DESC"
+    }
+  },
+  "full39": {
+    "date": "1939.9.1.2",
+    "save": "add979e53884695e89e259f75a904176b0d6e2bed07278906cf7c62b7e0bf593",
+    "flag": "1939.8.31.11",
+    "mods": [
+      "WS Lab cbxfull39",
+      "china_bio_v130i"
+    ],
+    "package": [
+      "ae51060b33dcc0f9e9444212d2ec92cd592e9fdb43a495210e9028bffeb9709b"
+    ],
+    "dlc": 43,
+    "rule": [],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "CBIO_ALB_tefik_mborja_desc",
+      "FRA_leon_blum": "CBIO_FRA_leon_blum_desc",
+      "GER_adolf_hitler": "GER_adolf_hitler_desc",
+      "GER_wilhelm_pieck": "CBIO_GER_wilhelm_pieck_desc",
+      "LIB_edwin_barclay": "CBIO_LIB_edwin_barclay_desc"
+    }
+  },
+  "v189main39": {
+    "date": "1939.9.1.2",
+    "save": "ec4f36318ffb86aafdc48e858816e5fc082262dee3c0f6441e70d10f6fbb3631",
+    "flag": "1939.8.31.11",
+    "mods": [
+      "WS Lab cbxv189main39",
+      "china_bio_lite_v130i"
+    ],
+    "package": [
+      "9b199e4f79dee381be9f03eeeea6e502324d074b0a9cc4f65ce33eedb25bdacb"
+    ],
+    "dlc": 43,
+    "rule": [],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "CBIO_ALB_tefik_mborja_desc",
+      "FRA_leon_blum": "CBIO_FRA_leon_blum_desc",
+      "GER_adolf_hitler": "GER_adolf_hitler_desc",
+      "GER_wilhelm_pieck": "",
+      "LIB_edwin_barclay": "CBIO_LIB_edwin_barclay_desc"
+    }
+  },
+  "szh1": {
+    "date": "1939.9.1.2",
+    "save": "fc3c20fb738b7df279de4f7e6cc0dd8736044e0a5648502340f3fde004ef7821",
+    "flag": "1939.8.31.13",
+    "mods": [
+      "china_bio_lite_v130i"
+    ],
+    "package": [
+      "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8"
+    ],
+    "dlc": 43,
+    "rule": [],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "CBIO_ALB_tefik_mborja_desc",
+      "FRA_leon_blum": "CBIO_FRA_leon_blum_desc",
+      "GER_adolf_hitler": "GER_adolf_hitler_desc",
+      "GER_wilhelm_pieck": "",
+      "LIB_edwin_barclay": "CBIO_LIB_edwin_barclay_desc"
+    }
+  },
+  "szh2r": {
+    "date": "1939.9.1.2",
+    "save": "508b6c420b28363dc4a34e10e1e3b3f38b8cfa071ce73c9ea89626835fe922b8",
+    "flag": "1939.8.31.12",
+    "mods": [
+      "china_bio_lite_v130i"
+    ],
+    "package": [
+      "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8"
+    ],
+    "dlc": 43,
+    "rule": [
+      "CHECKED"
+    ],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "CBIO_ALB_tefik_mborja_desc",
+      "FRA_leon_blum": "CBIO_FRA_leon_blum_desc",
+      "GER_adolf_hitler": "GER_adolf_hitler_desc",
+      "GER_wilhelm_pieck": "CBIO_GER_wilhelm_pieck_desc",
+      "LIB_edwin_barclay": "CBIO_LIB_edwin_barclay_desc"
+    }
+  },
+  "szh3": {
+    "date": "1939.9.1.2",
+    "save": "239777a298d7ea5429c997c5431e4bedbad2a5782306c089a311b9d4d2f6b153",
+    "flag": "1939.8.31.12",
+    "mods": [
+      "china_bio_lite_v130i"
+    ],
+    "package": [
+      "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8"
+    ],
+    "dlc": 43,
+    "rule": [
+      "KEEP"
+    ],
+    "id": "65/country_leader/1",
+    "party": "fascism",
+    "holding": "ruling",
+    "token": "ALB_tefik_mborja",
+    "roleFields": {
+      "ALB_tefik_mborja": "",
+      "FRA_leon_blum": "",
+      "GER_adolf_hitler": "",
+      "GER_wilhelm_pieck": "",
+      "LIB_edwin_barclay": "POLITICS_EDWIN_BARCLAY_DESC"
+    }
+  }
+}

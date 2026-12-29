@@ -4,6 +4,9 @@ from pathlib import Path
 from common import ROOT, find_vanilla_reference, iter_source_files, load_json
 
 UNIFIED_GAME_VERSION = "1.20.2.1"
+# Both distributions use the same installed directory and save-compatible registration.
+INSTALL_ROOT = "china_bio_v2.0"
+MANIFESTS = {"v2.0": "unified_manifest.json", "v2.1": "unified_v21_manifest.json"}
 
 
 def unified_version(version: str | None) -> bool:
@@ -14,10 +17,10 @@ def unified_version(version: str | None) -> bool:
 def unified_members(version: str) -> dict[str, bytes]:
     """Only the reviewed game files and the three distribution files belong in the ZIP."""
     from check_unified import load_unified_files
-    if version != 'v2.0':
-        raise ValueError('合一发行清单只适用于 v2.0')
-    payload = load_unified_files(ROOT)
-    folder = 'china_bio_' + version
+    if version not in MANIFESTS:
+        raise ValueError("无对应的合一发行清单")
+    payload = load_unified_files(ROOT, version)
+    folder = INSTALL_ROOT
     members = {folder + '/' + name: data for name, data in payload.items()}
     packaging = ROOT / 'packaging/unified'
     desc = (packaging / 'descriptor.mod').read_bytes()
@@ -64,7 +67,7 @@ def build_unified(version: str) -> Path:
 def documented_version() -> str:
     path = ROOT / "docs/CURRENT_BASELINE.md"
     versions = re.findall(r"^[ \t]*- 当前版本：[ \t]*(.*)$", path.read_text(encoding="utf-8-sig"), re.M)
-    if len(versions) != 1 or not re.fullmatch(r"v[0-9]+[a-z0-9]*|v2\.0", versions[0].strip()):
+    if len(versions) != 1 or not re.fullmatch(r"v[0-9]+[a-z0-9]*|v2\.[01]", versions[0].strip()):
         raise ValueError("基准卡缺少有效当前版本")
     return versions[0].strip()
 
@@ -130,9 +133,15 @@ def write_baseline_manifest(target:str,root_name:str,outer_name:str,zip_path:Pat
             rows.append({'path':rel,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()})
     manifest={'root':root_name,'outer_mod':outer_name,'file_count':len(rows),'files':rows}
     if target == "unified":
-        manifest.update(baseline="v2.0", game_version=UNIFIED_GAME_VERSION,
-                        zip_sha256=hashlib.sha256(zip_path.read_bytes()).hexdigest())
-    out=ROOT/'audit'/'baselines'/f'{target}_manifest.json'
+        version = zip_path.stem.removeprefix("china_bio_")
+        digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+        if version == "v2.1":
+            from check_unified import V21_SHA256
+            if digest != V21_SHA256:
+                raise ValueError("仅可登记已实测的 v2.1 整包")
+        manifest.update(baseline=version, game_version=UNIFIED_GAME_VERSION, zip_sha256=digest)
+    filename = MANIFESTS[version] if target == "unified" else f"{target}_manifest.json"
+    out = ROOT / "audit/baselines" / filename
     out.parent.mkdir(parents=True, exist_ok=True)
     serialized = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     if target == "unified":
@@ -191,14 +200,14 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--baseline',action='store_true')
     ap.add_argument('--version')
-    ap.add_argument('--targets',help='v2.0 仅 unified，历史版本默认 lite,full')
+    ap.add_argument('--targets',help='合一版仅 unified，历史版本默认 lite,full')
     args=ap.parse_args()
     if args.baseline and args.version is not None:
         ap.error("--baseline 从基准卡读取版本，unified 和历史包均不可同时指定 --version")
-    version = documented_version() if args.baseline else args.version
+    version = documented_version() if args.version is None else args.version
     if unified_version(version):
-        if args.targets not in (None, 'unified') or version != 'v2.0':
-            ap.error('v2.0 只允许构建已审定的 unified 单包，不重写旧基线')
+        if args.targets not in (None, 'unified') or version not in MANIFESTS:
+            ap.error('只允许构建已审定的 unified 单包，不重写旧基线')
         if args.baseline:
             reference = find_vanilla_reference()
             if (reference is None or not (reference / "launcher-settings.json").is_file()
@@ -206,8 +215,10 @@ def main():
                 ap.error(f"--baseline 需要已核实的原版 {UNIFIED_GAME_VERSION}")
         archive = build_unified(version)
         if args.baseline:
-            write_baseline_manifest("unified", archive.stem, archive.stem + ".mod", archive)
+            write_baseline_manifest("unified", INSTALL_ROOT, INSTALL_ROOT + ".mod", archive)
         return
+    if not args.baseline and args.version is None:
+        ap.error("历史双包请显式指定 --version")
     targets = [t.strip() for t in (args.targets or 'lite,full').split(",") if t.strip()]
     if not targets or not set(targets) <= {'lite', 'full'}:
         ap.error('历史构建只允许 lite 或 full')
@@ -233,7 +244,7 @@ def main():
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", version):
         ap.error("无效版本名")
     if unified_version(version):
-        ap.error("禁止使用历史双包构建 v2.0")
+        ap.error("禁止使用历史双包构建合一版")
     infos = {}
     for target in targets:
         if target not in {"lite", "full"}:

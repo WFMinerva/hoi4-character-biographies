@@ -1,0 +1,80 @@
+[23:02:59][no_game_date]: 4497 defines loaded
+[23:03:14][no_game_date]: Loaded 13414 provinces.
+[23:03:17][no_game_date]: Resetting game
+[23:03:19][1936.01.01.12]: Executing History from -1.1.1.1 to  2.1.1.1
+[23:03:19][1936.01.01.12]: Executing History from 2.1.1.1 to  1936.1.1.12
+[23:03:31][1936.03.01.02]:
+
+		[[ Launching SINGLEPLAYER-game ]]
+	Start-date: 1936.3.1.2
+
+[23:03:32][1936.03.01.02]: Start RestoreDeviceObjects
+[23:03:34][1936.03.01.02]: End RestoreDeviceObjects
+[23:03:35][1936.03.01.24]: WS cbxv21cold36 DAY GER count=1 ships=40
+[23:03:35][1936.03.01.24]: WS cbxv21cold36 HUMAN GER
+[23:03:35][1936.03.01.24]: WS cbxv21cold36 DAILY_BBA yes
+[23:03:36][1936.03.02.24]: WS cbxv21cold36 DAY GER count=2 ships=40
+[23:03:36][1936.03.02.24]: WS cbxv21cold36 HUMAN GER
+[23:03:37][1936.03.03.24]: WS cbxv21cold36 DAY GER count=3 ships=40
+[23:03:37][1936.03.03.24]: WS cbxv21cold36 HUMAN GER
+[23:03:38][1936.03.04.24]: WS cbxv21cold36 DAY GER count=4 ships=40
+[23:03:38][1936.03.04.24]: WS cbxv21cold36 HUMAN GER
+[23:03:39][1936.03.05.24]: WS cbxv21cold36 DAY GER count=5 ships=40
+[23:03:39][1936.03.05.24]: WS cbxv21cold36 HUMAN GER
+[23:03:40][1936.03.06.24]: WS cbxv21cold36 DAY GER count=6 ships=40
+[23:03:40][1936.03.06.24]: WS cbxv21cold36 HUMAN GER
+[23:03:40][1936.03.07.06]: random event 1
+[23:03:40][1936.03.07.24]: WS cbxv21cold36 DAY GER count=7 ships=40
+[23:03:40][1936.03.07.24]: WS cbxv21cold36 HUMAN GER
+[23:03:41][1936.03.08.24]: WS cbxv21cold36 DAY GER count=8 ships=40
+[23:03:41][1936.03.08.24]: WS cbxv21cold36 HUMAN GER
+[23:03:42][1936.03.09.24]: WS cbxv21cold36 DAY GER count=9 ships=41
+[23:03:42][1936.03.09.24]: WS cbxv21cold36 HUMAN GER
+[23:03:43][1936.03.10.24]: WS cbxv21cold36 DAY GER count=10 ships=41
+[23:03:43][1936.03.10.24]: WS cbxv21cold36 HUMAN GER
+[23:03:44][1936.03.11.24]: WS cbxv21cold36 DAY GER count=11 ships=41
+[23:03:44][1936.03.11.24]: WS cbxv21cold36 HUMAN GER
+[23:03:45][1936.03.12.24]: WS cbxv21cold36 DAY GER count=12 ships=41
+[23:03:45][1936.03.12.24]: WS cbxv21cold36 HUMAN GER
+[23:03:46][1936.03.13.24]: WS cbxv21cold36 DAY GER count=13 ships=41
+[23:03:46][1936.03.13.24]: WS cbxv21cold36 HUMAN GER
+[23:03:46][1936.03.14.24]: WS cbxv21cold36 DAY GER count=14 ships=41
+[23:03:46][1936.03.14.24]: WS cbxv21cold36 HUMAN GER
+[23:03:47][1936.03.15.24]: WS cbxv21cold36 DAY GER count=15 ships=41
+[23:03:47][1936.03.15.24]: WS cbxv21cold36 HUMAN GER
+[23:03:48][1936.03.16.24]: WS cbxv21cold36 DAY GER count=16 ships=41
+[23:03:48][1936.03.16.24]: WS cbxv21cold36 HUMAN GER
+[23:03:49][1936.03.17.24]: WS cbxv21cold36 DAY GER count=17 ships=41
+[23:03:49][1936.03.17.24]: WS cbxv21cold36 HUMAN GER
+[23:03:50][1936.03.18.24]: WS cbxv21cold36 DAY GER count=18 ships=41
+[23:03:50][1936.03.18.24]: WS cbxv21cold36 HUMAN GER
+[23:03:51][1936.03.19.24]: WS cbxv21cold36 DAY GER count=19 ships=41
+[23:03:51][1936.03.19.24]: WS cbxv21cold36 HUMAN GER
+[23:03:51][1936.03.20.24]: WS cbxv21cold36 DAY GER count=20 ships=41
+[23:03:51][1936.03.20.24]: WS cbxv21cold36 HUMAN GER
+[23:03:52][1936.03.21.24]: WS cbxv21cold36 DAY GER count=21 ships=41
+[23:03:52][1936.03.21.24]: WS cbxv21cold36 HUMAN GER
+[23:03:53][1936.03.22.24]: WS cbxv21cold36 DAY GER count=22 ships=41
+[23:03:53][1936.03.22.24]: WS cbxv21cold36 HUMAN GER
+[23:03:54][1936.03.23.24]: WS cbxv21cold36 DAY GER count=23 ships=41
+[23:03:54][1936.03.23.24]: WS cbxv21cold36 HUMAN GER
+[23:03:55][1936.03.24.24]: WS cbxv21cold36 DAY GER count=24 ships=42
+[23:03:55][1936.03.24.24]: WS cbxv21cold36 HUMAN GER
+[23:03:56][1936.03.25.24]: WS cbxv21cold36 DAY GER count=25 ships=42
+[23:03:56][1936.03.25.24]: WS cbxv21cold36 HUMAN GER
+[23:03:57][1936.03.26.24]: WS cbxv21cold36 DAY GER count=26 ships=42
+[23:03:57][1936.03.26.24]: WS cbxv21cold36 HUMAN GER
+[23:03:57][1936.03.27.24]: WS cbxv21cold36 DAY GER count=27 ships=42
+[23:03:57][1936.03.27.24]: WS cbxv21cold36 HUMAN GER
+[23:03:58][1936.03.28.24]: WS cbxv21cold36 DAY GER count=28 ships=42
+[23:03:58][1936.03.28.24]: WS cbxv21cold36 HUMAN GER
+[23:03:59][1936.03.29.24]: WS cbxv21cold36 DAY GER count=29 ships=42
+[23:03:59][1936.03.29.24]: WS cbxv21cold36 HUMAN GER
+[23:04:00][1936.03.30.24]: WS cbxv21cold36 DAY GER count=30 ships=42
+[23:04:00][1936.03.30.24]: WS cbxv21cold36 HUMAN GER
+[23:04:01][1936.03.31.24]: WS cbxv21cold36 DAY GER count=31 ships=42
+[23:04:01][1936.03.31.24]: WS cbxv21cold36 HUMAN GER
+[23:04:04][1936.04.01.24]: WS cbxv21cold36 DAY GER count=32 ships=42
+[23:04:04][1936.04.01.24]: WS cbxv21cold36 HUMAN GER
+[23:04:04][1936.04.02.24]: WS cbxv21cold36 DAY GER count=33 ships=42
+[23:04:04][1936.04.02.24]: WS cbxv21cold36 HUMAN GER

@@ -1,0 +1,54 @@
+[21:16:15][no_game_date]: Could not find DLC 'Allied Speeches Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Allied Radio Music Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Anniversary Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Allied Armor Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Arms Against Tyranny' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Battle for the Bosporus' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'No Compromise, No Surrender' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Arms Against Tyranny Preorder Bonus' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Axis Armor Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Peace For Our Time' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Poland: United and Ready' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Eastern Front Planes Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Expansion Pass 1: Ride of the Valkyries' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Expansion Pass 3: Songs of Liberty' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'British Tanks Unit Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Sabaton Soundtrack Vol.2' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Expansion Pass 2: Seaplane Tenders' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'German Tanks Unit Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'German March Order Music Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Gotterdammerung' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Graveyard of Empires' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Historical German Portraits' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'La Resistance' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'La Resistance Preorder Bonus' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Heavy Cruisers Unit Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'No Step Back' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'No Step Back Preorder Bonus' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'By Blood Alone Preorder Bonus' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Content Creator Pack - Soviet Union 2D Art' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Prototype Vehicles' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Radio Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Sabaton Soundtrack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'French Tanks Unit Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Songs of the Eastern Front' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Soviet Tanks Unit Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Thunder at Our Gates' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'To The Bitter End' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Trial of Allegiance' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Trial of Allegiance Preorder Bonus' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'US Tanks Unit Pack' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Warships of the Pacific' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'By Blood Alone' in store backend.
+[21:16:15][no_game_date]: Could not find DLC 'Rocket Launcher Unit Pack' in store backend.
+[21:16:23][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_aa_chassis
+[21:16:23][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_chassis
+[21:16:23][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_destroyer_chassis
+[21:16:23][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_artillery_chassis
+[21:16:23][no_game_date]: Entity referenced in equipment graphic database does not exist: "SOV_super_heavy_armor_entity", associated with SOV super_heavy_tank_chassis
+[21:16:27][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:77: has_game_rule: game rule LIT_ai_behavior does not exist
+[21:16:27][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:83: has_game_rule: game rule LIT_ai_behavior does not exist
+[21:16:27][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:213: has_game_rule: game rule EST_ai_behavior does not exist
+[21:16:27][no_game_date]: common/scripted_effects/BLT_scripted_effects.txt:219: has_game_rule: game rule EST_ai_behavior does not exist
+[21:16:29][1936.01.01.12]: Invalid effect 'IRQ_kamil_shabib' in history/countries/IRQ - Iraq.txt line : 116
+[21:16:29][1936.01.01.12]: Error: "Unknown effect-type: IRQ_kamil_shabib, near line: 116" in file: "history/countries/IRQ - Iraq.txt" near line: 127

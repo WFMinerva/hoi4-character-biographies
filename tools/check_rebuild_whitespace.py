@@ -10,6 +10,28 @@ from common import ROOT, changed_source_paths, find_vanilla_reference, load_json
 from rebase_evidence import baseline_game_version, load_rebase_document, rebase_version, validated_rebases
 
 
+# v2.1 copies this existing v2.0 table into a new source tree. Both approved
+# mappings are pinned independently of the files and any local Git tag.
+GER_ADVISORS = "localisation/simp_chinese/zzzzz_ger_advisor_idea_desc_v86_l_simp_chinese.yml"
+
+
+def inherited_unified_eof(root: Path, rel: str, line: int) -> bool:
+    if rel != "src/unified_v21/" + GER_ADVISORS or line != 63:
+        return False
+    from check_unified import approved_entries, check_path
+    try:
+        for version, path in (("v2.0", "src/shared/" + GER_ADVISORS), ("v2.1", rel)):
+            row = approved_entries(root, version)[GER_ADVISORS]
+            check_path(root, root / path)
+            data = (root / path).read_bytes()
+            if (row["source"] != path or sha256_bytes(data) != row["sha256"]
+                    or len(data.splitlines()) != line or not data.endswith(b"\n\n")):
+                return False
+    except (OSError, KeyError, ValueError):
+        return False
+    return True
+
+
 def unauthorized_whitespace(
     root: Path, vanilla: Path, base: str, donor: Path | None = None,
     rebases: set[str] | None = None, approved_lines: Counter | None = None,
@@ -28,24 +50,26 @@ def unauthorized_whitespace(
     cache: dict[str, list[str]] = {}
     donor_cache: dict[str, list[str]] = {}
     output = diff.stdout.splitlines()
-    if rebases:
-        untracked = subprocess.check_output(
-            ["git", "-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard", "-z", "--", "src"],
-            cwd=root, encoding="utf-8",
+    untracked = subprocess.check_output(
+        ["git", "-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard", "-z", "--", "src"],
+        cwd=root, encoding="utf-8",
+    )
+    for path in (p for p in untracked.split("\0") if p):
+        new = subprocess.run(
+            ["git", "-c", "core.quotePath=false", "diff", "--no-index", "--check", "--", "/dev/null", path],
+            cwd=root, capture_output=True, encoding="utf-8",
         )
-        for path in (p for p in untracked.split("\0") if p):
-            new = subprocess.run(
-                ["git", "-c", "core.quotePath=false", "diff", "--no-index", "--check", "--", "/dev/null", path],
-                cwd=root, capture_output=True, encoding="utf-8",
-            )
-            if new.returncode not in {0, 1, 2, 3}:
-                errors.append(f"无法检查新文件空白: {path}: {new.stderr.strip()}")
-            output.extend(new.stdout.splitlines())
+        if new.returncode not in {0, 1, 2, 3}:
+            errors.append(f"无法检查新文件空白: {path}: {new.stderr.strip()}")
+        output.extend(new.stdout.splitlines())
     for raw in output:
         match = re.match(r"^(.+?):(\d+): (trailing whitespace|space before tab in indent|new blank line at EOF)\.$", raw)
         if not match:
             continue
         rel, line_number, kind = match.group(1), int(match.group(2)), match.group(3)
+        if kind == "new blank line at EOF" and inherited_unified_eof(root, rel, line_number):
+            inherited += 1
+            continue
         source = root / rel
         original = vanilla / rel.removeprefix("src/full_only/").removeprefix("src/shared/")
         if not original.exists():

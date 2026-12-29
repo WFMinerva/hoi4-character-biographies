@@ -1,0 +1,46 @@
+{
+  "round": "szh2",
+  "aborted": true,
+  "version": "1.20.2.1",
+  "registration": "9a70d1eeaee45a34f7fd471ea8d12d8617250f72c8eac26f1780786c722b8392",
+  "innerFiles": 100,
+  "archive": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+  "lang": "simp_chinese",
+  "resolution": "1440x900",
+  "driver": "ad061ac096419a58bc3fec39d43544c05e45adf136ca875751402319371da90b",
+  "settings": "9498396b88bde9dae4941ad39f4ef24254b4ecdf6d837b675a95369282c19cc5",
+  "requested": {
+    "enabled_mods": [
+      "mod/ugc_3736859636.mod"
+    ],
+    "disabled_dlcs": []
+  },
+  "privateSamples": 83,
+  "focusHits": 0,
+  "protection": {
+    "profileUnchanged": true,
+    "protectedSteamFiles": 26,
+    "steamFilesExceptRemotecacheAndSocialUnchanged": true,
+    "steamSocialChanged": true,
+    "steamMetadataUnchanged": false,
+    "when": "2026-12-29T23:12:35+08:00"
+  },
+  "systemLog": "bb318b7e73b6de397b54220dc8c751945022e2b2da8e0e35e7153620fec55750",
+  "mods": [
+    "china_bio_lite_v130i"
+  ],
+  "dlc": 43,
+  "inGameStart": [],
+  "reason": "Input desktop briefly unavailable. Guard stopped the attempt before any menu actions. Restarted only after normal desktop and protections were rechecked.",
+  "raw": {
+    "error": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "game": "4cfbfb4d60b463859048df1bd3eb700e98def96cb606a4b13518b3516fe40f53",
+    "setup": "edc61785d12b5e1ff640187f02184966bc84b74c2459ba97659c2801dd14823c",
+    "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code_revisions": "6f4fea9650f404b8656ce1b16b0e1ac8eb24bd393f816455487aa52467a1dafc"
+  },
+  "verdict": "PASS",
+  "signatures": 0,
+  "errorLines": 0,
+  "logHash": "0f3f565d9"
+}

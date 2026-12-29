@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-29T23:21:44+08:00",
+  "removed": true,
+  "files": 60799,
+  "size": 11267039310,
+  "sourceBinary": "d4584fdaf6593ca08696715c8fb773a87bde28727c92b6b7f796c9b01aab16fe",
+  "zip": "1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8",
+  "proofs": "95c1f1d7bb8561ce9d29df01fb87ecc31336ade4ba7cc4ba48e0aeb975fb5e98",
+  "health": {
+    "profileUnchanged": true,
+    "protectedSteamFiles": 26,
+    "steamFilesExceptRemotecacheAndSocialUnchanged": true,
+    "steamSocialChanged": true,
+    "steamMetadataUnchanged": false,
+    "when": "2026-12-29T23:21:46+08:00"
+  },
+  "verifiedFiles": 60799,
+  "preserved": 431,
+  "verifiedClone": "9ba3539800dfbf6c40016860a8505fbcef12d8d98e2e54774823c54cb604e848",
+  "profileCount": 4062,
+  "hashRecords": 69,
+  "steamInitial": "off",
+  "steamFinal": "off",
+  "sourceVerified": true,
+  "subscription": 100,
+  "registration": true
+}
