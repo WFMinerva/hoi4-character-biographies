@@ -1,0 +1,75 @@
+English setup and guide below.
+
+[b]兼容大多数 MOD[/b]，v2.0 不覆盖原版文件。
+
+[h1]1936 / 1939 开局前选小传范围[/h1]
+向下滚动找到“人物小传”，选好点“应用”。
+[b]自定义游戏规则 → 人物小传 → 人物小传范围[/b]
+[img]https://raw.githubusercontent.com/WFMinerva/hoi4-character-biographies/main/docs/workshop/rc04/rules-zh.png[/img]
+[list]
+[*] [b]标准（默认）[/b]　直接开玩就行。给军官、能确认身份的执政领袖和部分继任者写小传。
+[*] [b]扩展[/b]　在标准基础上，开局提前为部分在野领袖写好小传。
+[*] [b]停止脚本写入[/b]　想让其他 MOD 负责写人物介绍时选这项，本 MOD 停止脚本补写。
+[/list]
+
+[h2]你能读到什么[/h2]
+他怎么一步步走到这个位置？持什么立场，经历过哪些政治运动与战事，最后结局如何？
+
+游戏选简体中文或英语，把鼠标指向头像就能阅读。共收录 3,724 篇小传，涵盖国家领袖、政治顾问，以及陆军将领、元帅和海军将领。
+
+[h2]版本衔接与旧档[/h2]
+[list]
+[*] 本作现名 Character Biographies，原名《钢四人物小传》，原兼容版订阅者会继续在本页收到更新。
+[*] 每个启动器播放集只开一份，本地旧包也算在内。
+[*] 为方便续档，启动器或存档列表可能仍显示 china_bio_lite_v130i。继续旧档前先备份，加载副本后再另存新档。
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3762643540]旧全量版 v130i[/url] 保留旧文件供打完现有战役，不再更新。开新局前停用旧版、启用本页。
+[/list]
+
+[h2]资料与写作[/h2]
+参考中、英、日、俄、德等多语种公开资料，涵盖维基百科、百度百科等百科，党史、民国史、抗战史、军史与地方志，各国政府、军队、议会和档案馆记录，以及传记、辞典、档案与学术研究。
+
+我们交叉核对人物身份、生卒、任职、立场、经历与结局，史料有限时只写可考内容。涉及独裁者、战犯与殖民人物等争议对象，具体记述行为、责任、司法裁定与争议。
+
+[h2]纠错与反馈[/h2]
+欢迎留言纠正史实、补报缺失或指出张冠李戴，请附上姓名、国家、出现界面、剧本年份、截图和同时启用的其他 MOD 名单。
+
+
+[b]Compatible with most mods.[/b] v2.0 uses separate file paths and leaves vanilla files untouched.
+
+[h1]1936 / 1939 Biography Setup[/h1]
+Scroll down to find the Character biographies section, pick an option, and click Apply.
+[b]Custom Game Rules → Character biographies → Biography coverage[/b]
+[img]https://raw.githubusercontent.com/WFMinerva/hoi4-character-biographies/main/docs/workshop/rc04/rules-en.png[/img]
+[list]
+[*] [b]Standard[/b] (default) — Just start playing. This gives biographies to officers and ruling leaders we can identify, as well as some successors.
+[*] [b]Extended[/b] — Everything in Standard, plus biographies at game start for selected opposition leaders.
+[*] [b]Stop scripted assignments[/b] — Pick this if you want another mod to write character biographies. This mod stops its biography scripts.
+[/list]
+
+[h2]What You Can Read[/h2]
+How did they reach power? What did they stand for, which political movements and wars shaped them, and how did their story end?
+
+Play in English or Simplified Chinese and hover over a portrait to read their story. You get 3,724 biographies for country leaders and political advisors, plus generals, field marshals, and admirals.
+
+[h2]Updates & Old Saves[/h2]
+[list]
+[*] This mod is now called Character Biographies (formerly 《钢四人物小传》). If you subscribed to the Compatibility Edition, you will keep getting updates right here.
+[*] Enable only one copy per playset, including any local legacy copy.
+[*] china_bio_lite_v130i may still show up in your launcher or save list so older saves keep loading. Back up old saves first, load a copy to check it, and save to a new file.
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3762643540]Legacy Full Edition v130i[/url] stays on its older files with no further updates. You can finish current campaigns there, then disable it and switch here for your next game.
+[/list]
+
+[h2]Sources & Standards[/h2]
+We draw on public sources in Chinese, English, Japanese, Russian, German, and other languages. These include encyclopedias like Wikipedia and Baidu Baike, alongside histories of modern China covering party and Republican-era politics, wartime campaigns, military affairs, and local records. We also rely on government, military, parliamentary, and archival records, plus biographies, reference dictionaries, and academic studies.
+
+We cross-check each person's identity, dates, offices, political stance, career, and fate. When sources are thin, we stick to what can be verified. For dictators, war criminals, and colonial figures, we state concrete actions, responsibility, court rulings, and historical disputes.
+
+[h2]Feedback[/h2]
+Spot a factual error, missing bio, or mismatched character? Leave a comment with the character's name, country, UI screen, scenario year, a screenshot, and your other active mods.
+
+
+交流QQ群 1048900843
+[b]封面照片 / Cover photographs[/b]
+[url=https://commons.wikimedia.org/wiki/File:General_Sir_Bernard_Montgomery_in_England,_1943.jpg]Bernard Montgomery[/url] — War Office official photographer, Imperial War Museums (TR 1036)
+[url=https://commons.wikimedia.org/wiki/File:Franklin_D._Roosevelt_-_NARA_-_196715.jpg]Franklin D. Roosevelt[/url] — Franklin D. Roosevelt Library, U.S. National Archives (196715)
+[url=https://commons.wikimedia.org/wiki/File:Chester_Nimitz-fleet-admiral.jpg]Chester W. Nimitz[/url] — Official U.S. Navy photograph, U.S. National Archives (80-G-K-6651)
