@@ -103,7 +103,7 @@ def exercise_build(root, fx, files, expect):
         f.write("- 当前版本：v130i\n")
     expect(build, "--baseline", error="有效当前版本")
     expect(verify, error="有效当前版本")
-    for wrong_version in ("V2.0", "2.0", "2", "v2", "v2.0-test", "v2.2", "V2.1", "v2.0.1"):
+    for wrong_version in ("V2.0", "2.0", "2", "v2", "v2.0-test", "v2.3", "V2.1", "V2.2", "v2.0.1"):
         expect(build, "--version", wrong_version, "--targets", "full", error="unified")
         expect(verify, "--version", wrong_version, error="合一发行清单")
     require(path.read_bytes() == original, "版本大小写绕过发行包保护")

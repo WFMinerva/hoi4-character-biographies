@@ -4,9 +4,10 @@ from pathlib import Path
 from common import ROOT, find_vanilla_reference, iter_source_files, load_json
 
 UNIFIED_GAME_VERSION = "1.20.2.1"
-# Both distributions use the same installed directory and save-compatible registration.
+# All unified releases share one save-compatible installation and registration.
 INSTALL_ROOT = "china_bio_v2.0"
-MANIFESTS = {"v2.0": "unified_manifest.json", "v2.1": "unified_v21_manifest.json"}
+MANIFESTS = {"v2.0": "unified_manifest.json", "v2.1": "unified_v21_manifest.json",
+             "v2.2": "unified_v22_manifest.json"}
 
 
 def unified_version(version: str | None) -> bool:
@@ -67,7 +68,7 @@ def build_unified(version: str) -> Path:
 def documented_version() -> str:
     path = ROOT / "docs/CURRENT_BASELINE.md"
     versions = re.findall(r"^[ \t]*- 当前版本：[ \t]*(.*)$", path.read_text(encoding="utf-8-sig"), re.M)
-    if len(versions) != 1 or not re.fullmatch(r"v[0-9]+[a-z0-9]*|v2\.[01]", versions[0].strip()):
+    if len(versions) != 1 or not (versions[0].strip() in MANIFESTS or re.fullmatch(r"v[0-9]+[a-z0-9]*", versions[0].strip())):
         raise ValueError("基准卡缺少有效当前版本")
     return versions[0].strip()
 
@@ -149,10 +150,10 @@ def write_baseline_manifest(target:str,root_name:str,outer_name:str,zip_path:Pat
     if target == "unified":
         version = zip_path.stem.removeprefix("china_bio_")
         digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-        if version == "v2.1":
-            from check_unified import V21_SHA256
-            if digest != V21_SHA256:
-                raise ValueError("仅可登记已实测的 v2.1 整包")
+        if version in ("v2.1", "v2.2"):
+            from check_unified import V21_SHA256, V22_SHA256
+            if digest != {"v2.1": V21_SHA256, "v2.2": V22_SHA256}[version]:
+                raise ValueError(f"仅可登记已实测的 {version} 整包")
         manifest.update(baseline=version, game_version=UNIFIED_GAME_VERSION, zip_sha256=digest)
     filename = MANIFESTS[version] if target == "unified" else f"{target}_manifest.json"
     out = ROOT / "audit/baselines" / filename

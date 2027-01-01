@@ -2,6 +2,10 @@
 
 ## 合一版单物品流程
 
+v2.2 只更新 [Steam 主物品](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636)和 [Paradox Mods 原页](https://mods.paradoxplaza.com/mods/146603/Any)的文件与双语更新记录。原有标题、简介、插图、封面和可见范围保留。旧全量版 3762643540 冻结。下文 RC04 的标题和图片更新仅适用于当次发布。
+
+两平台均取本版安装包内层 100 件，共 15,991,183 字节。P 社跨平台 ZIP 的根目录直接含 `descriptor.mod`。先核实测包、正式包、旧版留底与作者身份，原址提交一次。回执未明先查原请求和线上状态。发布后分别从 Steam 独立回下载、P 社原页下载，逐路径比较内容。另查本机实际订阅及启动器登记。保留 [v2.1 安装包](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.1-stable)及原页第 17 版供回退。
+
 [双语版 RC04 发布材料](../workbench/rc04/发布准备.md) 使用同一主物品。原稳定包与当时的 RC04 候选同名，按各自 SHA-256 和清单核对。下文旧版流程仅供追溯。
 
 工坊标题和存档识别名分开。内外注册的 `name` 均须保留 `china_bio_lite_v130i`，`version` 为 `2.0`。真实旧档曾因更改内部名称而无法继续游戏。回下载后还需检查启动器生成的注册名称并从旧兼容版存档验证续玩。

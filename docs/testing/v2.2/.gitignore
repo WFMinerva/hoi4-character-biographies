@@ -1,0 +1,6 @@
+# Local regression archive. Keep game captures and machine outputs off the remote.
+/logs/
+/screenshots/
+/hours.json
+/SHA256SUMS.txt
+/cleanup.json

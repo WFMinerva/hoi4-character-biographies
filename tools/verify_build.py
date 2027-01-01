@@ -118,17 +118,17 @@ def main():
             path = ROOT / 'releases' / f'china_bio_{version}.zip'
             archive = path.read_bytes()
             got = manifest_zip(BytesIO(archive), root_name, outer_name, allow_directories=False)
-            if got != exp or len(got) != (101 if version == 'v2.1' else 98):
+            if got != exp or len(got) != (98 if version == 'v2.0' else 101):
                 errors.append(f'unified: missing={sorted(exp.keys()-got.keys())} extra={sorted(got.keys()-exp.keys())} '
                               f'changed={sorted(k for k in exp.keys() & got.keys() if exp[k]!=got[k])}')
             else:
                 digest = hashlib.sha256(archive).hexdigest()
                 if args.version is None:
                     baseline = load_json(ROOT / 'audit/baselines' / MANIFESTS[version])
-                    if version == 'v2.1':
-                        from check_unified import V21_SHA256
-                        if digest != V21_SHA256:
-                            raise ValueError('合一基准清单要求已实测的 v2.1 整包')
+                    if version in ('v2.1', 'v2.2'):
+                        from check_unified import V21_SHA256, V22_SHA256
+                        if digest != {'v2.1': V21_SHA256, 'v2.2': V22_SHA256}[version]:
+                            raise ValueError(f'合一基准清单要求已实测的 {version} 整包')
                     rows = [{'path': k, 'size': size, 'sha256': sha} for k, (size, sha) in sorted(exp.items())]
                     if baseline != dict(root=root_name, outer_mod=outer_name, file_count=len(rows), files=rows,
                                         baseline=version, game_version=UNIFIED_GAME_VERSION, zip_sha256=digest):

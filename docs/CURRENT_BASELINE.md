@@ -4,8 +4,14 @@
 
 ## 版本状态
 
-- 当前版本：v2.1
-- 主线为 Character Biographies 中英双语版，稳定标签 [v2.1-stable](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.1-stable)。适配 HOI4 1.20.2.1（`0f3f565d9`），测试剧本 1936、1939。
+- 当前版本：v2.2
+- [Character Biographies v2.2](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.2-stable) 适配 HOI4 1.20.2.1（`0f3f565d9`）。机主授权本机隔离实测通过后免本人复测，仅限本次。[实机结果和例外](testing/v2.2/README.md) · [发布条件](../workbench/cards/013_双语小传开局脚本实测与发布.md)
+- [china_bio_v2.2.zip](https://github.com/WFMinerva/hoi4-character-biographies/releases/download/v2.2-stable/china_bio_v2.2.zip) 共 5,344,918 字节，SHA-256 为 `b03a5abda9d88d7db630180dcc6b1f3afb9df0c2e4c5ec5383ada03db20f38f0`。[正式清单](../audit/baselines/unified_v22_manifest.json)共 101 件。[来源映射](../audit/allowlists/unified_v22.json)中的 98 件载荷仅开局主脚本与 v2.1 有异。
+- Steam [3736859636](https://steamcommunity.com/sharedfiles/filedetails/?id=3736859636) 和 Paradox Mods [146603](https://mods.paradoxplaza.com/mods/146603/Any) 使用 100 个内件。外部注册 `china_bio_v2.0.mod` 仅随 GitHub 安装包分发。保留包内 `china_bio_v2.0/`、注册名 `china_bio_lite_v130i` 与版本 2.0。旧全量版 3762643540 冻结。[安装说明](../README.md#中文安装说明) · [发布核对](WORKSHOP_UPLOAD.md)
+
+## 历史合一基准 v2.1
+
+- 当时主线为 Character Biographies 中英双语版，稳定标签 [v2.1-stable](https://github.com/WFMinerva/hoi4-character-biographies/releases/tag/v2.1-stable)。适配 HOI4 1.20.2.1（`0f3f565d9`），测试剧本 1936、1939。
 - 2026-12-29 机主授权依据代理实测将 RC04 转正，本次免本人复测。[五局实测和日志复核](testing/v2.1/rc04-live/README.md) · [订阅版与旧档补验](testing/v2.1/README.md) · [发行卡 011](../workbench/cards/011_v2.1双语转正.md)
 - 安装包 [china_bio_v2.1.zip](https://github.com/WFMinerva/hoi4-character-biographies/releases/download/v2.1-stable/china_bio_v2.1.zip) 共 5,344,998 字节，SHA-256 为 `1feba1a2c36c0a01e4c18bb08663daedb545c837441020eb8af6e593354446f8`。与 RC04 实测 ZIP 逐字节相同。安装时先移出同名旧目录和外部注册，见[说明](../README.md#中文安装说明)。
 - [正式清单](../audit/baselines/unified_v21_manifest.json)共有 101 件。外层 `china_bio_v2.0.mod` 和内层 `china_bio_v2.0/descriptor.mod` 沿用 `china_bio_lite_v130i` 和版本 2.0。内层 100 件中有 3 个脚本、93 份本地化、2 个行内字形文件、缩略图和描述文件。[来源映射](../audit/allowlists/unified_v21.json) · [构建与复验](UNIFIED_MAINTENANCE.md)
@@ -100,7 +106,7 @@
 
 ## 变更基准的条件
 
-机主于 2026-12-29 明确批准 v2.1 按本轮代理实测替代本人试玩，范围见[双语包决定](HUMAN_DECISIONS.md)。以后版本仍按下列规则执行。
+机主分别于 2026-12-29、2027-01-01 批准 v2.1、v2.2 按各自的实测材料免本人复测，范围见[双语包决定](HUMAN_DECISIONS.md)。后续版本仍按下列规则执行。
 
 只有在用户完成实机测试并明确确认后，才允许：
 

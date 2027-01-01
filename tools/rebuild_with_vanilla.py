@@ -611,8 +611,7 @@ def _check_targets(paths, backup: Path) -> None:
         rel = _local(path, ROOT).relative_to(ROOT)
         if path in seen or path.is_relative_to(backup):
             raise ValueError(f"重建目标重复或与备份冲突: {path}")
-        if rel in (Path("audit/allowlists/unified.json"), Path("audit/allowlists/unified_v21.json"),
-                   Path("audit/reports/diff_exceptions.json")):
+        if (rel.match("audit/allowlists/unified*.json") or rel == Path("audit/reports/diff_exceptions.json")):
             raise ValueError(f"不能用重建清单覆盖合一映射或差异报告: {rel}")
         script = rel.suffix in (".txt", ".yml") and any(rel.is_relative_to(d) for d in sources)
         record = rel.suffix == ".json" and any(rel.is_relative_to(d) for d in metadata)

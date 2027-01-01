@@ -41,10 +41,11 @@ def test_unified(root, run, setup_git_fixture, git):
                 p = fx / row["source"]
                 p.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / row["source"], p)
-        shutil.copyfile(root / check.V21_MANIFEST, fx / check.V21_MANIFEST)
+        for path in (check.V21_MANIFEST, check.V22_MANIFEST):
+            shutil.copyfile(root / path, fx / path)
         setup_git_fixture(fx)
-        shutil.copytree(root / "src/unified", fx / "src/unified")
-        shutil.copytree(root / "src/unified_v21", fx / "src/unified_v21")
+        for folder in ("src/unified", "src/unified_v21", "src/unified_v22"):
+            shutil.copytree(root / folder, fx / folder)
         for folder in ("unified", "shared", "full_only"):
             rules = fx / "src" / folder / "AGENTS.md"
             rules.parent.mkdir(parents=True, exist_ok=True)
@@ -64,15 +65,41 @@ def test_unified(root, run, setup_git_fixture, git):
         exercise_plan(fx, files, run)
         expect_cli("check_unified.py", "--skip-vanilla")
         expect_cli("check_diff_whitelist.py", "--base", "HEAD")
-        exercise_v21(fx, expect_cli, vanilla)
+        exercise_bilingual(fx, expect_cli, vanilla, "v2.1", check.V21_SHA256)
+        exercise_bilingual(fx, expect_cli, vanilla, "v2.2", check.V22_SHA256)
         with TemporaryDirectory(prefix="cbio_eof_") as eof:
             exercise_inherited_eof(root, Path(eof), setup_git_fixture, git, vanilla)
         original = permit.read_bytes()
-        broad = json.loads(original)
-        broad["exceptions"][0]["allowed_regex"] = [".*"]
-        permit.write_text(json.dumps(broad), encoding="utf-8")
-        expect_cli("check_diff_whitelist.py", "--base", "HEAD", error="精确整文件批准")
+        for operation in (check.OPERATION, check.V21_ADD, check.V22_ADD):
+            broad = json.loads(original)
+            entry = next(e for e in broad["exceptions"] if e["operation"] == operation)
+            entry["allowed_regex"] = [".*"]
+            permit.write_text(json.dumps(broad), encoding="utf-8")
+            expect_cli("check_diff_whitelist.py", "--base", "HEAD", error="精确整文件批准")
         permit.write_bytes(original)
+
+        new = fx / "src/unified_v22" / check.MAIN
+        light = new.read_bytes()
+        new.write_bytes((fx / "src/unified_v21" / check.MAIN).read_bytes())
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD", error="SHA256")
+        git(fx, "add", "src/unified_v22")
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD", error="SHA256")
+        forged = json.loads((fx / check.V22_MANIFEST).read_bytes())
+        forged["files"][check.MAIN]["sha256"] = check.V21_MAIN_SHA
+        (fx / check.V22_MANIFEST).write_text(json.dumps(forged), encoding="utf-8")
+        expect_cli("check_unified.py", "--version", "v2.2", "--skip-vanilla", error="偏离批准包")
+        git(fx, "add", check.V22_MANIFEST)
+        shutil.copyfile(root / check.V22_MANIFEST, fx / check.V22_MANIFEST)
+        new.write_bytes(light)
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD", error="暂存内容不符")
+        git(fx, "add", "src/unified_v22")
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD", error=check.V22_MANIFEST)
+        git(fx, "add", check.V22_MANIFEST)
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD")
+        git(fx, "rm", "--cached", check.V22_MANIFEST)
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD", error=check.V22_MANIFEST)
+        git(fx, "add", check.V22_MANIFEST)
+        expect_cli("check_diff_whitelist.py", "--base", "HEAD")
 
         # A changed script is rejected as untracked, staged, and after forging its manifest entry.
         main = fx / "src/unified" / check.MAIN
@@ -180,29 +207,36 @@ def exercise_inherited_eof(root, fx, setup_git_fixture, git, vanilla):
     print("OK  v2.1: 旧词表尾行继承、两版正文与批准摘要、未跟踪及暂存空白")
 
 
-def exercise_v21(fx, expect, vanilla):
+def exercise_bilingual(fx, expect, vanilla, version, pin):
     """The public archive name changes, the installed name and path must not."""
     card = fx / "docs/CURRENT_BASELINE.md"
     old_card = card.read_bytes()
-    card.write_text("- 当前版本：v2.1\n", encoding="utf-8")
+    card.write_text(f"- 当前版本：{version}\n", encoding="utf-8")
     en = vanilla / "localisation/english/nsb_characters_l_english.yml"
-    en.parent.mkdir(parents=True)
+    en.parent.mkdir(parents=True, exist_ok=True)
     en.write_text('l_english:\n BUL_dimitrana_ivanova: "fixture"\n', encoding="utf-8-sig")
-    files = check.audit(fx, version="v2.1", vanilla=vanilla)
+    files = check.audit(fx, version=version, vanilla=vanilla)
+    if version == "v2.2":
+        previous = check.load_unified_files(fx, "v2.1")
+        assert previous.keys() == files.keys()
+        assert [key for key in files if previous[key] != files[key]] == [check.MAIN]
+        assert sha256_bytes(files[check.MAIN]) == check.V22_MAIN_SHA
     expect("check_unified.py", "--skip-vanilla")
     expect("plan_unified.py", "--check-vanilla")
-    expect("build_release.py", "--version", "v2.1", "--targets", "full", error="unified")
+    expect("build_release.py", "--version", version, "--targets", "full", error="unified")
     expect("build_release.py")
-    expect("verify_build.py", "--version", "v2.1")
-    expect("verify_build.py", "--version", "v2.0")
-    archive = fx / "releases/china_bio_v2.1.zip"
+    for built in ("v2.0", "v2.1", "v2.2"):
+        expect("verify_build.py", "--version", built)
+        if built == version:
+            break
+    archive = fx / f"releases/china_bio_{version}.zip"
     with ZipFile(archive) as z:
         assert len(z.namelist()) == 101
         assert z.read("china_bio_v2.0.mod") == z.read("china_bio_v2.0/descriptor.mod")
         assert all(z.read("china_bio_v2.0/" + k) == v for k, v in files.items())
     stable = fx / "audit/baselines/unified_manifest.json"
     before = stable.read_bytes()
-    if sha256_bytes(archive.read_bytes()) == check.V21_SHA256:
+    if sha256_bytes(archive.read_bytes()) == pin:
         expect("build_release.py", "--baseline")
         expect("verify_build.py")
         expect("report_baseline.py")
@@ -213,15 +247,16 @@ def exercise_v21(fx, expect, vanilla):
         expect("build_release.py", "--baseline", error="仅可登记")
     assert stable.read_bytes() == before
     # Also test semantic checks in memory, without relying on the mapping pins to fail first.
-    books = check.check_localisation(files, "v2.1")
+    books = check.check_localisation(files, version)
     missing = dict(books, english={k:v for k,v in books["english"].items() if k != "CBIO_KAL_im_badmayev_desc"})
-    expect_failure("说明引用缺失", lambda: check.check_scripts(files, missing, "v2.1"))
+    expect_failure("说明引用缺失", lambda: check.check_scripts(files, missing, version))
     bad = files | {check.MAIN: files[check.MAIN].replace(b"Graveyard of Empires", b"Unknown", 1)}
-    expect_failure("关闭 DLC", lambda: check.check_scripts(bad, books, "v2.1"))
+    expect_failure("关闭 DLC", lambda: check.check_scripts(bad, books, version))
+    entries = check.approved_entries(fx, version)
     for rel in (check.MAIN, *check.ICONS, "localisation/english/cbio_biographies_l_english.yml"):
-        p = fx / "src/unified_v21" / rel
+        p = fx / entries[rel]["source"]
         p.write_bytes(files[rel] + b"tampered")
-        expect_failure("SHA256", lambda: check.load_unified_files(fx, "v2.1"))
+        expect_failure("SHA256", lambda: check.load_unified_files(fx, version))
         p.write_bytes(files[rel])
     card.write_bytes(old_card)
-    print("OK  v2.1: 双语脚本、字形、双版本并存、默认构建与整包锁")
+    print(f"OK  {version}: 双语脚本、字形、历史版本并存、默认构建与整包锁")

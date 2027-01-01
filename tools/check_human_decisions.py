@@ -28,13 +28,18 @@ require(pu_ref>=1,'完整版溥仪动态身份desc补挂缺失')
 
 decisions=load_json(ROOT/'workbench/decisions/human_decisions.json')
 
+def confirmed_scope(rule, expected):
+    # Python equates 1 and True. A numeric flag cannot grant publication rights.
+    value = rule.get("scope")
+    return (rule.get("status") == "confirmed" and value == expected
+            and all(type(value[k]) is type(v) for k, v in expected.items()))
+
 english_rules = [r for r in decisions.get('rules', []) if r.get('id') == 'en_equivalent_candidate']
-require(len(english_rules) == 1 and english_rules[0].get('status') == 'confirmed'
-        and english_rules[0].get('scope') == {
+require(len(english_rules) == 1 and confirmed_scope(english_rules[0], {
             'source': 'v2.0-stable', 'language': 'english',
             'content': 'equivalent_biographies_only', 'admission': 'isolated_candidate_only',
             'human_reviewed': False, 'waive_owner_playtest': False, 'publish': False,
-        }, '等义英译仅限隔离候选，不得冒记人工、免测或发布')
+        }), '等义英译仅限隔离候选，不得冒记人工、免测或发布')
 require(any(r.get('id') == 'ai_text_review' and r.get('status') == 'confirmed'
             and r.get('decision') == 'AI或外部写手正文未经人工审核不得进入发布源码。'
             for r in decisions.get('rules', [])), '通用人工审核规则须保留')
@@ -51,13 +56,21 @@ expected_baseline=f'{baseline_match.group(1)}-stable' if baseline_match else Non
 require(baseline_match is not None,'docs/CURRENT_BASELINE.md缺少“当前版本：”行')
 require(decisions.get('baseline')==expected_baseline,f'机器裁定台账baseline与当前基准不一致: 台账={decisions.get("baseline")} 基准={expected_baseline}')
 
-if expected_baseline == "v2.1-stable":
+if expected_baseline in ("v2.1-stable", "v2.2-stable"):
     from check_unified import V21_SHA256
     approved = [r for r in decisions.get("rules", []) if r.get("id") == "rc04_promotion"]
-    require(len(approved) == 1 and approved[0].get("status") == "confirmed" and approved[0].get("scope") == {
+    require(len(approved) == 1 and confirmed_scope(approved[0], {
         "version": "v2.1", "zip_sha256": V21_SHA256, "waive_owner_playtest": True,
         "human_reviewed": False, "github_release": True,
-    }, "v2.1 整包授权范围与实测材料不符")
+    }), "v2.1 整包授权范围与实测材料不符")
+
+if expected_baseline == "v2.2-stable" or any(r.get("id") == "v22_promotion" for r in decisions["rules"]):
+    from check_unified import V22_SHA256
+    approved = [r for r in decisions.get("rules", []) if r.get("id") == "v22_promotion"]
+    require(len(approved) == 1 and confirmed_scope(approved[0], {
+        "version": "v2.2", "zip_sha256": V22_SHA256, "require_isolated_playtest": True,
+        "waive_owner_playtest": True, "github_release": True, "workshop": "3736859636", "paradox": "146603",
+    }), "v2.2 只允许隔离实测通过的整包按原址发布")
 
 def slug(value):
     return re.sub(r'[^a-z0-9]+','_',value.lower()).strip('_')

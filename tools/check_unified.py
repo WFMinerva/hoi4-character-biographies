@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import re
+from typing import NamedTuple
 import zipfile
 
 from common import ENTRY, ROOT, find_vanilla_reference, lex_script, sha256_bytes, unique_object
@@ -21,6 +22,11 @@ V21_MAPPING = "c05399bcb0121e99c3ee4c146a1307cf4947ffb5714811bfce48923bd2671ead"
 V21_MANIFEST = "audit/allowlists/unified_v21.json"
 V21_ADD = "unified_v21_addition"
 V21_MAIN_SHA = "462e7f690d5d757f3ecfdc69e664768cf89a0838c862696cede2d522449b0a4e"
+V22_SHA256 = "b03a5abda9d88d7db630180dcc6b1f3afb9df0c2e4c5ec5383ada03db20f38f0"
+V22_MAPPING = "20d1960a0562d5478e7438ab25ebaa1888e832700d7f4c2de11260aa73d025de"
+V22_MANIFEST = "audit/allowlists/unified_v22.json"
+V22_ADD = "unified_v22_addition"
+V22_MAIN_SHA = "275148d3edde23392b9d1d0705560901d11ada23cde8d35218c1a5f2b232d1fa"
 ICONS = {
     "gfx/texticons/cbio_m020_04e8.dds": "7c52ed2a2e58d4dab7372b968b242f7506d586df81994fc0028f5a463fd7434c",
     "interface/cbio_m020_04e8.gfx": "10dc3df798149792d92b5737443aff6021ad6c507067fb087c65a285da4aae28",
@@ -40,6 +46,34 @@ PLACEHOLDER = re.compile(r"\$([A-Za-z0-9_.-]+)\$")
 RESIDUE = re.compile(r"(^|[：:])\s*自检\s*|§[Y!GRTB]|\x60{3}|---option|^(资料来源|参考资料|Sources?)\s*[：:]")
 
 
+class Edition(NamedTuple):
+    manifest: str
+    candidate_sha256: str
+    mapping_sha256: str
+    payload_count: int
+    folder: str
+    dedicated_count: int
+    operation: str
+    additions: dict[str, str]
+
+
+EDITIONS = {
+    "v2.0": Edition(MANIFEST, CANDIDATE_SHA256, MAPPING_SHA256, 95, "src/unified", 25,
+                    OPERATION, SCRIPT_HASHES),
+    "v2.1": Edition(V21_MANIFEST, V21_SHA256, V21_MAPPING, 98, "src/unified_v21", 70,
+                    V21_ADD, {MAIN: V21_MAIN_SHA, **ICONS}),
+    "v2.2": Edition(V22_MANIFEST, V22_SHA256, V22_MAPPING, 98, "src/unified_v22", 1,
+                    V22_ADD, {MAIN: V22_MAIN_SHA}),
+}
+BILINGUAL = ("v2.1", "v2.2")
+# Each pair lists the disabled-DLC checks for Graveyard and No Compromise respectively.
+DLC_GATES = {
+    "v2.0": ((207, 9752), (2132, 2139, 12657)),
+    "v2.1": ((195, 9710), (2120, 2127, 12615)),
+    "v2.2": ((191, 9646), (2110, 2117, 12531)),
+}
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -53,20 +87,21 @@ def check_path(root: Path, path: Path):
 def approved_entries(root: Path = ROOT, version="v2.0"):
     """Read the pinned mapping independently of proposed edits to the source files."""
     root = Path(root).resolve()
-    require(version in ("v2.0", "v2.1"), "未知合一版本")
-    if version == "v2.1":
-        filename, expected, pin, size = V21_MANIFEST, V21_SHA256, V21_MAPPING, 98
-    else:
-        filename, expected, pin, size = MANIFEST, CANDIDATE_SHA256, MAPPING_SHA256, 95
-    manifest = root / filename
+    require(version in EDITIONS, "未知合一版本")
+    edition = EDITIONS[version]
+    manifest = root / edition.manifest
     check_path(root, manifest)
     doc = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     require(isinstance(doc, dict) and doc.get("version") == version
-            and doc.get("candidate_sha256") == expected, "合一版本或批准包 SHA256 不符")
+            and doc.get("candidate_sha256") == edition.candidate_sha256, "合一版本或批准包 SHA256 不符")
     entries = doc.get("files")
+    size = edition.payload_count
     require(isinstance(entries, dict) and len(entries) == size, f"合一清单应有 {size} 项")
     canonical = json.dumps(entries, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-    require(sha256_bytes(canonical) == pin, "合一清单文件、来源或哈希偏离批准包")
+    require(sha256_bytes(canonical) == edition.mapping_sha256, "合一清单文件、来源或哈希偏离批准包")
+    for rel, digest in edition.additions.items():
+        require(entries.get(rel) == {"source": f"{edition.folder}/{rel}", "sha256": digest},
+                f"合一清单与整文件批准不符 {rel}")
     return entries
 
 
@@ -74,7 +109,8 @@ def load_unified_files(root: Path = ROOT, version="v2.0") -> dict[str, bytes]:
     """Return only the approved game-relative payloads. No descriptors or cover."""
     root = Path(root).resolve()
     entries = approved_entries(root, version)
-    folder, expected = ("src/unified_v21/", 70) if version == "v2.1" else ("src/unified/", 25)
+    edition = EDITIONS[version]
+    folder, expected = edition.folder + "/", edition.dedicated_count
     wanted = {v["source"] for v in entries.values() if v["source"].startswith(folder)}
     actual = set()
     base = root / folder
@@ -85,9 +121,12 @@ def load_unified_files(root: Path = ROOT, version="v2.0") -> dict[str, bytes]:
             actual.add(p.relative_to(root).as_posix())
     require(actual == wanted and len(actual) == expected, f"合一源码缺失或多余 {sorted(actual ^ wanted)}")
     files = {}
+    sources = {"src/unified/", "src/shared/", folder}
+    if version == "v2.2":
+        sources.add("src/unified_v21/")
     for rel, row in entries.items():
         src = row["source"]
-        require(src in ("src/unified/" + rel, "src/shared/" + rel, folder + rel), f"合一来源路径不符 {src}")
+        require(any(src == base + rel for base in sources), f"合一来源路径不符 {src}")
         path = root / src
         check_path(root, path)
         data = path.read_bytes()
@@ -132,7 +171,7 @@ def check_vanilla(files: dict[str, bytes], vanilla: Path, version="v2.0"):
             for name in z.namelist():
                 require(name.replace("\\", "/").casefold() not in folded, f"覆盖 DLC 路径 {archive.name}/{name}")
     sources = [VANILLA_NAME_FILE]
-    if version == "v2.1":
+    if version in BILINGUAL:
         sources.append("localisation/english/nsb_characters_l_english.yml")
     for source in sources:
         lines = (vanilla / source).read_text("utf-8-sig").splitlines()
@@ -151,7 +190,7 @@ def check_localisation(files, version="v2.0"):
     books = defaultdict(dict)
     counts = Counter()
     aliases = 0
-    bilingual = version == "v2.1"
+    bilingual = version in BILINGUAL
     if bilingual:
         for path, digest in ICONS.items():
             require(path in files and sha256_bytes(files[path]) == digest, f"字形资源异常 {path}")
@@ -201,7 +240,7 @@ def check_localisation(files, version="v2.0"):
 
 
 def check_scripts(files, books, version="v2.0"):
-    bilingual = version == "v2.1"
+    bilingual = version in BILINGUAL
     fields = {"name", "group", "text", "desc", "set_leader_description", "rule", "option", "has_dlc"}
     for path in SCRIPT_HASHES:
         parsed = parse_script(decode(path, files[path]), fields)
@@ -261,8 +300,7 @@ def check_scripts(files, books, version="v2.0"):
                     "领袖、将领或回调计数异常")
             checked = 108 if bilingual else 110
             require(options == {"cbx45_mode": checked + 4, "CHECKED": checked, "SERVING": 4}, "写入档位保护异常")
-            goi = (195, 9710) if bilingual else (207, 9752)
-            ncs = (2120, 2127, 12615) if bilingual else (2132, 2139, 12657)
+            goi, ncs = DLC_GATES[version]
             for n in goi + ncs:
                 dlc = "Graveyard of Empires" if n in goi else "No Compromise, No Surrender"
                 require(gates.get(n) == (dlc, "NOT"), f"关闭 DLC 条件异常 {path}:{n}")
@@ -280,7 +318,7 @@ def audit(root=ROOT, *, vanilla=None, skip_vanilla=False, version="v2.0"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-vanilla", action="store_true", help="仅 CI 跳过本体目录检查")
-    parser.add_argument("--version", choices=("v2.0", "v2.1"))
+    parser.add_argument("--version", choices=tuple(EDITIONS))
     args = parser.parse_args()
     from build_release import documented_version
     try:
@@ -290,7 +328,7 @@ def main():
     except (OSError, ValueError, zipfile.BadZipFile) as exc:
         print(f"ERROR unified: {exc}")
         return 1
-    summary = ("payload=98 yml=93 keys=7782+7719 aliases=2570 writes=1724+18" if version == "v2.1"
+    summary = ("payload=98 yml=93 keys=7782+7719 aliases=2570 writes=1724+18" if version in BILINGUAL
                else "payload=95 yml=92 keys=7842+170 aliases=1292 writes=1730+18")
     print(f"unified {version}: {summary} vanilla=" + ("SKIPPED" if args.skip_vanilla else "checked"))
     return 0

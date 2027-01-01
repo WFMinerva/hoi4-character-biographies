@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from common import sha256_bytes
-from check_unified import MAIN, SEVEN, RULE
+from check_unified import MAIN, SEVEN, RULE, V21_MAIN_SHA, V22_MAIN_SHA, load_unified_files
 from plan_unified import candidate_root
 from test_unified import expect_failure
 
@@ -52,5 +52,18 @@ def exercise_plan(fx, files, run):
         assert snapshot(candidate) == before
         (candidate / "AGENTS.md").write_text("unwanted metadata", encoding="utf-8")
         assert "超出合一载荷" in preview(2, *args)["error"]
+    with TemporaryDirectory(prefix="cbio_plan_light_") as tmp:
+        candidate = Path(tmp).resolve(strict=True)
+        for rel, data in load_unified_files(fx, "v2.2").items():
+            path = candidate / rel
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(data)
+        args = ("--candidate", str(candidate))
+        assert not preview(0, "--version", "v2.2")["changes"]
+        assert not preview(0, "--version", "v2.2", *args)["changes"]
+        report = preview(1, "--version", "v2.1", *args)
+        assert report["counts"] == {"modified": 1}
+        change, = report["changes"]
+        assert (change["path"], change["before"], change["after"]) == (MAIN, V21_MAIN_SHA, V22_MAIN_SHA)
     assert snapshot(fx) == initial, "迁移预览写入工作树"
     print("OK  plan_unified.py: 工作副本、候选差异、改词、越界、无写入")

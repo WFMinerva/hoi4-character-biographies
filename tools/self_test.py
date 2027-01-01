@@ -206,6 +206,17 @@ def fault_ledger_marker_missing(fx: Path) -> None:
     p.write_text(text.replace(marker, "", 1), encoding="utf-8")
 
 
+def fault_isolated_playtest(fx: Path, value="false") -> None:
+    path = fx / "workbench/decisions/human_decisions.json"
+    text = path.read_text(encoding="utf-8-sig")
+    assert text.count('"require_isolated_playtest": true') == 1
+    path.write_text(text.replace('"require_isolated_playtest": true', '"require_isolated_playtest": ' + value), encoding="utf-8")
+
+
+def fault_numeric_permission(fx: Path) -> None:
+    fault_isolated_playtest(fx, "1")
+
+
 def fault_english_release_scope(fx: Path) -> None:
     p = fx / "workbench/decisions/human_decisions.json"
     text = p.read_text(encoding="utf-8-sig")
@@ -787,6 +798,8 @@ CASES = [
     ("check_human_decisions.py", fault_ledger_reverse_parity, None, None),
     ("check_human_decisions.py", fault_ledger_marker_missing, None, None),
     ("check_human_decisions.py", fault_english_release_scope, None, None),
+    ("check_human_decisions.py", fault_isolated_playtest, None, None),
+    ("check_human_decisions.py", fault_numeric_permission, None, None),
     ("check_snapshot.py", fault_snapshot_pointer_missing, None, None),
     ("check_snapshot.py", fault_snapshot_version_reembedded, None, None),
     ("check_script_structure.py", fault_unbalanced_brace, None, None),

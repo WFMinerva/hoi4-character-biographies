@@ -9,7 +9,7 @@
 - `plan_unified.py` 只读当前来源或完整提案目录，输出载荷差异和复核事项。不得把预览结果当作审批、发行清单或自动更新摘要的依据。
 - `check_unified.py` 锁定已批准的文件、来源、脚本和本地化。完整比对需提供本体目录，连同散装及压缩 DLC 一起查。未测的其他模组另论。
 - `report_baseline.py` 读当前基准卡和清单。`verify_build.py` 无参校验正式 ZIP 全包摘要，显式指定合一版本另可查同内容重建包。已有合一清单与重建结果不同必须失败，不得覆盖。
-- `src/shared/AGENTS.md`、`src/full_only/AGENTS.md`、`src/unified/AGENTS.md`、`src/unified_v21/AGENTS.md` 仅用于维护。合一与旧版构建、验包、差异检查都要分别保护这一边界，不得扩大到游戏脚本。
+- `src/shared/AGENTS.md`、`src/full_only/AGENTS.md`、`src/unified/AGENTS.md`、`src/unified_v21/AGENTS.md`、`src/unified_v22/AGENTS.md` 仅用于维护。合一与旧版构建、验包、差异检查都要分别保护这一边界，不得扩大到游戏脚本。
 
 - `verify_initial_baseline.py` 仅用于旧双包来源追溯或历史基线损坏调查，不得放回日常审计入口。
 - `audit_all.py` / `audit_worktree.py`：日常维护入口，检查当前差异是否合法。`--skip-vanilla`跳过原版比对（仅供CI等无游戏文件环境使用，本地日常审计不得使用）。

@@ -34,7 +34,8 @@ def exercise_rebuild_restore():
                 rebuild.apply_outputs([{"target": script, "data": b"after\r\n"}], {}, {"key": "中文"}, backup, dest)
 
             refused(apply, rules)
-            refused(apply, rules.with_name("unified_v21.json"))
+            for protected in ("unified.json", "unified_v21.json", "unified_v22.json"):
+                refused(apply, rules.with_name(protected))
             refused(apply, script.with_name("other.txt"))
             refused(apply, root / "../outside.json")
             refused(apply, backup / "manifest.json")
