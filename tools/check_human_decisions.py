@@ -1,15 +1,10 @@
 from __future__ import annotations
 import re
 from pathlib import Path
-from common import ROOT, load_json, read_utf8
+from common import ROOT, iter_desc_assignments, legacy_words, load_json, read_utf8
 
-line_re=re.compile(r'^\s*([^#\s][^:]*?):(?:\d+)?\s+"(.*)"\s*(?:#.*)?$')
-loc={}; errors=[]
-for base in (ROOT/'src/shared',ROOT/'src/full_only'):
-    for p in base.rglob('*.yml'):
-        for line in read_utf8(p).splitlines():
-            m=line_re.match(line)
-            if m: loc[m.group(1)]=m.group(2)
+errors = []
+loc = {key: value for lang, _, _, key, value in legacy_words(errors) if lang == 'l_simp_chinese'}
 
 def require(cond,msg):
     if not cond: errors.append(msg)
@@ -25,7 +20,10 @@ for name in protected:
 
 pu_ref=0
 for p in (ROOT/'src/full_only').rglob('*.txt'):
-    pu_ref+=read_utf8(p).count('desc = MAN_aisin_gioro_puyi_desc')
+    text = read_utf8(p)
+    if 'MAN_aisin_gioro_puyi_desc' in text:
+        pu_ref += sum(value.strip('"') == 'MAN_aisin_gioro_puyi_desc'
+                      for _, value, _ in iter_desc_assignments(text))
 require(pu_ref>=1,'完整版溥仪动态身份desc补挂缺失')
 
 decisions=load_json(ROOT/'workbench/decisions/human_decisions.json')

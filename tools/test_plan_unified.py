@@ -2,9 +2,12 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from common import sha256_bytes
 from check_unified import MAIN, SEVEN, RULE
+from plan_unified import candidate_root
+from test_unified import expect_failure
 
 
 def exercise_plan(fx, files, run):
@@ -31,6 +34,12 @@ def exercise_plan(fx, files, run):
             p.parent.mkdir(exist_ok=True, parents=True)
             p.write_bytes(data)
         assert not preview(0, *args)["changes"]
+        via_parent = candidate / "common" / ".."
+        assert not preview(0, "--candidate", str(via_parent))["changes"]
+        # CI may lack permission to create real directory links.
+        for kind in ("is_symlink", "is_junction"):
+            with patch.object(Path, kind, lambda p: p == candidate / "common"):
+                expect_failure("链接", lambda: candidate_root(via_parent))
         (candidate / MAIN).write_bytes(files[MAIN] + b"# review\n")
         (candidate / SEVEN).unlink()
         (candidate / RULE).with_name("future.txt").write_bytes(b"new_rule = { }\n")

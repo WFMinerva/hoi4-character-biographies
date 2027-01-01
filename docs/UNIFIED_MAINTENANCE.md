@@ -66,6 +66,16 @@ python -B tools/plan_unified.py --candidate "候选载荷目录" --json
 - `--candidate` 接受完整的独立游戏载荷根，直接含 common、localisation 和本版两件字形资源（gfx、interface）。只给若干改动文件会把未提供的文件列作删除。不要传 ZIP、整个仓库、包含描述或缩略图的分发目录。
 - `--check-vanilla` 加查已配置的本体、散装与压缩 DLC 的路径，以及指定的本体姓名。`--json` 将文件来源、前后摘要、改动键和复核提示写到标准输出。退出码 0 表示比较范围内一致，1 表示有待核变化，2 表示输入或结构错误。任何结果都不授予放行。
 - 已修改词表的旧稿优先从摘要相符的登记来源读取，必要时查本地正式 ZIP 对应成员。旧稿不可得时只报文件差异。该工具不检查未选中的历史源、注册文件和封面，也不替代全局别名、同人同岗、玩法语义或实机验收。
+
+### 怎样复验开局脚本的两份离线候选
+
+[任务卡 012](../workbench/cards/012_双语小传离线优化与回归.md)记录机主同意的改动和测量范围。日常构建仍按上面的来源映射取文件。这里只试验维护写法和开局判断。两个目录各装 98 份游戏载荷，均不含注册和封面。
+
+1. 在独立检出运行 `python -B tools/offline_candidate.py`。它只读[岗位表及特殊脚本](../workbench/startup_v21.txt)，逐字节复原主脚本，再核轻量脚本的独立预期摘要。运行 `python -B tools/self_test.py` 会另用[有序语句树对照](../tools/test_offline_candidate.py)和十处故障注入验证变换。
+2. 仅在 `build/offline-v21` 尚不存在时运行 `python -B tools/offline_candidate.py --apply`。已有两份完整载荷时直接核对。若中断留下不完整目录，保留原件，在新的隔离检出重做。
+3. 运行 `python -B tools/plan_unified.py --check-vanilla --candidate build/offline-v21/replay`，预期退出 0，零差异。路径末尾换成 `light` 时预期退出 1，只有 `common/on_actions/cbx45_biographies.txt` 变化。其他差异都要查明。遇到无效的 `HOI4_VANILLA_PATH` 时先修正该值，显式指定的路径优先于本机配置。`--require-vanilla` 和 `--skip-vanilla` 在日常审计中互斥。
+
+表中 `@army` 与 `@navy` 后依次为实际所属、人物、正文键。`@ruling` 和 `@both` 另列党派组与意识形态，后者保留扩展档的在野分支。相邻、同国、同人的普通行才可以共用存在检查。其余脚本原样保留并中断合并，包括美菲麦克阿瑟互斥条件、伊朗王储的 DLC 条件和换届回调。不要由人物键前缀推定所属。登记与审批仍按下节办理。
 - 合一专用的共享词条变更可在隔离副本按同路径准备替换。若确实需要修改共享源，先列旧双包影响。新增文件、撤出路径、转引目标及同键外溢逐项审查，检查来源映射使用的究竟是哪一份。
 
 ## 怎样从提案进入受审候选

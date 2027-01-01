@@ -17,10 +17,21 @@ from check_unified import (ENTRY, ICONS, SCRIPT_HASHES, approved_entries, check_
 from common import ROOT, find_vanilla_reference, sha256_bytes
 
 
+def candidate_root(path: Path) -> Path:
+    # Windows can collapse link/.. before resolving the link. Check each component first.
+    absolute = path.absolute()
+    folder = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        folder = folder.parent if part == ".." else folder / part
+        require(not folder.is_symlink() and not folder.is_junction(), f"不允许链接 {folder}")
+        require(folder.is_dir(), f"找不到候选目录 {folder}")
+    return folder.resolve(strict=True)
+
+
 def proposal_files(root, entries, candidate, folder_name):
     """In a working copy, a new unified file can propose a replacement for a shared one."""
     files = {}
-    folder = candidate if candidate is not None else root / folder_name
+    folder = candidate_root(candidate) if candidate is not None else root / folder_name
     check_path(folder if candidate is not None else root, folder)
     require(folder.is_dir(), f"找不到候选目录 {folder}")
     if candidate is None:
@@ -134,7 +145,7 @@ def main():
     try:
         vanilla = find_vanilla_reference() if args.check_vanilla else None
         require(not args.check_vanilla or vanilla is not None, "需要配置原版参考目录")
-        report = plan(ROOT, args.candidate.absolute() if args.candidate else None, vanilla=vanilla,
+        report = plan(ROOT, args.candidate, vanilla=vanilla,
                       version=args.version or documented_version())
     except (ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
         print(json.dumps(dict(approval=False, error=str(error)), ensure_ascii=False) if args.json else f"ERROR {error}")

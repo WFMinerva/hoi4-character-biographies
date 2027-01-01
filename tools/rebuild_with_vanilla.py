@@ -10,6 +10,7 @@ import tempfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 
 from common import ROOT, find_vanilla_reference, lex_script, load_json, save_json, sha256_bytes
@@ -175,8 +176,14 @@ def line_indent(line: str) -> str:
     return line[:len(line) - len(line.lstrip(" \t"))]
 
 
+@lru_cache(maxsize=2)
+def _role_lines(text: str) -> tuple[str, ...]:
+    # A migration alternates between the donor and vanilla text of the same file.
+    return tuple(text.splitlines())
+
+
 def role_identity(text: str, line: int) -> dict[str, str]:
-    lines = text.splitlines()
+    lines = _role_lines(text)
     before = "\n".join(lines[max(0, line - 12):line])
     starts = list(re.finditer(r"(add_country_leader_role|create_country_leader|add_corps_commander_role|add_field_marshal_role|add_naval_commander_role)\s*=\s*\{", before))
     if not starts:
@@ -587,6 +594,115 @@ def exception_document(outputs: list[dict]) -> dict:
     }
 
 
+def _local(path: Path, base: Path) -> Path:
+    if path == base or not path.is_relative_to(base) or path.resolve() != path or path.is_symlink() or path.is_junction():
+        raise ValueError(f"重建路径越界或链接: {path}")
+    return path
+
+
+def _check_targets(paths, backup: Path) -> None:
+    _local(backup, ROOT)
+    if not (backup.is_relative_to(ROOT / "build") or backup.is_relative_to(ROOT / "audit/reports")):
+        raise ValueError(f"备份目录应位于 build 或 audit/reports: {backup}")
+    sources = (Path("src/shared"), Path("src/full_only"))
+    metadata = (Path("audit/allowlists"), Path("audit/reports"), Path("build"))
+    seen = set()
+    for path in paths:
+        rel = _local(path, ROOT).relative_to(ROOT)
+        if path in seen or path.is_relative_to(backup):
+            raise ValueError(f"重建目标重复或与备份冲突: {path}")
+        if rel in (Path("audit/allowlists/unified.json"), Path("audit/allowlists/unified_v21.json"),
+                   Path("audit/reports/diff_exceptions.json")):
+            raise ValueError(f"不能用重建清单覆盖合一映射或差异报告: {rel}")
+        script = rel.suffix in (".txt", ".yml") and any(rel.is_relative_to(d) for d in sources)
+        record = rel.suffix == ".json" and any(rel.is_relative_to(d) for d in metadata)
+        if not (script or record) or not path.parent.is_dir():
+            raise ValueError(f"非法重建目标: {rel}")
+        seen.add(path)
+
+
+def _replace_bytes(target: Path, data: bytes, before: str | None) -> None:
+    # If interrupted, each file is either the original or the recorded replacement.
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        staged = Path(tmp) / "staged"
+        staged.write_bytes(data)
+        if (file_digest(target) if target.exists() else None) != before:
+            raise SystemExit(f"目标已变化，拒绝覆盖: {target}")
+        if before is not None:
+            shutil.copymode(target, staged)
+        staged.replace(target)
+    if file_digest(target) != sha256_bytes(data):
+        raise SystemExit(f"写入后哈希不符: {target}")
+
+
+def apply_outputs(outputs, exceptions, manifest, backup: Path, manifest_target: Path) -> None:
+    def encode(doc):
+        return (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+    if manifest_target.suffix != ".json":
+        raise ValueError(f"语义清单必须为 JSON: {manifest_target}")
+    writes = [(row["target"], row["data"]) for row in outputs]
+    writes.append((ROOT / "audit/allowlists/diff_exceptions.json", encode(exceptions)))
+    writes.append((manifest_target, encode(manifest)))
+    _check_targets((path for path, _ in writes), backup)
+    backup.mkdir(parents=True, exist_ok=False)
+    files, created = [], []
+    for path, data in writes:
+        rel = path.relative_to(ROOT).as_posix()
+        if path == manifest_target and not path.exists():
+            created.append({"target": rel, "sha256": sha256_bytes(data)})
+            continue
+        copy = backup / rel
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        digest = file_digest(path)
+        shutil.copy2(path, copy)
+        if file_digest(copy) != digest:
+            raise SystemExit(f"备份哈希不符: {rel}")
+        files.append({"target": rel, "backup": copy.relative_to(ROOT).as_posix(),
+                      "original_sha256": digest, "written_sha256": sha256_bytes(data)})
+    save_json(backup / "manifest.json", {"files": files, "created": created})
+    original = {ROOT / row["target"]: row["original_sha256"] for row in files}
+    for path, data in writes:
+        _replace_bytes(path, data, original.get(path))
+    print(f"apply: files={len(writes)} backup={backup} manifest={manifest_target}")
+
+
+def restore_outputs(backup: Path) -> None:
+    data = load_json(_local(backup / "manifest.json", ROOT))
+    files, created = data["files"], data.get("created", [])
+    if not files or len(created) > 1:
+        raise ValueError("备份清单缺失原件或多记新建清单")
+    _check_targets((ROOT / row["target"] for row in files + created), backup)
+    pending = []
+    for row in files:
+        path = ROOT / row["target"]
+        copy = _local(ROOT / row["backup"], backup)
+        contents = copy.read_bytes()
+        if copy != backup / path.relative_to(ROOT) or sha256_bytes(contents) != row["original_sha256"]:
+            raise SystemExit(f"备份缺失或哈希不符，拒绝恢复: {copy}")
+        current = file_digest(path)
+        if current == row["original_sha256"]:
+            continue
+        if current != row["written_sha256"]:
+            raise SystemExit(f"目标已变化，拒绝覆盖: {path}")
+        pending.append((path, copy, contents, current))
+    for row in created:
+        path = ROOT / row["target"]
+        if (path.suffix != ".json" or path == ROOT / "audit/allowlists/diff_exceptions.json"
+                or (path.exists() and file_digest(path) != row["sha256"])):
+            raise SystemExit(f"新建清单已变化，拒绝删除: {path}")
+    for path, copy, contents, current in pending:
+        _replace_bytes(path, contents, current)
+        shutil.copystat(copy, path)
+    for row in created:
+        path = ROOT / row["target"]
+        if path.exists():
+            if file_digest(path) != row["sha256"]:
+                raise SystemExit(f"新建清单已变化，拒绝删除: {path}")
+            path.unlink()
+    print(f"restore: files={len(pending)} created={len(created)} OK")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Dry-run HOI4 vanilla rebase; only --apply may write src/")
     parser.add_argument("--donor")
@@ -600,35 +716,8 @@ def main() -> None:
         parser.error("--apply 与 --restore 互斥")
 
     backup_root = ROOT / args.backup_dir
-    backup_manifest = backup_root / "manifest.json"
     if args.restore:
-        data = load_json(backup_manifest)
-        errors = []
-        for row in data["files"]:
-            target = ROOT / row["target"]
-            backup = ROOT / row["backup"]
-            if not backup.exists() or file_digest(backup) != row["original_sha256"]:
-                errors.append(f"备份缺失或哈希不符，拒绝恢复: {row['backup']}")
-            if not target.exists() or file_digest(target) != row["written_sha256"]:
-                errors.append(f"目标已变化，拒绝覆盖: {row['target']}")
-        for row in data.get("created", []):
-            target = ROOT / row["target"]
-            if target.exists() and file_digest(target) != row["sha256"]:
-                errors.append(f"新建清单已变化，拒绝删除: {row['target']}")
-        if errors:
-            for error in errors:
-                print("ERROR", error)
-            raise SystemExit(1)
-        for row in data["files"]:
-            target = ROOT / row["target"]
-            shutil.copy2(ROOT / row["backup"], target)
-            if file_digest(target) != row["original_sha256"]:
-                raise SystemExit(f"恢复后哈希不符: {row['target']}")
-        for row in data.get("created", []):
-            target = ROOT / row["target"]
-            if target.exists():
-                target.unlink()
-        print(f"restore: files={len(data['files'])} created={len(data.get('created', []))} OK")
+        restore_outputs(backup_root)
         return
 
     if not args.donor or not args.game_version:
@@ -747,41 +836,11 @@ def main() -> None:
         print("dry-run only; --apply required to write src/")
         return
 
-    exception_target = ROOT / "audit/allowlists/diff_exceptions.json"
-    exception_data = (json.dumps(exceptions, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    outputs.append({"target": exception_target, "rel": "audit/allowlists/diff_exceptions.json", "data": exception_data, "overlays": [], "donor_sha": None, "vanilla_sha": None})
-
-    backup_rows = []
-    if backup_root.exists():
-        raise SystemExit(f"备份目录已存在，拒绝覆盖: {backup_root}")
-    for row in outputs:
-        target: Path = row["target"]
-        backup = backup_root / row["rel"]
-        backup.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(target, backup)
-        backup_rows.append({
-            "target": row["rel"],
-            "backup": str(backup.relative_to(ROOT)),
-            "original_sha256": file_digest(target),
-            "written_sha256": sha256_bytes(row["data"]),
-        })
-    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    manifest_target = ROOT / args.manifest
-    created = []
-    if manifest_target.exists():
-        outputs.append({"target": manifest_target, "rel": args.manifest, "data": manifest_bytes, "overlays": [], "donor_sha": None, "vanilla_sha": None})
-    else:
-        created = [{"target": args.manifest, "sha256": sha256_bytes(manifest_bytes)}]
-    save_json(backup_manifest, {"files": backup_rows, "created": created})
-    for row in outputs:
-        row["target"].write_bytes(row["data"])
-        if file_digest(row["target"]) != sha256_bytes(row["data"]):
-            raise SystemExit(f"写入后哈希不符: {row['target']}")
-    manifest_target.write_bytes(manifest_bytes)
-    if file_digest(manifest_target) != sha256_bytes(manifest_bytes):
-        raise SystemExit(f"写入后哈希不符: {args.manifest}")
-    print(f"apply: files={len(outputs)} backup={backup_root} manifest={args.manifest}")
+    apply_outputs(outputs, exceptions, manifest, backup_root, ROOT / args.manifest)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"重建失败: {exc}") from None

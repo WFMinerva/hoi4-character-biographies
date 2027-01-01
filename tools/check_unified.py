@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import zipfile
 
-from common import ROOT, find_vanilla_reference, lex_script, sha256_bytes
+from common import ENTRY, ROOT, find_vanilla_reference, lex_script, sha256_bytes, unique_object
 from rebuild_with_vanilla import parse_script
 
 CANDIDATE_SHA256 = "9e544e8715cc056505d1fc9e280a58d5eb9979d1139e314d3a1e72d6daab3587"
@@ -36,7 +36,6 @@ SCRIPT_HASHES = {
 OPERATION = "unified_script_addition"
 VANILLA_NAME = "BUL_dimitrana_ivanova"
 VANILLA_NAME_FILE = "localisation/simp_chinese/nsb_characters_l_simp_chinese.yml"
-ENTRY = re.compile(r'\s*([A-Za-z0-9_.-]+):\d*\s+"((?:[^"\\]|\\.)*)"\s*(?:#.*)?')
 PLACEHOLDER = re.compile(r"\$([A-Za-z0-9_.-]+)\$")
 RESIDUE = re.compile(r"(^|[：:])\s*自检\s*|§[Y!GRTB]|\x60{3}|---option|^(资料来源|参考资料|Sources?)\s*[：:]")
 
@@ -44,14 +43,6 @@ RESIDUE = re.compile(r"(^|[：:])\s*自检\s*|§[Y!GRTB]|\x60{3}|---option|^(资
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def unique_object(pairs):
-    result = {}
-    for name, value in pairs:
-        require(name not in result, f"JSON 重复键 {name}")
-        result[name] = value
-    return result
 
 
 def check_path(root: Path, path: Path):
