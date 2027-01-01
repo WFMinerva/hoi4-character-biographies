@@ -12,15 +12,26 @@ import zipfile
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
-from check_unified import (ENTRY, ICONS, SCRIPT_HASHES, approved_entries, check_path, check_vanilla,
+from check_unified import (EDITIONS, ENTRY, ICONS, SCRIPT_HASHES, approved_entries, check_path, check_vanilla,
                            decode, require)
 from common import ROOT, find_vanilla_reference, sha256_bytes
+
+
+def candidate_root(path: Path) -> Path:
+    # Windows can collapse link/.. before resolving the link. Check each component first.
+    absolute = path.absolute()
+    folder = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        folder = folder.parent if part == ".." else folder / part
+        require(not folder.is_symlink() and not folder.is_junction(), f"不允许链接 {folder}")
+        require(folder.is_dir(), f"找不到候选目录 {folder}")
+    return folder.resolve(strict=True)
 
 
 def proposal_files(root, entries, candidate, folder_name):
     """In a working copy, a new unified file can propose a replacement for a shared one."""
     files = {}
-    folder = candidate if candidate is not None else root / folder_name
+    folder = candidate_root(candidate) if candidate is not None else root / folder_name
     check_path(folder if candidate is not None else root, folder)
     require(folder.is_dir(), f"找不到候选目录 {folder}")
     if candidate is None:
@@ -81,7 +92,7 @@ def key_values(rel, data):
 def plan(root: Path, candidate: Path | None = None, *, vanilla=None, version="v2.0"):
     root = root.resolve()
     entries = approved_entries(root, version)
-    folder = "src/unified_v21" if version == "v2.1" else "src/unified"
+    folder = EDITIONS[version].folder
     paths = proposal_files(root, entries, candidate, folder)
     if vanilla is not None:
         check_vanilla(paths, vanilla, version)
@@ -128,13 +139,13 @@ def main():
     parser.add_argument("--candidate", type=Path, help="完整候选载荷根，含 common、localisation 和本版字形资源（gfx、interface）")
     parser.add_argument("--check-vanilla", action="store_true", help="额外查本机原版及 DLC 路径")
     parser.add_argument("--json", action="store_true", help="将机器可读结果写到标准输出")
-    parser.add_argument("--version", choices=("v2.0", "v2.1"))
+    parser.add_argument("--version", choices=tuple(EDITIONS))
     args = parser.parse_args()
     from build_release import documented_version
     try:
         vanilla = find_vanilla_reference() if args.check_vanilla else None
         require(not args.check_vanilla or vanilla is not None, "需要配置原版参考目录")
-        report = plan(ROOT, args.candidate.absolute() if args.candidate else None, vanilla=vanilla,
+        report = plan(ROOT, args.candidate, vanilla=vanilla,
                       version=args.version or documented_version())
     except (ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
         print(json.dumps(dict(approval=False, error=str(error)), ensure_ascii=False) if args.json else f"ERROR {error}")

@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 import re
 import subprocess
 
-from common import ROOT, lex_script, load_json, sha256_bytes
+from common import ROOT, script_values, load_json, sha256_bytes
 from rebuild_with_vanilla import parse_script, role_identity
 
 OPERATION = "vanilla_rebase"
@@ -106,7 +106,7 @@ def removed_biography_errors(base, path, vanilla, localization_keys):
 
 def script_contents(data, shared):
     """Keep non-biography tokens and locate names by character and block occurrence."""
-    values = [token.value for token in lex_script(data.decode("utf-8-sig"))]
+    values = script_values(data.decode("utf-8-sig"))
     address = []
     siblings = [Counter()]
     tokens = []
@@ -116,13 +116,17 @@ def script_contents(data, shared):
         value = values[i]
         if value == "{":
             block = values[i-2] if i >= 2 and values[i-1] == "=" else "<anonymous>"
-            address.append((block, siblings[-1][block]))
-            siblings[-1][block] += 1
-            siblings.append(Counter())
+            ordinal = 0
+            if shared:
+                ordinal = siblings[-1][block]
+                siblings[-1][block] += 1
+                siblings.append(Counter())
+            address.append((block, ordinal))
         elif value == "}" and address:
             address.pop()
-            siblings.pop()
-        scalar = i+2 < len(values) and values[i+1] == "=" and values[i+2] not in {"{", "}"}
+            if shared:
+                siblings.pop()
+        scalar = value in ("desc", "name") and i+2 < len(values) and values[i+1] == "=" and values[i+2] not in {"{", "}", "="}
         if scalar and address:
             bio_desc = value == "desc" and address[-1][0] in BIO_ROLES
             name_scope = len(address) == 2 or (len(address) == 3 and address[-1][0] == "instance")

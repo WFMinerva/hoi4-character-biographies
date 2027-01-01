@@ -1,20 +1,12 @@
 from __future__ import annotations
 from collections import defaultdict
 import re
-from common import ROOT, read_utf8, source_relative
+from common import legacy_words
 
-line_re=re.compile(r'^\s*([^#\s][^:]*?):(?:\d+)?\s+"(.*)"\s*(?:#.*)?$')
 alias_re=re.compile(r'^\$([^$]+)\$$')
-by_lang=defaultdict(dict); places=defaultdict(lambda:defaultdict(list)); errors=[]; aliases=0
-for base in (ROOT/'src/shared',ROOT/'src/full_only'):
-    for p in base.rglob('*.yml'):
-        lines=read_utf8(p).splitlines(); first=next((x.strip() for x in lines if x.strip()),'UNKNOWN:')
-        lang=first[:-1] if first.endswith(':') else 'UNKNOWN'
-        for no,line in enumerate(lines,1):
-            m=line_re.match(line)
-            if not m: continue
-            key,value=m.groups(); places[lang][key].append((source_relative(p),no))
-            by_lang[lang][key]=value
+by_lang=defaultdict(dict); errors=[]; aliases=0
+for lang, _, _, key, value in legacy_words(errors):
+    by_lang[lang][key] = value
 for lang,mapping in by_lang.items():
     graph={}
     for key,value in mapping.items():

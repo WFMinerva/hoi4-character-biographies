@@ -18,13 +18,15 @@ jobs:
         run: python tools/self_test.py
       - name: Daily audit (vanilla compare skipped — no game files on CI)
         run: python tools/audit_all.py --skip-vanilla
-      - name: Rebuild both distributions and verify their members
+      - name: Rebuild all unified releases and verify their members
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           python tools/report_baseline.py
           python tools/plan_unified.py
           python tools/build_release.py
+          python tools/verify_build.py --version v2.2
+          python tools/build_release.py --version v2.1
           python tools/verify_build.py --version v2.1
           python tools/build_release.py --version v2.0
           python tools/verify_build.py --version v2.0

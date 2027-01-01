@@ -45,7 +45,7 @@
 
 | 路径 | 用途 | 能不能动 |
 | --- | --- | --- |
-| `src/unified_v21/`、`src/unified/` | 合一版分代保存的新增与替换文件 | 先读局部规则。按对应来源清单逐项取用 |
+| `src/unified_v22/`、`src/unified_v21/`、`src/unified/` | 合一版分代保存的新增与替换文件 | 先读局部规则。按对应来源清单逐项取用 |
 | `src/shared/` | 合一复用词表、缩略图和历史双包共同来源 | 先核来源映射与旧版影响 |
 | `src/full_only/` | 历史全量版的动态覆盖 | 合一版不取用。旧版专项见第 11 节 |
 | `packaging/unified/` | 合一包内外注册 | 保留旧档识别名。lite 和 full 目录仅供历史复核 |
@@ -65,7 +65,7 @@
 | `reference/` | 原版游戏路径配置 | 只改`vanilla_path.json`指向本机安装路径 |
 | `.git/` | Git仓库 | 禁止`reset --hard`/`clean -fd`等破坏性操作 |
 
-接手前读 `src/unified_v21/`、`src/unified/`、`src/shared/`、`src/full_only/`、`tools/` 各目录的 `AGENTS.md`。源码目录根规则不入包。
+接手前读 `src/unified_v22/`、`src/unified_v21/`、`src/unified/`、`src/shared/`、`src/full_only/`、`tools/` 各目录的 `AGENTS.md`。源码目录根规则不入包。
 
 ## 5. 来源优先级
 

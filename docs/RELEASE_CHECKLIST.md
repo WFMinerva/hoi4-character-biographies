@@ -19,9 +19,9 @@
 
 合一版以单包检查代替以下两项旧版分包检查，继续执行其余通用检查。
 
-- [ ] `tools/self_test.py`、完整原版比对和合一专项通过，按[来源映射](../audit/allowlists/unified_v21.json)逐件核对 98 份载荷。
-- [ ] 从干净检出运行 `python tools/build_release.py` 和 `python tools/verify_build.py`，核对 v2.1 的 100 个内件、外部注册和整包摘要。显式传 `--version v2.0` 另核旧版 97 个内件和外部注册。
-- [ ] 主物品沿用原兼容版 ID。v2.1 发布 GitHub 原件时只读取已更新的工坊物品，保留旧全量版及所有历史发布。
+- [ ] `tools/self_test.py`、完整原版比对和合一专项通过，按[来源映射](../audit/allowlists/unified_v22.json)逐件核对 98 份载荷。
+- [ ] 从干净检出运行 `python tools/build_release.py` 和 `python tools/verify_build.py`，核对 v2.2 的 100 个内件、外部注册和整包摘要。对 v2.1、v2.0 分别显式传 `--version` 并核旧版 101、98 件。
+- [ ] 核准同版的 GitHub 安装包、Steam 主物品 3736859636、Paradox Mods 原页 146603。动态版本说明和线上实物分别留底。两平台沿用同一内层，保留旧全量版和所有历史发布。
 - [ ] 两份描述均保留原兼容版存档识别名 `china_bio_lite_v130i`。RC04 将主物品的展示标题从《钢四人物小传》改为 [Character Biographies](workshop/rc04/title.txt)。
 - [ ] 提交前单独核暂存区。确认新增的脚本、清单、注册、测试和文案都已纳入拟提交内容，并与实测版本逐文件一致。
 
@@ -67,7 +67,7 @@
 
 - [ ] 以本次明确授权和实测归档为准，完成独立复核，确认主线与新标签指向同一提交。保留旧标签，核远端 CI。
 - [ ] 安装包保留既有内部路径与注册。附整包校验值，写清移走旧文件、备份旧档和每个播放集只开一份。核 Latest 指向和反下载文件的字节。
-- [ ] [工坊实物与 GitHub 的关系](WORKSHOP_UPLOAD.md#双语版发布记录)有据可查。更新一个平台前先核当次授权。
+- [ ] [工坊实物与 GitHub 的关系](WORKSHOP_UPLOAD.md#合一版单物品流程)有据可查。核实两平台原页和回下载。确认内容标识、修订号和每件文件摘要。
 
 ## 状态
 

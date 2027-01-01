@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline": "v2.1-stable",
+  "baseline": "v2.2-stable",
   "rules": [
     {
       "id": "project_pure_bio",
@@ -53,6 +53,20 @@
         "waive_owner_playtest": true,
         "human_reviewed": false,
         "github_release": true
+      }
+    },
+    {
+      "id": "v22_promotion",
+      "status": "confirmed",
+      "decision": "机主授权本机隔离实测，限定 v2.2 通过后免本人复测并转正，提交、合并、推送、打稳定标签、发布和原址上传。保留旧全量版。",
+      "scope": {
+        "version": "v2.2",
+        "zip_sha256": "b03a5abda9d88d7db630180dcc6b1f3afb9df0c2e4c5ec5383ada03db20f38f0",
+        "require_isolated_playtest": true,
+        "waive_owner_playtest": true,
+        "github_release": true,
+        "workshop": "3736859636",
+        "paradox": "146603"
       }
     },
     {

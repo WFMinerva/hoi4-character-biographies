@@ -5,14 +5,33 @@ from collections import defaultdict
 from pathlib import Path
 import re
 from common import ROOT, changed_source_paths, git_available, load_json, resolve_diff_base, run_git
-from check_unified import (CANDIDATE_SHA256, ICONS, MAIN, OPERATION as UNIFIED, SCRIPT_HASHES,
-                           V21_ADD, V21_MAIN_SHA, V21_SHA256, load_unified_files)
+from check_unified import EDITIONS, load_unified_files
 from rebase_evidence import OPERATION, rebase_version, validated_rebases
 
 FORBIDDEN=re.compile(r'\b(ideology|traits?|skill|attack_skill|defense_skill|planning_skill|logistics_skill|cost|allowed|available|visible|trigger|ai_will_do|complete_effect|hidden_effect|immediate|option|add_political_power|set_country_leader_ideology|recruit_character|promote_character)\b\s*=')
 DESC_ONLY=re.compile(r'^\s*desc\s*=')
 COMMENT_OR_BLANK=re.compile(r'^\s*(?:#.*)?$')
-SOURCE_RULES = {f"src/{folder}/AGENTS.md" for folder in ("shared", "full_only", "unified", "unified_v21")}
+SOURCE_RULES = {"src/shared/AGENTS.md", "src/full_only/AGENTS.md"} | {
+    edition.folder + "/AGENTS.md" for edition in EDITIONS.values()
+}
+EXACT_OPERATIONS = {OPERATION} | {edition.operation for edition in EDITIONS.values()}
+
+def partially_staged():
+    """A repaired working copy must not hide an invalid staged release."""
+    watched = ["src", "packaging/unified", "audit/allowlists", "audit/baselines",
+               "docs/CURRENT_BASELINE.md", "workbench/decisions/human_decisions.json"]
+
+    def changes(*flags):
+        return set(run_git(["diff", *flags, "--name-only", "-z", "--no-renames", "--no-ext-diff",
+                            "--", *watched]).stdout.split("\0")) - {""}
+
+    staged = changes("--cached")
+    if not staged:
+        return set()
+    # Restoring a staged deletion on disk creates an untracked file invisible to git diff.
+    restored = {path for path in changes("--cached", "--diff-filter=D") if (ROOT / path).exists()}
+    return (staged & changes()) | restored
+
 
 def load_exceptions():
     p=ROOT/'audit/allowlists/diff_exceptions.json'
@@ -20,30 +39,26 @@ def load_exceptions():
 
 def validated_unified(base, changed, exceptions, version="v2.0"):
     """An exact addition is exempt only for a base tree that lacked the script."""
-    if version == "v2.1":
-        folder, op, pin = "src/unified_v21/", V21_ADD, V21_SHA256
-        hashes = {MAIN: V21_MAIN_SHA, **ICONS}
-    else:
-        folder, op, pin = "src/unified/", UNIFIED, CANDIDATE_SHA256
-        hashes = SCRIPT_HASHES
-    entries = [ex for ex in exceptions if ex.get("operation") == op]
+    edition = EDITIONS[version]
+    folder = edition.folder + "/"
+    entries = [ex for ex in exceptions if ex.get("operation") == edition.operation]
     paths = {p for p in changed if p.startswith(folder)}
     if not entries and not paths and not (ROOT / folder).exists():
         return set(), []
-    expected = {folder + name: digest for name, digest in hashes.items()}
+    expected = {folder + name: digest for name, digest in edition.additions.items()}
     errors = []
     try:
         load_unified_files(ROOT, version)
     except (ValueError, OSError) as exc:
         return set(), [f"合一来源核对失败 {exc}"]
     if len(entries) != len(expected) or {ex.get("path") for ex in entries} != set(expected):
-        return set(), ["合一脚本必须逐一登记三个精确路径"]
+        return set(), [f"{version} 合一新增文件必须逐一登记 {len(expected)} 个精确路径"]
     accepted = set()
     for ex in entries:
         path = ex["path"]
         digest = expected[path]
         if (set(ex) != {"path", "operation", "candidate_sha256", "reason", "approved_by_user", "allowed_regex"}
-                or ex["candidate_sha256"] != pin or ex["approved_by_user"] is not True
+                or ex["candidate_sha256"] != edition.candidate_sha256 or ex["approved_by_user"] is not True
                 or not isinstance(ex["reason"], str) or not ex["reason"].strip()
                 or ex["allowed_regex"] != [f"^missing -> {digest}$"]):
             errors.append(f"合一新增脚本未获精确整文件批准 {path}")
@@ -58,7 +73,7 @@ def validated_unified(base, changed, exceptions, version="v2.0"):
 
 def permitted(path,direction,line,exceptions,actual_counts):
     for ex in exceptions:
-        if ex.get('operation') in (OPERATION, UNIFIED, V21_ADD): continue
+        if ex.get('operation') in EXACT_OPERATIONS: continue
         if not ex.get('approved_by_user',False) or not fnmatch.fnmatch(path,ex.get('path','')): continue
         exact=ex.get('exact_lines',[])
         if exact:
@@ -91,10 +106,15 @@ exceptions=document.get('exceptions',[])
 changed=set(changed_source_paths(args.base))
 actual_counts=defaultdict(int)
 rebases, errors=validated_rebases(base, changed, exceptions)
-unified, unified_errors = validated_unified(base, changed, exceptions)
-extra, extra_errors = validated_unified(base, changed, exceptions, "v2.1")
-unified.update(extra)
-unified_errors.extend(extra_errors)
+unified, unified_errors = set(), []
+for revision in EDITIONS:
+    additions, issues = validated_unified(base, changed, exceptions, revision)
+    unified.update(additions)
+    unified_errors.extend(issues)
+if not unified_errors:
+    partial = partially_staged()
+    if partial:
+        unified_errors.append(f"以下文件与 Git 暂存内容不符，请分开核对两个版本 {sorted(partial)}")
 if unified_errors:
     # Do not print thousands of irrelevant line errors after a failed exact-file check.
     for error in errors + unified_errors:
@@ -126,7 +146,7 @@ for path in sorted(changed-tracked_diff-approved_files):
     for line in lines:
         check_semantic_line(path,'+',line,exceptions,errors,actual_counts,prefix='未跟踪文件：')
 for ex in exceptions:
-    if ex.get('operation') in (OPERATION, UNIFIED, V21_ADD) or not ex.get('approved_by_user',False): continue
+    if ex.get('operation') in EXACT_OPERATIONS or not ex.get('approved_by_user',False): continue
     path=ex.get('path','')
     for row in ex.get('exact_lines',[]):
         key=(path,row.get('direction'),row.get('line'))

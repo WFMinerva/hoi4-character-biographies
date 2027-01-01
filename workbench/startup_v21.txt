@@ -1,0 +1,2631 @@
+on_actions = {
+ on_startup = { effect = {
+@date if = { limit = { OR = { AND = { has_start_date > 1935.12.31 has_start_date < 1936.1.2 date > 1935.12.31 date < 1936.1.2 } AND = { has_start_date > 1939.8.13 has_start_date < 1939.8.15 date > 1939.8.13 date < 1939.8.15 } } }
+if = { limit = { OR = { has_game_rule = { rule = cbx45_mode option = CHECKED } has_game_rule = { rule = cbx45_mode option = SERVING } } NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } }
+@repeat_date
+ALG = {
+if = { limit = { tag = ALG original_tag = ALG has_government = neutrality has_country_leader_ideology = despotism has_character = ALG_ahmed_ben_bella has_country_leader = { name = "Ahmed Ben Bella" ruling_only = yes } NOT = { has_country_leader = { name = "Ahmed Ben Bella CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = ALG_ahmed_ben_bella owner = { tag = ALG } has_ideology = despotism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = ALG_ahmed_ben_bella } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_ben_bella_desc" }
+
+}
+}
+ARM = {
+if = { limit = { tag = ARM original_tag = ARM has_government = democratic has_country_leader_ideology = conservatism has_character = ARM_hovhannes_kajaznuni has_country_leader = { name = "Hovhannes Kajaznuni" ruling_only = yes } NOT = { has_country_leader = { name = "Hovhannes Kajaznuni CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = ARM_hovhannes_kajaznuni owner = { tag = ARM } has_ideology = conservatism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = ARM_hovhannes_kajaznuni } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_kajaznuni_desc" }
+
+}
+}
+AZR = {
+if = { limit = { tag = AZR original_tag = AZR has_government = democratic has_country_leader_ideology = conservatism has_character = AZR_mammad_amin_rasulzade has_country_leader = { name = "Mammad Amin Rasulzade" ruling_only = yes } NOT = { has_country_leader = { name = "Mammad Amin Rasulzade CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = AZR_mammad_amin_rasulzade owner = { tag = AZR } has_ideology = conservatism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = AZR_mammad_amin_rasulzade } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_rasulzade_desc" }
+
+}
+}
+BRI = {
+if = { limit = { tag = BRI original_tag = BRI has_government = neutrality has_country_leader_ideology = centrism has_character = BRI_maurice_duhamel has_country_leader = { name = "Maurice Duhamel" ruling_only = yes } NOT = { has_country_leader = { name = "Maurice Duhamel CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = BRI_maurice_duhamel owner = { tag = BRI } has_ideology = centrism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = BRI_maurice_duhamel } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_duhamel_desc" }
+
+}
+}
+DNZ = {
+if = { limit = { tag = DNZ original_tag = DNZ has_government = fascism has_country_leader_ideology = nazism has_character = DNZ_albert_forster has_country_leader = { name = "Albert Forster" ruling_only = yes } NOT = { has_country_leader = { name = "Albert Forster CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = DNZ_albert_forster owner = { tag = DNZ } has_ideology = nazism has_ideology_group = fascism is_country_leader = yes } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = DNZ_albert_forster } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_forster_desc" }
+
+}
+}
+GLC = {
+if = { limit = { tag = GLC original_tag = GLC has_government = democratic has_country_leader_ideology = liberalism has_character = GLC_alfonso_daniel_castelao has_country_leader = { name = "Alfonso Daniel Castelao" ruling_only = yes } NOT = { has_country_leader = { name = "Alfonso Daniel Castelao CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = GLC_alfonso_daniel_castelao owner = { tag = GLC } has_ideology = liberalism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = GLC_alfonso_daniel_castelao } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_castelao_desc" }
+
+}
+}
+HAW = {
+if = { limit = { tag = HAW original_tag = HAW has_government = neutrality has_country_leader_ideology = despotism has_character = HAW_david_kalakaua_kawananakoa has_country_leader = { name = "David Kalakaua Kawananakoa" ruling_only = yes } NOT = { has_country_leader = { name = "David Kalakaua Kawananakoa CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = HAW_david_kalakaua_kawananakoa owner = { tag = HAW } has_ideology = despotism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = HAW_david_kalakaua_kawananakoa } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_kawananakoa_desc" }
+
+}
+}
+ICE = {
+if = { limit = { tag = ICE original_tag = ICE NOT = { has_dlc = "Arms Against Tyranny" } has_government = democratic has_country_leader_ideology = conservatism has_character = ICE_sveinn_björnsson has_country_leader = { name = "Sveinn Björnsson" ruling_only = yes } NOT = { has_country_leader = { name = "Sveinn Björnsson CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = ICE_sveinn_björnsson owner = { tag = ICE } has_ideology = conservatism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = ICE_sveinn_björnsson } } } }
+set_country_leader_description = { desc = "CBIO_ICE_sveinn_bjornsson_desc" }
+
+}
+}
+KAZ = {
+if = { limit = { tag = KAZ original_tag = KAZ has_government = democratic has_country_leader_ideology = conservatism has_character = KAZ_ilyas_zhansugurov has_country_leader = { name = "Ilyas Zhansugurov" ruling_only = yes } NOT = { has_country_leader = { name = "Ilyas Zhansugurov CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = KAZ_ilyas_zhansugurov owner = { tag = KAZ } has_ideology = conservatism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = KAZ_ilyas_zhansugurov } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_zhansugurov_desc" }
+
+}
+}
+KSH = {
+if = { limit = { tag = KSH original_tag = KSH has_government = democratic has_country_leader_ideology = conservatism has_character = KSH_aleksander_majkowski has_country_leader = { name = "Aleksander Majkowski" ruling_only = yes } NOT = { has_country_leader = { name = "Aleksander Majkowski CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = KSH_aleksander_majkowski owner = { tag = KSH } has_ideology = conservatism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = KSH_aleksander_majkowski } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_majkowski_desc" }
+
+}
+}
+LBA = {
+if = { limit = { tag = LBA original_tag = LBA has_government = neutrality has_country_leader_ideology = despotism has_character = LBA_idris_senussi has_country_leader = { name = "Idris Senussi" ruling_only = yes } NOT = { has_country_leader = { name = "Idris Senussi CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = LBA_idris_senussi owner = { tag = LBA } has_ideology = despotism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = LBA_idris_senussi } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_idris_desc" }
+
+}
+}
+MOR = {
+if = { limit = { tag = MOR original_tag = MOR has_government = neutrality has_country_leader_ideology = despotism has_character = MOR_mohammed_v has_country_leader = { name = "Mohammed V" ruling_only = yes } NOT = { has_country_leader = { name = "Mohammed V CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = MOR_mohammed_v owner = { tag = MOR } has_ideology = despotism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = MOR_mohammed_v } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_mohammed_v_desc" }
+
+}
+}
+NAV = {
+if = { limit = { tag = NAV original_tag = NAV has_government = democratic has_country_leader_ideology = liberalism has_character = NAV_luis_urrengoetxea has_country_leader = { name = "Luis Urrengoetxea" ruling_only = yes } NOT = { has_country_leader = { name = "Luis Urrengoetxea CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = NAV_luis_urrengoetxea owner = { tag = NAV } has_ideology = liberalism has_ideology_group = democratic is_country_leader = yes } NOT = { any_character = { has_ideology_group = democratic NOT = { is_character = NAV_luis_urrengoetxea } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_urrengoetxea_desc" }
+
+}
+}
+PAK = {
+if = { limit = { tag = PAK original_tag = PAK has_government = neutrality has_country_leader_ideology = centrism has_character = PAK_qazi_muhammad_essa has_country_leader = { name = "Qazi Muhammad Essa" ruling_only = yes } NOT = { has_country_leader = { name = "Qazi Muhammad Essa CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = PAK_qazi_muhammad_essa owner = { tag = PAK } has_ideology = centrism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = PAK_qazi_muhammad_essa } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_essa_desc" }
+
+}
+}
+SDL = {
+if = { limit = { tag = SDL original_tag = SDL has_government = fascism has_country_leader_ideology = nazism has_character = SDL_karl_hermann_frank has_country_leader = { name = "Karl Hermann Frank" ruling_only = yes } NOT = { has_country_leader = { name = "Karl Hermann Frank CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = SDL_karl_hermann_frank owner = { tag = SDL } has_ideology = nazism has_ideology_group = fascism is_country_leader = yes } NOT = { any_character = { has_ideology_group = fascism NOT = { is_character = SDL_karl_hermann_frank } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_frank_desc" }
+
+}
+}
+SER = {
+if = { limit = { tag = SER original_tag = SER has_government = neutrality has_country_leader_ideology = despotism has_character = SER_peter_karadordevic has_country_leader = { name = "Peter Karadordevic" ruling_only = yes } NOT = { has_country_leader = { name = "Peter Karadordevic CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = SER_peter_karadordevic owner = { tag = SER } has_ideology = despotism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = SER_peter_karadordevic } } } }
+set_country_leader_description = { desc = "CBIO_YUG_peter_ii_desc" }
+
+}
+}
+TAH = {
+if = { limit = { tag = TAH original_tag = TAH has_government = neutrality has_country_leader_ideology = despotism has_character = TAH_teriinuiotahiti_a_pomare has_country_leader = { name = "Teri'i-nui-o-Tahiti a Pomare" ruling_only = yes } NOT = { has_country_leader = { name = "Teri'i-nui-o-Tahiti a Pomare CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = TAH_teriinuiotahiti_a_pomare owner = { tag = TAH } has_ideology = despotism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = TAH_teriinuiotahiti_a_pomare } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_pomare_desc" }
+
+}
+}
+TUN = {
+if = { limit = { tag = TUN original_tag = TUN has_government = neutrality has_country_leader_ideology = centrism has_character = TUN_habib_bourguiba has_country_leader = { name = "Habib Bourguiba" ruling_only = yes } NOT = { has_country_leader = { name = "Habib Bourguiba CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = TUN_habib_bourguiba owner = { tag = TUN } has_ideology = centrism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = TUN_habib_bourguiba } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_bourguiba_desc" }
+
+}
+}
+WES = {
+if = { limit = { tag = WES original_tag = WES has_government = neutrality has_country_leader_ideology = centrism has_character = WES_elouali_mustapha_sayed has_country_leader = { name = "El-Ouali Mustapha Sayed" ruling_only = yes } NOT = { has_country_leader = { name = "El-Ouali Mustapha Sayed CBX_NO_MATCH" ruling_only = yes } }  any_character = { is_character = WES_elouali_mustapha_sayed owner = { tag = WES } has_ideology = centrism has_ideology_group = neutrality is_country_leader = yes } NOT = { any_character = { has_ideology_group = neutrality NOT = { is_character = WES_elouali_mustapha_sayed } } } }
+set_country_leader_description = { desc = "CBIO_HOI120_el_ouali_desc" }
+
+}
+}
+PAK = {
+if = { limit = { tag = PAK original_tag = PAK has_character = PAK_muhammad_ziaulhaq }
+set_temp_variable = { cbx76_n0 = 0 }
+every_army_leader = {
+if = { limit = { is_character = PAK_muhammad_ziaulhaq owner = { tag = PAK } is_unit_leader = yes is_army_leader = yes }
+add_to_temp_variable = { cbx76_n0 = 1 }
+}
+}
+if = { limit = { check_variable = { cbx76_n0 = 1 } }
+every_army_leader = {
+if = { limit = { is_character = PAK_muhammad_ziaulhaq owner = { tag = PAK } is_unit_leader = yes is_army_leader = yes }
+set_leader_description = "CBIO_HOI120_zia_desc"
+}
+}
+
+}
+
+}
+}
+PAK = {
+if = { limit = { tag = PAK original_tag = PAK has_character = PAK_iftikhar_khan_janjua }
+set_temp_variable = { cbx76_n1 = 0 }
+every_army_leader = {
+if = { limit = { is_character = PAK_iftikhar_khan_janjua owner = { tag = PAK } is_unit_leader = yes is_army_leader = yes }
+add_to_temp_variable = { cbx76_n1 = 1 }
+}
+}
+if = { limit = { check_variable = { cbx76_n1 = 1 } }
+every_army_leader = {
+if = { limit = { is_character = PAK_iftikhar_khan_janjua owner = { tag = PAK } is_unit_leader = yes is_army_leader = yes }
+set_leader_description = "CBIO_HOI120_janjua_desc"
+}
+}
+
+}
+
+}
+}
+
+@end_repeat
+ABK = {
+if = { limit = { tag = ABK original_tag = ABK }
+@ruling ABK ABK_kirilli_bechvaya CBIO_ABK_kirilli_bechvaya_desc communism stalinism
+}
+}
+AFA = {
+if = { limit = { tag = AFA original_tag = AFA }
+@ruling AFA AFA_sultan_mohamed_yayyo_of_aussa CBIO_AFA_sultan_mohamed_yayyo_of_aussa_desc neutrality despotism
+@army AFA AFA_sultan_mohamed_yayyo_of_aussa CBIO_AFA_sultan_mohamed_yayyo_of_aussa_desc
+}
+}
+AFG = {
+if = { limit = { tag = AFG original_tag = AFG }
+if = { limit = { NOT = { has_dlc = "Graveyard of Empires" } exists = yes has_government = neutrality has_country_leader_ideology = despotism has_character = AFG_mohammed_zahir_shah
+ has_country_leader = { character = AFG_mohammed_zahir_shah ruling_only = yes }
+ AFG_mohammed_zahir_shah = { is_character = AFG_mohammed_zahir_shah owner = { tag = AFG original_tag = AFG } has_ideology = despotism is_country_leader = yes } }
+ set_country_leader_description = { desc = "CBIO_AFG_mohammed_zahir_shah_desc" }
+}
+@ruling AFG AFG_nisar_muhammad_yousafzai CBIO_AFG_nisar_muhammad_yousafzai_desc communism stalinism
+@ruling AFG AFG_amunullah_khan CBIO_AFG_amunullah_khan_desc fascism fascism_ideology
+@ruling AFG AFG_mohammad_hashim_khan AFG_mohammad_hashim_khan_desc neutrality oligarchism
+@army AFG AFG_abdur_rahim_khan CBIO_AFG_abdur_rahim_khan_desc
+@army AFG AFG_faqir_of_ipi CBIO_AFG_faqir_of_ipi_desc
+@army AFG AFG_mahmud_tarzi CBIO_AFG_mahmud_tarzi_desc
+@army AFG AFG_mazrak_zadran CBIO_AFG_mazrak_zadran_desc
+@army AFG AFG_mohammed_daoud_khan CBIO_AFG_mohammed_daoud_khan_desc
+@army AFG AFG_sardar_shah_wali_khan CBIO_AFG_sardar_shah_wali_khan_desc
+@army AFG GER_oskar_von_nidermayer CBIO_GER_oskar_von_nidermayer_desc
+}
+}
+ALB = {
+if = { limit = { tag = ALB original_tag = ALB }
+@both ALB ALB_enver_hoxha CBIO_ALB_enver_hoxha_desc communism stalinism
+@both ALB ALB_tefik_mborja CBIO_ALB_tefik_mborja_desc fascism fascism_ideology
+@ruling ALB ALB_king_zog CBIO_ALB_king_zog_desc neutrality despotism
+@ruling ALB ALB_wilhelm_of_wied CBIO_ALB_wilhelm_of_wied_desc neutrality despotism
+@army ALB ALB_xhemal_aranitasi CBIO_ALB_xhemal_aranitasi_desc
+}
+}
+ALT = {
+if = { limit = { tag = ALT original_tag = ALT }
+@ruling ALT ALT_grigory_gurkin CBIO_ALT_grigory_gurkin_desc neutrality moderatism
+@ruling ALT ALT_samuil_yufit CBIO_ALT_samuil_yufit_desc communism stalinism
+}
+}
+AOI = {
+if = { limit = { tag = AOI original_tag = AOI }
+@ruling AOI AOI_prince_amedeo CBIO_AOI_prince_amedeo_desc fascism fascism_ideology
+@ruling AOI AOI_prince_amedeo CBIO_AOI_prince_amedeo_desc neutrality despotism
+@army AOI AOI_guglielmo_nasi CBIO_AOI_guglielmo_nasi_desc
+@army AOI AOI_prince_amedeo CBIO_AOI_prince_amedeo_desc
+@army AOI AOI_ruggero_santini CBIO_AOI_ruggero_santini_desc
+@navy AOI AOI_vincenzo_de_feo CBIO_AOI_vincenzo_de_feo_desc
+}
+}
+ARG = {
+if = { limit = { tag = ARG original_tag = ARG }
+@ruling ARG ARG_antonio_soto CBIO_ARG_antonio_soto_desc communism anarchist_communism
+@ruling ARG ARG_fanny_edelman CBIO_ARG_fanny_edelman_desc communism marxism
+@ruling ARG ARG_victorio_codovilla CBIO_ARG_victorio_codovilla_desc communism marxism
+@ruling ARG ARG_rodolfo_ghioldi CBIO_ARG_rodolfo_ghioldi_desc communism stalinism
+@ruling ARG ARG_enrique_mosca CBIO_ARG_enrique_mosca_desc democratic socialism
+@ruling ARG ARG_marcelo_t_de_alvear CBIO_ARG_marcelo_t_de_alvear_desc democratic socialism
+@both ARG ARG_nimio_de_anquin CBIO_ARG_nimio_de_anquin_desc fascism fascism_ideology
+@ruling ARG ARG_edelmiro_julian_farrell CBIO_ARG_edelmiro_julian_farrell_desc neutrality despotism
+@ruling ARG ARG_pedro_pablo_ramirez CBIO_ARG_pedro_pablo_ramirez_desc neutrality despotism
+@ruling ARG ARG_agustin_pedro_justo CBIO_ARG_agustin_pedro_justo_desc neutrality moderatism
+@ruling ARG ARG_ramon_castillo CBIO_ARG_ramon_castillo_desc neutrality moderatism
+@ruling ARG ARG_roberto_maria_ortiz CBIO_ARG_roberto_maria_ortiz_desc neutrality moderatism
+@army ARG ARG_agustin_pedro_justo CBIO_ARG_agustin_pedro_justo_desc
+@army ARG ARG_alberto_gilbert CBIO_ARG_alberto_gilbert_desc
+@army ARG ARG_antonio_soto CBIO_ARG_antonio_soto_desc
+@army ARG ARG_arturo_rawson CBIO_ARG_arturo_rawson_desc
+@army ARG ARG_carlos_marquez CBIO_ARG_carlos_marquez_desc
+@army ARG ARG_diego_mason CBIO_ARG_diego_mason_desc
+@army ARG ARG_edelmiro_julian_farrell CBIO_ARG_edelmiro_julian_farrell_desc
+@army ARG ARG_eduardo_avalos CBIO_ARG_eduardo_avalos_desc
+@army ARG ARG_fanny_edelman CBIO_ARG_fanny_edelman_desc
+@army ARG ARG_juan_peron CBIO_ARG_juan_peron_desc
+@army ARG ARG_juan_pistarini CBIO_ARG_juan_pistarini_desc
+@army ARG ARG_juan_tonazzi CBIO_ARG_juan_tonazzi_desc
+@army ARG ARG_pedro_pablo_ramirez CBIO_ARG_pedro_pablo_ramirez_desc
+@army ARG ARG_rodolfo_ghioldi CBIO_ARG_rodolfo_ghioldi_desc
+@navy ARG ARG_alberto_teisaire CBIO_ARG_alberto_teisaire_desc
+@navy ARG ARG_benito_sueyro CBIO_ARG_benito_sueyro_desc
+@navy ARG ARG_eleazar_videla CBIO_ARG_eleazar_videla_desc
+@navy ARG ARG_leon_scasso CBIO_ARG_leon_scasso_desc
+}
+}
+AST = {
+if = { limit = { tag = AST original_tag = AST }
+@both AST AST_jack_miles CBIO_AST_jack_miles_desc communism stalinism
+@ruling AST AST_joseph_lyons CBIO_AST_joseph_lyons_desc democratic socialism
+@ruling AST AST_robert_menzies CBIO_AST_robert_menzies_desc democratic socialism
+@both AST AST_eric_campbell CBIO_AST_eric_campbell_desc fascism fascism_ideology
+@both AST AST_alexander_hore_ruthven CBIO_AST_alexander_hore_ruthven_desc neutrality centrism
+@army AST AST_alan_vasey CBIO_AST_alan_vasey_desc
+@army AST AST_arthur_allen CBIO_AST_arthur_allen_desc
+@army AST AST_edmund_herring CBIO_AST_edmund_herring_desc
+@army AST AST_edward_milford CBIO_AST_edward_milford_desc
+@army AST AST_frank_berryman CBIO_AST_frank_berryman_desc
+@army AST AST_george_wootten CBIO_AST_george_wootten_desc
+@army AST AST_gordon_bennett CBIO_AST_gordon_bennett_desc
+@army AST AST_gwynydd_meredith CBIO_AST_gwynydd_meredith_desc
+@army AST AST_herbert_lloyd CBIO_AST_herbert_lloyd_desc
+@army AST AST_horace_robertson CBIO_AST_horace_robertson_desc
+@army AST AST_ivan_dougherty CBIO_AST_ivan_dougherty_desc
+@army AST AST_iven_mackay CBIO_AST_iven_mackay_desc
+@army AST AST_john_northcott CBIO_AST_john_northcott_desc
+@army AST AST_kenneth_eather CBIO_AST_kenneth_eather_desc
+@army AST AST_leslie_morshead CBIO_AST_leslie_morshead_desc
+@army AST AST_reginald_saunders CBIO_AST_reginald_saunders_desc
+@army AST AST_stanley_savige CBIO_AST_stanley_savige_desc
+@army AST AST_thomas_blamey CBIO_AST_thomas_blamey_desc
+@navy AST AST_eric_feldt CBIO_AST_eric_feldt_desc
+@navy AST AST_harold_farncomb CBIO_AST_harold_farncomb_desc
+@navy AST AST_james_mcmanus CBIO_AST_james_mcmanus_desc
+@navy AST AST_john_collins CBIO_AST_john_collins_desc
+@navy AST AST_joseph_burnett CBIO_AST_joseph_burnett_desc
+}
+}
+ASY = {
+if = { limit = { tag = ASY original_tag = ASY }
+@ruling ASY ASY_benjamin_arsanis CBIO_ASY_benjamin_arsanis_desc communism marxism
+@ruling ASY ASY_shimun_eshai CBIO_ASY_shimun_eshai_desc neutrality despotism
+}
+}
+ATJ = {
+if = { limit = { tag = ATJ original_tag = ATJ }
+@ruling ATJ INS_alauddin_syah CBIO_INS_alauddin_syah_desc neutrality despotism
+}
+}
+AUS = {
+if = { limit = { tag = AUS original_tag = AUS }
+@ruling AUS AUS_johann_koplenig CBIO_AUS_johann_koplenig_desc communism leninism
+@ruling AUS AUS_alfred_klahr CBIO_AUS_alfred_klahr_desc communism marxism
+@ruling AUS AUS_vinzenz_schumy CBIO_AUS_vinzenz_schumy_desc democratic conservatism
+@ruling AUS AUS_karl_renner CBIO_AUS_karl_renner_desc democratic socialism
+@ruling AUS AUS_arthur_seyss-inquart CBIO_AUS_arthur_seyss_inquart_desc fascism nazism
+@ruling AUS AUS_edmund_glaise_horstenau CBIO_AUS_edmund_glaise_horstenau_desc fascism nazism
+@ruling AUS AUS_ernst_rudiger_starhemberg CBIO_AUS_ernst_rudiger_starhemberg_desc neutrality despotism
+@ruling AUS AUS_kurt_schuschnigg CBIO_AUS_kurt_schuschnigg_desc neutrality despotism
+@ruling AUS AUS_wilhelm_miklas CBIO_AUS_wilhelm_miklas_desc neutrality moderatism
+@army AUS AUS_alfred_jansa CBIO_AUS_alfred_jansa_desc
+@army AUS AUS_alfred_ritter_von_hubicki CBIO_AUS_alfred_ritter_von_hubicki_desc
+@army AUS AUS_anton_kienbauer CBIO_AUS_anton_kienbauer_desc
+@army AUS AUS_curt_von_jesser CBIO_AUS_curt_von_jesser_desc
+@army AUS AUS_eduard_barger CBIO_AUS_eduard_barger_desc
+@army AUS AUS_emil_liebitzky CBIO_AUS_emil_liebitzky_desc
+@army AUS AUS_ernst_hammer CBIO_AUS_ernst_hammer_desc
+@army AUS AUS_ernst_rudiger_starhemberg CBIO_AUS_ernst_rudiger_starhemberg_desc
+@army AUS AUS_eugen_beyer CBIO_AUS_eugen_beyer_desc
+@army AUS AUS_franz_bohme CBIO_AUS_franz_bohme_desc
+@army AUS AUS_friedrich_materna CBIO_AUS_friedrich_materna_desc
+@army AUS AUS_johann_jacob_reverta CBIO_AUS_johann_jacob_reverta_desc
+@army AUS AUS_julius_deutsch CBIO_AUS_julius_deutsch_desc
+@army AUS AUS_karl_eglseer CBIO_AUS_karl_eglseer_desc
+@army AUS AUS_lothar_rendulic CBIO_AUS_lothar_rendulic_desc
+@army AUS AUS_ludwig_von_eimannsberger CBIO_AUS_ludwig_von_eimannsberger_desc
+@army AUS AUS_mauritz_von_wiktorin CBIO_AUS_mauritz_von_wiktorin_desc
+@army AUS AUS_richard_steidle CBIO_AUS_richard_steidle_desc
+@army AUS AUS_theodor_korner CBIO_AUS_theodor_korner_desc
+@army AUS AUS_valentin_feuerstein CBIO_AUS_valentin_feuerstein_desc
+@army AUS AUS_wilhelm_gebauer CBIO_AUS_wilhelm_gebauer_desc
+@navy AUS AUS_carl_heinz_birnbacher CBIO_AUS_carl_heinz_birnbacher_desc
+@navy AUS AUS_johannes_of_liechtenstein CBIO_AUS_johannes_of_liechtenstein_desc
+}
+}
+BAN = {
+if = { limit = { tag = BAN original_tag = BAN }
+@army BAN RAJ_huseyn_shaheed_suhrawardy CBIO_RAJ_huseyn_shaheed_suhrawardy_desc
+@ruling BAN BAN_a_k_fazlul_huq CBIO_BAN_a_k_fazlul_huq_desc democratic socialism
+@ruling BAN RAJ_huseyn_shaheed_suhrawardy CBIO_RAJ_huseyn_shaheed_suhrawardy_desc neutrality despotism
+}
+}
+BAR = {
+if = { limit = { tag = BAR original_tag = BAR }
+@ruling BAR BAR_yeta_iii CBIO_BAR_yeta_iii_desc neutrality despotism
+}
+}
+BAY = {
+if = { limit = { tag = BAY original_tag = BAY }
+@army BAY BAY_rupprecht_of_bavaria CBIO_BAY_rupprecht_of_bavaria_desc
+@ruling BAY BAY_rupprecht_of_bavaria CBIO_BAY_rupprecht_of_bavaria_desc neutrality despotism
+}
+}
+BEL = {
+if = { limit = { tag = BEL original_tag = BEL }
+@both BEL BEL_emile_vanderveld CBIO_BEL_emile_vanderveld_desc communism marxism
+@ruling BEL BEL_hubert_pierlot CBIO_BEL_hubert_pierlot_desc democratic conservatism
+@ruling BEL BEL_paul_van_zeeland CBIO_BEL_paul_van_zeeland_desc democratic conservatism
+@both BEL BEL_leon_degrelle CBIO_BEL_leon_degrelle_desc fascism rexism
+@both BEL BEL_king_leopold_iii CBIO_BEL_king_leopold_iii_desc neutrality despotism
+@army BEL BEL_eddy_blondeel CBIO_BEL_eddy_blondeel_desc
+@army BEL BEL_fernand_verstraete CBIO_BEL_fernand_verstraete_desc
+@army BEL BEL_jean_baptise_piron CBIO_BEL_jean_baptise_piron_desc
+@army BEL BEL_jules_pire CBIO_BEL_jules_pire_desc
+@army BEL BEL_king_leopold_iii CBIO_BEL_king_leopold_iii_desc
+@army BEL BEL_lambert_chardome CBIO_BEL_lambert_chardome_desc
+@army BEL BEL_lucien_lippert CBIO_BEL_lucien_lippert_desc
+@army BEL BEL_maurice_keyaerts CBIO_BEL_maurice_keyaerts_desc
+@army BEL BEL_oscar_michiels CBIO_BEL_oscar_michiels_desc
+@army BEL BEL_raoul_daufresne_de_la_chevalerie CBIO_BEL_raoul_daufresne_de_la_chevalerie_desc
+@army BEL BEL_raoul_van_overstraeten CBIO_BEL_raoul_van_overstraeten_desc
+@army BEL BEL_victor_descamps CBIO_BEL_victor_descamps_desc
+@army BEL BEL_victor_van_strydonck_de_burkel CBIO_BEL_victor_van_strydonck_de_burkel_desc
+@army BEL BEL_yvan_gerard CBIO_BEL_yvan_gerard_desc
+@navy BEL BEL_georges_timmermans CBIO_BEL_georges_timmermans_desc
+}
+}
+BHU = {
+if = { limit = { tag = BHU original_tag = BHU }
+@both BHU BHU_gendun_rinpoche CBIO_BHU_gendun_rinpoche_desc communism leninism
+@both BHU BHU_andruk_tashi CBIO_BHU_andruk_tashi_desc fascism rexism
+@ruling BHU BHU_jigme_wangchuck BHU_jigme_wangchuck_desc neutrality despotism
+}
+}
+BIA = {
+if = { limit = { tag = BIA original_tag = BIA }
+@ruling BIA BIA_akenzua_ii CBIO_BIA_akenzua_ii_desc neutrality despotism
+}
+}
+BLI = {
+if = { limit = { tag = BLI original_tag = BLI }
+@ruling BLI INS_dewa_geg CBIO_INS_dewa_geg_desc neutrality despotism
+}
+}
+BLR = {
+if = { limit = { tag = BLR original_tag = BLR }
+@ruling BLR BLR_adam_stankievic CBIO_BLR_adam_stankievic_desc democratic socialism
+@ruling BLR BLR_panteleimon_ponomarenko CBIO_BLR_panteleimon_ponomarenko_desc communism stalinism
+}
+}
+BOL = {
+if = { limit = { tag = BOL original_tag = BOL }
+@both BOL BOL_Gustavo_Adolfo_Navarro CBIO_BOL_Gustavo_Adolfo_Navarro_desc communism marxism
+@ruling BOL BOL_jose_luis_tejada_sorzano CBIO_BOL_jose_luis_tejada_sorzano_desc democratic liberalism
+@both BOL BOL_oscar_unzaga_de_la_vega CBIO_BOL_oscar_unzaga_de_la_vega_desc fascism falangism
+@ruling BOL BOL_david_toro_ruilova CBIO_BOL_david_toro_ruilova_desc neutrality centrism
+@ruling BOL BOL_german_busch_beccera CBIO_BOL_german_busch_beccera_desc neutrality despotism
+@army BOL BOL_Carlos_Blanco_Galindo CBIO_BOL_Carlos_Blanco_Galindo_desc
+@army BOL BOL_Carlos_Quintanilla CBIO_BOL_Carlos_Quintanilla_desc
+@army BOL BOL_Enrique_Penaranda CBIO_BOL_Enrique_Penaranda_desc
+@army BOL BOL_german_busch_beccera CBIO_BOL_german_busch_beccera_desc
+@army BOL BOL_gualberto_villarroel_lopez CBIO_BOL_gualberto_villarroel_lopez_desc
+}
+}
+BRA = {
+if = { limit = { tag = BRA original_tag = BRA }
+@both BRA BRA_domingos_bras CBIO_BRA_domingos_bras_desc communism stalinism
+@ruling BRA BRA_armando_de_sales_oliveira CBIO_BRA_armando_de_sales_oliveira_desc democratic liberalism
+@ruling BRA BRA_getulio_vargas CBIO_BRA_getulio_vargas_desc democratic populism
+@ruling BRA BRA_arlindo_veiga_dos_santos CBIO_BRA_arlindo_veiga_dos_santos_desc neutrality despotism
+@ruling BRA BRA_getulio_vargas CBIO_BRA_getulio_vargas_desc neutrality despotism
+@army BRA BRA_alvaro_de_castro CBIO_BRA_alvaro_de_castro_desc
+@army BRA BRA_augusto_fragoso CBIO_BRA_augusto_fragoso_desc
+@army BRA BRA_candido_mariano CBIO_BRA_candido_mariano_desc
+@army BRA BRA_cristovao_de_castro CBIO_BRA_cristovao_de_castro_desc
+@army BRA BRA_eduardo_guedes CBIO_BRA_eduardo_guedes_desc
+@army BRA BRA_euclides_zenobio_da_costa CBIO_BRA_euclides_zenobio_da_costa_desc
+@army BRA BRA_eurico_gaspar_dutra CBIO_BRA_eurico_gaspar_dutra_desc
+@army BRA BRA_floriano_de_lima_brayner CBIO_BRA_floriano_de_lima_brayner_desc
+@army BRA BRA_gois_monterio CBIO_BRA_gois_monterio_desc
+@army BRA BRA_henrique_teixeira_lott CBIO_BRA_henrique_teixeira_lott_desc
+@army BRA BRA_jose_pessoa_cavalcanti_de_albuquerque CBIO_BRA_jose_pessoa_cavalcanti_de_albuquerque_desc
+@army BRA BRA_lampiao CBIO_BRA_lampiao_desc
+@army BRA BRA_mascarenhas_de_morais CBIO_BRA_mascarenhas_de_morais_desc
+@army BRA BRA_milton_de_freitas CBIO_BRA_milton_de_freitas_desc
+@army BRA BRA_olga_benario_prestes CBIO_BRA_olga_benario_prestes_desc
+@army BRA BRA_olympio_falconiere_da_cunha CBIO_BRA_olympio_falconiere_da_cunha_desc
+@army BRA BRA_pereira_de_oliveira CBIO_BRA_pereira_de_oliveira_desc
+@navy BRA BRA_alvaro_alberto_da_motta_e_silva CBIO_BRA_alvaro_alberto_da_motta_e_silva_desc
+@navy BRA BRA_augusto_rademaker CBIO_BRA_augusto_rademaker_desc
+@navy BRA BRA_henrique_aristides_guilhem CBIO_BRA_henrique_aristides_guilhem_desc
+@navy BRA BRA_protogenes_guimaraes CBIO_BRA_protogenes_guimaraes_desc
+@navy BRA BRA_renato_de_almeida_guillobel CBIO_BRA_renato_de_almeida_guillobel_desc
+@navy BRA BRA_silvio_de_noronha CBIO_BRA_silvio_de_noronha_desc
+}
+}
+BRD = {
+if = { limit = { tag = BRD original_tag = BRD }
+@army BRD BRD_mwambutsa_iv CBIO_BRD_mwambutsa_iv_desc
+@ruling BRD BRD_mwambutsa_iv CBIO_BRD_mwambutsa_iv_desc neutrality despotism
+}
+}
+BRM = {
+if = { limit = { tag = BRM original_tag = BRM }
+@both BRM BRM_ne_win CBIO_BRM_ne_win_desc communism stalinism
+@ruling BRM BRM_archibald_cochrane BRM_archibald_cochrane_desc democratic conservatism
+@ruling BRM BRM_u_nu CBIO_BRM_u_nu_desc democratic liberalism
+@both BRM BRM_ba_maw CBIO_BRM_ba_maw_desc fascism fascism_ideology
+@both BRM BRM_myat_phaya_lat CBIO_BRM_myat_phaya_lat_desc neutrality despotism
+}
+}
+BSK = {
+if = { limit = { tag = BSK original_tag = BSK }
+@ruling BSK BSK_yakov_bykin CBIO_BSK_yakov_bykin_desc communism leninism
+}
+}
+BUK = {
+if = { limit = { tag = BUK original_tag = BUK }
+@ruling BUK BUK_mohammed_alim_khan CBIO_BUK_mohammed_alim_khan_desc neutrality despotism
+@ruling BUK BUK_polat_usmon CBIO_BUK_polat_usmon_desc communism leninism
+}
+}
+BUL = {
+if = { limit = { tag = BUL original_tag = BUL }
+@both BUL BUL_georgi_dimitrov CBIO_BUL_georgi_dimitrov_desc communism stalinism
+@both BUL BUL_nikola_mushanov CBIO_BUL_nikola_mushanov_desc democratic liberalism
+@both BUL BUL_hristo_lukov CBIO_BUL_hristo_lukov_desc fascism fascism_ideology
+@ruling BUL BUL_bogdan_filov CBIO_BUL_bogdan_filov_desc neutrality centrism
+@ruling BUL BUL_boris_iii CBIO_BUL_boris_iii_desc neutrality despotism
+@ruling BUL BUL_georgi_ivanov_kyoseivanov CBIO_BUL_georgi_ivanov_kyoseivanov_desc neutrality moderatism
+@army BUL BUL_angel_dotsev CBIO_BUL_angel_dotsev_desc
+@army BUL BUL_asen_nikolov CBIO_BUL_asen_nikolov_desc
+@army BUL BUL_damian_velchev CBIO_BUL_damian_velchev_desc
+@army BUL BUL_georgi_markov CBIO_BUL_georgi_markov_desc
+@army BUL BUL_georgi_popov CBIO_BUL_georgi_popov_desc
+@army BUL BUL_ivan_markov CBIO_BUL_ivan_markov_desc
+@army BUL BUL_konstantin_lukash CBIO_BUL_konstantin_lukash_desc
+@army BUL BUL_nikola_hadzipetkov CBIO_BUL_nikola_hadzipetkov_desc
+@army BUL BUL_nikola_mihov CBIO_BUL_nikola_mihov_desc
+@army BUL BUL_nikola_stoychev CBIO_BUL_nikola_stoychev_desc
+@army BUL BUL_vasil_boydev CBIO_BUL_vasil_boydev_desc
+@navy BUL BUL_atanas_shalapatov CBIO_HOI120_shalapatov_desc
+}
+}
+BYA = {
+if = { limit = { tag = BYA original_tag = BYA }
+@ruling BYA BYA_bidia_dandaron CBIO_BYA_bidia_dandaron_desc neutrality despotism
+@ruling BYA BYA_seymon_ignatyev CBIO_BYA_seymon_ignatyev_desc communism stalinism
+}
+}
+CAM = {
+if = { limit = { tag = CAM original_tag = CAM }
+@ruling CAM CAM_son_ngoc_thanh CBIO_CAM_son_ngoc_thanh_desc democratic liberalism
+@ruling CAM CAM_tou_samouth CBIO_CAM_tou_samouth_desc communism marxism
+}
+}
+CAN = {
+if = { limit = { tag = CAN original_tag = CAN }
+@both CAN CAN_tim_buck CBIO_CAN_tim_buck_desc communism marxism
+@ruling CAN CAN_mackenzie_king CBIO_CAN_mackenzie_king_desc democratic liberalism
+@both CAN CAN_adrien_arcand CBIO_CAN_adrien_arcand_desc fascism nazism
+@both CAN CAN_j_s_woodsworth CBIO_CAN_j_s_woodsworth_desc neutrality centrism
+@army CAN CAN_bert_hoffmeister CBIO_CAN_bert_hoffmeister_desc
+@army CAN CAN_charles_foulkes CBIO_CAN_charles_foulkes_desc
+@army CAN CAN_percival_john_montague CBIO_CAN_percival_john_montague_desc
+@army CAN CAN_thomas_victor_anderson CBIO_CAN_thomas_victor_anderson_desc
+@navy CAN CAN_harry_dewolf CBIO_CAN_harry_dewolf_desc
+@navy CAN CAN_ht_bailliegrohman CBIO_CAN_ht_bailliegrohman_desc
+@navy CAN CAN_james_d_prentice CBIO_CAN_james_d_prentice_desc
+@navy CAN CAN_leonard_w_murray CBIO_CAN_leonard_w_murray_desc
+}
+}
+CAT = {
+if = { limit = { tag = CAT original_tag = CAT }
+@ruling CAT CAT_lluis_companys CBIO_CAT_lluis_companys_desc democratic liberalism
+}
+}
+CHI = {
+if = { limit = { tag = CHI original_tag = CHI }
+if = { limit = { NOT = { has_dlc = "No Compromise, No Surrender" } exists = yes has_character = CHI_gu_zhutong }
+ CHI_gu_zhutong = {
+  if = { limit = { is_character = CHI_gu_zhutong is_unit_leader = yes is_army_leader = yes owner = { tag = CHI original_tag = CHI } }
+   set_leader_description = "CHI_gu_zhutong_desc"
+  }
+ }
+}
+if = { limit = { NOT = { has_dlc = "No Compromise, No Surrender" } exists = yes has_character = CHI_zhang_xueliang }
+ CHI_zhang_xueliang = {
+  if = { limit = { is_character = CHI_zhang_xueliang is_unit_leader = yes is_army_leader = yes owner = { tag = CHI original_tag = CHI } }
+   set_leader_description = "CHI_zhang_xueliang_desc"
+  }
+ }
+}
+if = { limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+@army CHI CHI_fu_zuoyi CHI_fu_zuoyi_desc
+
+}
+@ruling CHI CHI_chen_mingshu CHI_chen_mingshu_desc communism marxism
+@ruling CHI CHI_carsun_chang CHI_carsun_chang_desc democratic socialism
+@ruling CHI CHI_dai_li CHI_dai_li_desc fascism fascism_ideology
+@ruling CHI CHI_chiang_kaishek CHI_chiang_kaishek_desc neutrality despotism
+@ruling CHI CHI_soong_mei_ling CHI_soong_mei_ling_desc neutrality despotism
+@ruling CHI CHI_wang_jingwei CHI_wang_jingwei_desc neutrality despotism
+@army CHI CHI_alexander_von_falkenhausen CHI_alexander_von_falkenhausen_desc
+@army CHI CHI_cai_tingkai CHI_cai_tingkai_desc
+@army CHI CHI_chen_cheng CHI_chen_cheng_desc
+@army CHI CHI_chen_mingshu CHI_chen_mingshu_desc
+@army CHI CHI_feng_yuxiang CHI_feng_yuxiang_desc
+@army CHI CHI_he_yingqin CHI_he_yingqin_desc
+@army CHI CHI_hsueh_yueh CHI_hsueh_yueh_desc
+@army CHI CHI_hu_zongnan CHI_hu_zongnan_desc
+@army CHI CHI_jiang_dingwen CHI_jiang_dingwen_desc
+@army CHI CHI_jiang_guangnai CHI_jiang_guangnai_desc
+@army CHI CHI_sun_li_jen CHI_sun_li_jen_desc
+@army CHI CHI_tai_anlan CHI_tai_anlan_desc
+@army CHI CHI_tu_yuming CHI_tu_yuming_desc
+@army CHI CHI_wang_yaowu CHI_wang_yaowu_desc
+@army CHI CHI_wei_lihuang CHI_wei_lihuang_desc
+@army CHI CHI_zhang_fakui CHI_zhang_fakui_desc
+@navy CHI CHI_chan_chak CHI_chan_chak_desc
+@navy CHI CHI_chen_shaokuan CHI_chen_shaokuan_desc
+@navy CHI CHI_jiang_dingwen_admiral CHI_jiang_dingwen_admiral_desc
+}
+}
+CHL = {
+if = { limit = { tag = CHL original_tag = CHL }
+@both CHL CHL_elias_lafertte_gavino CBIO_CHL_elias_lafertte_gavino_desc communism marxism
+@ruling CHL CHL_arturo_alessandri CBIO_CHL_arturo_alessandri_desc democratic liberalism
+@ruling CHL CHL_pedro_aguirre_cerda CBIO_CHL_pedro_aguirre_cerda_desc democratic socialism
+@both CHL CHL_jorge_gonzález_von_marées CBIO_CHL_jorge_gonzalez_von_marees_desc fascism nazism
+@both CHL CHL_carlos_ibanez CBIO_CHL_carlos_ibanez_desc neutrality centrism
+@army CHL CHL_alfredo_portales_mourgues CBIO_CHL_alfredo_portales_mourgues_desc
+@army CHL CHL_ariosto_herrera CBIO_CHL_ariosto_herrera_desc
+@army CHL CHL_arturo_espinoza_mujica CBIO_CHL_arturo_espinoza_mujica_desc
+@army CHL CHL_augustin_de_guevara CBIO_CHL_augustin_de_guevara_desc
+@army CHL CHL_augusto_pimochet CBIO_CHL_augusto_pimochet_desc
+@army CHL CHL_bartolome_blanche CBIO_CHL_bartolome_blanche_desc
+@army CHL CHL_carlos_fuentes_rabe CBIO_CHL_carlos_fuentes_rabe_desc
+@army CHL CHL_carlos_ibanez CBIO_CHL_carlos_ibanez_desc
+@army CHL CHL_carlos_keller_reuff CBIO_CHL_carlos_keller_reuff_desc
+@army CHL CHL_carlos_prats CBIO_CHL_carlos_prats_desc
+@army CHL CHL_e_novoa_fuentes CBIO_CHL_e_novoa_fuentes_desc
+@army CHL CHL_francisco_valderrama CBIO_CHL_francisco_valderrama_desc
+@army CHL CHL_gregorio_tascon CBIO_CHL_gregorio_tascon_desc
+@army CHL CHL_guillermo_barrios_tirado CBIO_CHL_guillermo_barrios_tirado_desc
+@army CHL CHL_humberto_valdivieso CBIO_CHL_humberto_valdivieso_desc
+@army CHL CHL_manuel_manquilef CBIO_CHL_manuel_manquilef_desc
+@army CHL CHL_manuel_pedregal CBIO_CHL_manuel_pedregal_desc
+@army CHL CHL_marmaduke_grove CBIO_CHL_marmaduke_grove_desc
+@army CHL CHL_oscar_fuentes_pantoja CBIO_CHL_oscar_fuentes_pantoja_desc
+@army CHL CHL_oscar_reeves_leiva CBIO_CHL_oscar_reeves_leiva_desc
+@army CHL CHL_pedro_calderon CBIO_CHL_pedro_calderon_desc
+@army CHL CHL_pedro_dartnell CBIO_CHL_pedro_dartnell_desc
+@army CHL CHL_peter_hansen CBIO_CHL_peter_hansen_desc
+@army CHL CHL_quintin_lame CBIO_CHL_quintin_lame_desc
+@army CHL CHL_rafael_reyes CBIO_CHL_rafael_reyes_desc
+@army CHL CHL_rene_schneider CBIO_CHL_rene_schneider_desc
+@army CHL CHL_ricardo_aguayo CBIO_CHL_ricardo_aguayo_desc
+@army CHL CHL_venancio_huenchual CBIO_CHL_venancio_huenchual_desc
+@navy CHL CHL_emilio_soto CBIO_CHL_emilio_soto_desc
+@navy CHL CHL_jorge_cobo CBIO_HOI120_videla_cobo_desc
+@navy CHL CHL_julio_allard_pinto CBIO_CHL_julio_allard_pinto_desc
+@navy CHL CHL_olegario_reyes CBIO_CHL_olegario_reyes_desc
+@navy CHL CHL_vincente_merino_bielich CBIO_CHL_vincente_merino_bielich_desc
+@army CHL CHL_escudero_oscar_otárola CBIO_CHL_escudero_oscar_otarola_desc
+@army CHL CHL_jorge_gonzález_von_marées CBIO_CHL_jorge_gonzalez_von_marees_desc
+}
+}
+CHU = {
+if = { limit = { tag = CHU original_tag = CHU }
+@ruling CHU CHU_gerasim_ivanov CBIO_CHU_gerasim_ivanov_desc communism leninism
+}
+}
+CIN = {
+if = { limit = { tag = CIN original_tag = CIN }
+@ruling CIN CIN_hasan_israilov CBIO_CIN_hasan_israilov_desc fascism fascism_ideology
+@ruling CIN CIN_yusup_tambiev CBIO_CIN_yusup_tambiev_desc communism leninism
+}
+}
+COG = {
+if = { limit = { tag = COG original_tag = COG }
+@both COG COG_cyrille_adoula CBIO_COG_cyrille_adoula_desc communism marxism
+@both COG COG_joseph_kasa_vubu CBIO_COG_joseph_kasa_vubu_desc democratic liberalism
+@ruling COG COG_pierre_ryckmans CBIO_COG_pierre_ryckmans_desc neutrality oligarchism
+@army COG COG_armand_huyghe CBIO_COG_armand_huyghe_desc
+@army COG COG_auguste_gilliaert CBIO_COG_auguste_gilliaert_desc
+@army COG COG_charles_tombeur CBIO_COG_charles_tombeur_desc
+@army COG COG_cristophe_gbenye CBIO_COG_cristophe_gbenye_desc
+@army COG COG_emile_janssens CBIO_COG_emile_janssens_desc
+@army COG COG_frederic_vandewalle CBIO_COG_frederic_vandewalle_desc
+@army COG COG_fredrik_olsen CBIO_COG_fredrik_olsen_desc
+@army COG COG_joseph_beernaert CBIO_COG_joseph_beernaert_desc
+@army COG COG_justin_kokolo CBIO_COG_justin_kokolo_desc
+@army COG COG_leopold_de_koninck CBIO_COG_leopold_de_koninck_desc
+@army COG COG_louis_bobozo CBIO_COG_louis_bobozo_desc
+@army COG COG_mbop_mabiinc_mambeky CBIO_COG_mbop_mabiinc_mambeky_desc
+@army COG COG_moe_poaty_iii CBIO_COG_moe_poaty_iii_desc
+@army COG COG_paul_ermens CBIO_COG_paul_ermens_desc
+@army COG COG_pedro_vii_alfonso CBIO_COG_pedro_vii_alfonso_desc
+@army COG RWA_yuhi_musinga CBIO_RWA_yuhi_musinga_desc
+}
+}
+COL = {
+if = { limit = { tag = COL original_tag = COL }
+@ruling COL COL_alfonso_lópez_pumarejo CBIO_COL_alfonso_lopez_pumarejo_desc democratic liberalism
+@ruling COL COL_eduardo_santos CBIO_COL_eduardo_santos_desc democratic liberalism
+@both COL COL_mariano_ospina_pérez CBIO_COL_mariano_ospina_perez_desc neutrality centrism
+@army COL COL_gustavo_rojas_pinilla CBIO_COL_gustavo_rojas_pinilla_desc
+}
+}
+COS = {
+if = { limit = { tag = COS original_tag = COS }
+@ruling COS COS_leon_cortes_castro CBIO_COS_leon_cortes_castro_desc democratic liberalism
+@ruling COS COS_ricardo_jiménez_oreamuno CBIO_COS_ricardo_jimenez_oreamuno_desc democratic liberalism
+}
+}
+CPS = {
+if = { limit = { tag = CPS original_tag = CPS }
+@ruling CPS CPS_ratsadanay CBIO_CPS_ratsadanay_desc neutrality despotism
+}
+}
+CRI = {
+if = { limit = { tag = CRI original_tag = CRI }
+@ruling CRI CRI_ilyas_tarkhan CBIO_CRI_ilyas_tarkhan_desc communism leninism
+}
+}
+CRO = {
+if = { limit = { tag = CRO original_tag = CRO }
+@army CRO CRO_ante_pavelic CBIO_CRO_ante_pavelic_desc
+@army CRO CRO_miroslav_navratil CBIO_CRO_miroslav_navratil_desc
+@army CRO CRO_slavko_kvaternik CBIO_CRO_slavko_kvaternik_desc
+@navy CRO CRO_duro_jakcin CBIO_CRO_duro_jakcin_desc
+}
+}
+CUB = {
+if = { limit = { tag = CUB original_tag = CUB }
+@ruling CUB CUB_josé_agripino_barnet CBIO_CUB_jose_agripino_barnet_desc democratic liberalism
+@ruling CUB CUB_federico_laredo_bru CBIO_CUB_federico_laredo_bru_desc democratic socialism
+}
+}
+CZE = {
+if = { limit = { tag = CZE original_tag = CZE }
+@ruling CZE CZE_bohumir_smeral CBIO_CZE_bohumir_smeral_desc communism leninism
+@ruling CZE CZE_klement_gottwald CBIO_CZE_klement_gottwald_desc communism stalinism
+@ruling CZE CZE_antonin_hampl CBIO_CZE_antonin_hampl_desc democratic conservatism
+@ruling CZE CZE_edvard_benesh CBIO_CZE_edvard_benesh_desc democratic conservatism
+@ruling CZE CZE_milan_hodza CBIO_CZE_milan_hodza_desc democratic conservatism
+@ruling CZE CZE_radola_gajda CBIO_CZE_radola_gajda_desc fascism fascism_ideology
+@ruling CZE CZE_jaroslav_krejchi CBIO_CZE_jaroslav_krejchi_desc fascism nazism
+@ruling CZE CZE_albrecht_franz CBIO_CZE_albrecht_franz_desc neutrality despotism
+@ruling CZE CZE_karel_schwarzenberg CBIO_CZE_karel_schwarzenberg_desc neutrality despotism
+@ruling CZE CZE_andrej_hlinka CBIO_CZE_andrej_hlinka_desc neutrality oligarchism
+@ruling CZE CZE_emil_hacha CBIO_CZE_emil_hacha_desc neutrality oligarchism
+@army CZE CZE_alois_elias CBIO_CZE_alois_elias_desc
+@army CZE CZE_antonin_hasal CBIO_CZE_antonin_hasal_desc
+@army CZE CZE_bedrich_homola CBIO_CZE_bedrich_homola_desc
+@army CZE CZE_emanuel_moravec CBIO_CZE_emanuel_moravec_desc
+@army CZE CZE_emil_linhart CBIO_CZE_emil_linhart_desc
+@army CZE CZE_frantisek_hrabcik CBIO_CZE_frantisek_hrabcik_desc
+@army CZE CZE_jan_syrovy CBIO_CZE_jan_syrovy_desc
+@army CZE CZE_josef_shnejdarek CBIO_SLO_jozef_snejdarek_desc
+@army CZE CZE_josef_vana CBIO_CZE_josef_vana_desc
+@army CZE CZE_josef_votruba CBIO_CZE_josef_votruba_desc
+@army CZE CZE_karel_husarek CBIO_CZE_karel_husarek_desc
+@army CZE CZE_karel_pavala_army CBIO_CZE_karel_pavala_desc
+@army CZE CZE_lev_prchala CBIO_CZE_lev_prchala_desc
+@army CZE CZE_melichar_frantisek CBIO_CZE_melichar_frantisek_desc
+@army CZE CZE_richard_tesarzhik CBIO_CZE_richard_tesarzhik_desc
+@army CZE CZE_rudolf_viest CBIO_CZE_rudolf_viest_desc
+@army CZE CZE_sergej_vojcechovsky CBIO_CZE_sergej_vojcechovsky_desc
+@army CZE CZE_stefan_jurech CBIO_SLO_stefan_jurech_desc
+@army CZE CZE_vojtech_tuka CZE_vojtech_tuka_desc
+@army CZE CZE_vojtyech_luzha CBIO_CZE_vojtyech_luzha_desc
+@navy CZE CZE_karel_pavala CBIO_CZE_karel_pavala_desc
+@navy CZE CZE_zdenko_hudecek CBIO_CZE_zdenko_hudecek_desc
+}
+}
+DAG = {
+if = { limit = { tag = DAG original_tag = DAG }
+@ruling DAG DAG_adil_girey_takhtarov CBIO_DAG_adil_girey_takhtarov_desc communism stalinism
+@ruling DAG DAG_khair_hajji_uzunsky CBIO_DAG_khair_hajji_uzunsky_desc neutrality despotism
+}
+}
+DEN = {
+if = { limit = { tag = DEN original_tag = DEN }
+@both DEN DEN_aksel_larsen CBIO_DEN_aksel_larsen_desc communism leninism
+@ruling DEN DEN_thorvald_stauning CBIO_DEN_thorvald_stauning_desc democratic socialism
+@ruling DEN DEN_cay_lembcke CBIO_DEN_cay_lembcke_desc fascism fascism_ideology
+@ruling DEN DEN_frits_clausen CBIO_DEN_frits_clausen_desc fascism nazism
+@ruling DEN DEN_freedom_council CBIO_DEN_freedom_council_desc neutrality centrism
+@ruling DEN DEN_christian_x CBIO_DEN_christian_x_desc neutrality despotism
+@ruling DEN DEN_knud_bach CBIO_DEN_knud_bach_desc neutrality oligarchism
+@ruling DEN DEN_knud_bach_2 CBIO_DEN_knud_bach_2_desc neutrality oligarchism
+@ruling DEN DEN_knud_bach_3 CBIO_DEN_knud_bach_3_desc neutrality oligarchism
+@army DEN DEN_carl_jacobsen CBIO_DEN_carl_jacobsen_desc
+@army DEN DEN_charles_henry_rye CBIO_DEN_charles_henry_rye_desc
+@army DEN DEN_christian_frederik_von_schalburg CBIO_DEN_christian_frederik_von_schalburg_desc
+@army DEN DEN_christian_peder_kryssing CBIO_DEN_christian_peder_kryssing_desc
+@army DEN DEN_ebbe_gortz CBIO_DEN_ebbe_gortz_desc
+@army DEN DEN_erik_leschly CBIO_DEN_erik_leschly_desc
+@army DEN DEN_erik_moller CBIO_DEN_erik_moller_desc
+@army DEN DEN_erik_with CBIO_DEN_erik_with_desc
+@army DEN DEN_frederik_christian_essemann CBIO_DEN_frederik_christian_essemann_desc
+@army DEN DEN_paul_ramm CBIO_DEN_paul_ramm_desc
+@army DEN DEN_william_wain_prior CBIO_DEN_william_wain_prior_desc
+@navy DEN DEN_aage_vedel CBIO_DEN_aage_vedel_desc
+@navy DEN DEN_carl_hammerich CBIO_DEN_carl_hammerich_desc
+@navy DEN DEN_christian_evers CBIO_DEN_christian_evers_desc
+@navy DEN DEN_emmanuel_briand_de_crevecoeur CBIO_DEN_emmanuel_briand_de_crevecoeur_desc
+@navy DEN DEN_hjalmar_rechnitzer CBIO_DEN_hjalmar_rechnitzer_desc
+@navy DEN DEN_paul_ipsen CBIO_DEN_paul_ipsen_desc
+}
+}
+DOM = {
+if = { limit = { tag = DOM original_tag = DOM }
+@ruling DOM DOM_jacinto_peynado CBIO_DOM_jacinto_peynado_desc fascism fascism_ideology
+@ruling DOM DOM_rafael_trujillo CBIO_DOM_rafael_trujillo_desc fascism fascism_ideology
+}
+}
+DON = {
+if = { limit = { tag = DON original_tag = DON }
+@army DON DON_vladimir_sidorin CBIO_DON_vladimir_sidorin_desc
+@ruling DON DON_vladimir_sidorin CBIO_DON_vladimir_sidorin_desc neutrality despotism
+}
+}
+ECU = {
+if = { limit = { tag = ECU original_tag = ECU }
+@ruling ECU ECU_aurelio_mosquera CBIO_ECU_aurelio_mosquera_desc democratic liberalism
+@ruling ECU ECU_federico_páez CBIO_ECU_federico_paez_chiriboaga_desc democratic socialism
+}
+}
+ELS = {
+if = { limit = { tag = ELS original_tag = ELS }
+@both ELS ELS_benito_ubico CBIO_ELS_benito_ubico_desc communism anarchist_communism
+@both ELS ELS_victoriano_ubico CBIO_ELS_victoriano_ubico_desc democratic conservatism
+@ruling ELS ELS_maximiliano_hernández_martínez CBIO_ELS_maximiliano_hernandez_martinez_desc fascism fascism_ideology
+}
+}
+ENG = {
+if = { limit = { tag = ENG original_tag = ENG }
+@both ENG ENG_harry_pollitt CBIO_ENG_harry_pollitt_desc communism leninism
+@ruling ENG ENG_winston_churchill CBIO_ENG_winston_churchill_desc democratic conservatism
+@ruling ENG ENG_neville_chamberlain CBIO_ENG_neville_chamberlain_desc democratic liberalism
+@ruling ENG ENG_stanley_baldwin CBIO_ENG_stanley_baldwin_desc democratic liberalism
+@both ENG ENG_oswald_mosley CBIO_ENG_oswald_mosley_desc fascism fascism_ideology
+@army ENG ENG_alan_brooke CBIO_ENG_alan_brooke_desc
+@army ENG ENG_alan_cunningham CBIO_ENG_alan_cunningham_desc
+@army ENG ENG_archibald_wavell CBIO_ENG_archibald_wavell_desc
+@army ENG ENG_arthur_percival CBIO_ENG_arthur_percival_desc
+@army ENG ENG_bernard_montgomery CBIO_ENG_bernard_montgomery_desc
+@army ENG ENG_brian_horrocks CBIO_ENG_brian_horrocks_desc
+@army ENG ENG_claude_auchinleck CBIO_ENG_claude_auchinleck_desc
+@army ENG ENG_george_giffard CBIO_ENG_george_giffard_desc
+@army ENG ENG_harold_alexander CBIO_ENG_harold_alexander_desc
+@army ENG ENG_henry_pownall CBIO_ENG_henry_pownall_desc
+@army ENG ENG_henry_wilson CBIO_ENG_henry_wilson_desc
+@army ENG ENG_jack_churchill CBIO_ENG_jack_churchill_desc
+@army ENG ENG_jackie_smyth CBIO_ENG_jackie_smyth_desc
+@army ENG ENG_jock_campbell CBIO_ENG_jock_campbell_desc
+@army ENG ENG_john_vereker CBIO_ENG_john_vereker_desc
+@army ENG ENG_merton_beckwithsmith CBIO_ENG_merton_beckwithsmith_desc
+@army ENG ENG_miles_dempsey CBIO_ENG_miles_dempsey_desc
+@army ENG ENG_neil_ritchie CBIO_ENG_neil_ritchie_desc
+@army ENG ENG_oliver_leese CBIO_ENG_oliver_leese_desc
+@army ENG ENG_richard_oconnor CBIO_ENG_richard_oconnor_desc
+@army ENG ENG_thomas_jacomb_hutton CBIO_ENG_thomas_jacomb_hutton_desc
+@army ENG ENG_thomas_moore CBIO_ENG_thomas_moore_desc
+@army ENG ENG_william_gott CBIO_ENG_william_gott_desc
+@army ENG ENG_william_platt CBIO_ENG_william_platt_desc
+@army ENG ENG_william_slim CBIO_ENG_william_slim_desc
+@navy ENG ENG_algernon_willis CBIO_ENG_algernon_willis_desc
+@navy ENG ENG_andrew_cunningham CBIO_ENG_andrew_cunningham_desc
+@navy ENG ENG_arthur_power CBIO_ENG_arthur_power_desc
+@navy ENG ENG_bernard_rawlings CBIO_ENG_bernard_rawlings_desc
+@navy ENG ENG_bruce_fraser CBIO_ENG_bruce_fraser_desc
+@navy ENG ENG_charles_forbes CBIO_ENG_charles_forbes_desc
+@navy ENG ENG_henry_harwood CBIO_ENG_henry_harwood_desc
+@navy ENG ENG_james_fownes_somerville CBIO_ENG_james_fownes_somerville_desc
+@navy ENG ENG_john_cunningham CBIO_ENG_john_cunningham_desc
+@navy ENG ENG_john_tovey CBIO_ENG_john_tovey_desc
+}
+}
+EST = {
+if = { limit = { tag = EST original_tag = EST }
+@ruling EST EST_jaan_anvelt CBIO_EST_jaan_anvelt_desc communism marxism
+@ruling EST EST_johannes_kabin CBIO_EST_johannes_kabin_desc communism stalinism
+@both EST EST_jaan_tonisson CBIO_EST_jaan_tonisson_desc democratic conservatism
+@both EST EST_artur_sirk CBIO_EST_artur_sirk_desc fascism fascism_ideology
+@ruling EST EST_konstantin_pats CBIO_EST_konstantin_pats_desc neutrality oligarchism
+@army EST EST_aleksander_jaakson CBIO_EST_aleksander_jaakson_desc
+@army EST EST_andres_larka CBIO_EST_andres_larka_desc
+@army EST EST_herbert_brede CBIO_EST_herbert_brede_desc
+@army EST EST_johan_laidoner CBIO_EST_johan_laidoner_desc
+@army EST EST_otto_heinze CBIO_EST_otto_heinze_desc
+}
+}
+ETH = {
+if = { limit = { tag = ETH original_tag = ETH }
+@ruling ETH ETH_alemework_beyene CBIO_ETH_alemework_beyene_desc communism anarchist_communism
+@ruling ETH ETH_anarchist_council CBIO_ETH_anarchist_council_desc communism anarchist_communism
+@ruling ETH ETH_prov_mil_admin CBIO_ETH_prov_mil_admin_desc communism stalinism
+@ruling ETH ETH_ras_imru_haile_selassie CBIO_ETH_ras_imru_haile_selassie_desc democratic socialism
+@ruling ETH ETH_haile_selassie_gugsa CBIO_ETH_haile_selassie_gugsa_desc fascism fascism_ideology
+@ruling ETH ETH_haile_selassie CBIO_ETH_haile_selassie_desc neutrality despotism
+@army ETH ETH_abba_jofir CBIO_ETH_abba_jofir_desc
+@army ETH ETH_abebe_aregai CBIO_ETH_abebe_aregai_desc
+@army ETH ETH_ayalew_birru CBIO_ETH_ayalew_birru_desc
+@army ETH ETH_balcho_safo CBIO_ETH_balcho_safo_desc
+@army ETH ETH_beyene_merid CBIO_ETH_beyene_merid_desc
+@army ETH ETH_desta_damtew CBIO_ETH_desta_damtew_desc
+@army ETH ETH_haile_selassie CBIO_ETH_haile_selassie_desc
+@army ETH ETH_haile_selassie_gugsa CBIO_ETH_haile_selassie_gugsa_desc
+@army ETH ETH_hailu_tekle_haymanot CBIO_ETH_hailu_tekle_haymanot_desc
+@army ETH ETH_mulugeta_yeggazu_of_illubabor CBIO_ETH_mulugeta_yeggazu_of_illubabor_desc
+@army ETH ETH_nasibu_zeamanuel CBIO_ETH_nasibu_zeamanuel_desc
+@army ETH ETH_ras_imru_haile_selassie CBIO_ETH_ras_imru_haile_selassie_desc
+@army ETH ETH_ras_kassa CBIO_ETH_ras_kassa_desc
+@army ETH ETH_seyoum_mengesha CBIO_ETH_seyoum_mengesha_desc
+}
+}
+FIN = {
+if = { limit = { tag = FIN original_tag = FIN }
+@ruling FIN FIN_aimo_aaltonen CBIO_FIN_aimo_aaltonen_desc communism marxism
+@ruling FIN FIN_yrjo_leino CBIO_FIN_yrjo_leino_desc communism marxism
+@ruling FIN FIN_otto_wille_kuusinen CBIO_FIN_otto_wille_kuusinen_desc communism stalinism
+@both FIN FIN_vaino_tanner CBIO_FIN_vaino_tanner_desc democratic socialism
+@both FIN FIN_vilho_annala CBIO_FIN_vilho_annala_desc fascism fascism_ideology
+@ruling FIN FIN_kyosti_kallio CBIO_FIN_kyosti_kallio_desc neutrality centrism
+@ruling FIN FIN_risto_ryti CBIO_FIN_risto_ryti_desc neutrality centrism
+@ruling FIN FIN_juho_kusti_paasikivi CBIO_FIN_juho_kusti_paasikivi_desc neutrality moderatism
+@ruling FIN FIN_pehr_evind_svinhufvud CBIO_FIN_pehr_evind_svinhufvud_desc neutrality moderatism
+@ruling FIN FIN_carl_mannerheim CBIO_FIN_carl_mannerheim_desc neutrality oligarchism
+@army FIN FIN_aarne_juutilainen CBIO_FIN_aarne_juutilainen_desc
+@army FIN FIN_aarne_sihvo CBIO_FIN_aarne_sihvo_desc
+@army FIN FIN_aksel_airo CBIO_FIN_aksel_airo_desc
+@army FIN FIN_akseli_anttila CBIO_FIN_akseli_anttila_desc
+@army FIN FIN_carl_mannerheim CBIO_FIN_carl_mannerheim_desc
+@army FIN FIN_emil_vaateri CBIO_FIN_emil_vaateri_desc
+@army FIN FIN_erik_heinrichs CBIO_FIN_erik_heinrichs_desc
+@army FIN FIN_erkki_raappana CBIO_FIN_erkki_raappana_desc
+@army FIN FIN_eyolf_mattsson CBIO_FIN_eyolf_mattsson_desc
+@army FIN FIN_fanni_luukkonen CBIO_FIN_fanni_luukkonen_desc
+@army FIN FIN_hannu_hannuksela CBIO_FIN_hannu_hannuksela_desc
+@army FIN FIN_hjalmar_siilasvuo CBIO_FIN_hjalmar_siilasvuo_desc
+@army FIN FIN_juho_heiskanen CBIO_FIN_juho_heiskanen_desc
+@army FIN FIN_karl_oesch CBIO_FIN_karl_oesch_desc
+@army FIN FIN_kurt_martti_wallenius CBIO_FIN_kurt_martti_wallenius_desc
+@army FIN FIN_lauri_torni CBIO_FIN_lauri_torni_desc
+@army FIN FIN_matti_aarnio CBIO_FIN_matti_aarnio_desc
+@army FIN FIN_paavo_susitaival CBIO_FIN_paavo_susitaival_desc
+@army FIN FIN_paavo_talvela CBIO_FIN_paavo_talvela_desc
+@army FIN FIN_ruben_lagus CBIO_FIN_ruben_lagus_desc
+@army FIN FIN_taavetti_laatikainen CBIO_FIN_taavetti_laatikainen_desc
+@army FIN FIN_toivo_antikainen CBIO_FIN_toivo_antikainen_desc
+@army FIN FIN_vilho_petter_nenonen CBIO_FIN_vilho_petter_nenonen_desc
+@army FIN FIN_wiljo_einar_tuompo CBIO_FIN_wiljo_einar_tuompo_desc
+@army FIN FIN_woldemar_hagglund CBIO_FIN_woldemar_hagglund_desc
+@navy FIN FIN_ragnar_hakola CBIO_FIN_ragnar_hakola_desc
+@navy FIN FIN_svante_sundman CBIO_FIN_svante_sundman_desc
+}
+}
+FRA = {
+if = { limit = { tag = FRA original_tag = FRA }
+@ruling FRA FRA_rene_nicod CBIO_FRA_rene_nicod_desc communism marxism
+@ruling FRA FRA_maurice_thorez CBIO_FRA_maurice_thorez_desc communism stalinism
+@ruling FRA FRA_pierre_laval FRA_pierre_laval_desc democratic liberalism
+@ruling FRA FRA_edouard_daladier CBIO_FRA_edouard_daladier_desc democratic socialism
+@ruling FRA FRA_leon_blum CBIO_FRA_leon_blum_desc democratic socialism
+@both FRA FRA_marcel_bucard CBIO_FRA_marcel_bucard_desc fascism fascism_ideology
+@both FRA FRA_charles_maurras CBIO_FRA_charles_maurras_desc neutrality centrism
+@army FRA FRA_alphonse_georges CBIO_FRA_alphonse_georges_desc
+@army FRA FRA_alphonse_juin CBIO_FRA_alphonse_juin_desc
+@army FRA FRA_antoinemariebenoit_besson CBIO_FRA_antoinemariebenoit_besson_desc
+@army FRA FRA_charles_de_gaulle CBIO_FRA_charles_de_gaulle_desc
+@army FRA FRA_charles_huntziger CBIO_FRA_charles_huntziger_desc
+@army FRA FRA_gastonhenri_billotte CBIO_FRA_gastonhenri_billotte_desc
+@army FRA FRA_henri_giraud CBIO_FRA_henri_giraud_desc
+@army FRA FRA_henry_freydenberg CBIO_FRA_henry_freydenberg_desc
+@army FRA FRA_jean_de_lattre_de_tassigny CBIO_FRA_jean_de_lattre_de_tassigny_desc
+@army FRA FRA_maurice_gamelin CBIO_FRA_maurice_gamelin_desc
+@army FRA FRA_maxime_weygand CBIO_FRA_maxime_weygand_desc
+@army FRA FRA_philippe_leclerc CBIO_FRA_philippe_leclerc_desc
+@army FRA FRA_rene_olry CBIO_FRA_rene_olry_desc
+@navy FRA FRA_francois_darlan CBIO_FRA_francois_darlan_desc
+@navy FRA FRA_jean_de_laborde CBIO_FRA_jean_de_laborde_desc
+@navy FRA FRA_jeanmarie_charles_abrial CBIO_FRA_jeanmarie_charles_abrial_desc
+@navy FRA FRA_jeanpierre_esteva CBIO_FRA_jeanpierre_esteva_desc
+@navy FRA FRA_rene_emile_godfroy CBIO_FRA_rene_emile_godfroy_desc
+}
+}
+GDC = {
+if = { limit = { tag = GDC original_tag = GDC }
+@ruling GDC GXC_chen_jitang GXC_chen_jitang_desc neutrality despotism
+@army GDC GND_yu_hanmou GND_yu_hanmou_desc
+}
+}
+GEN = {
+if = { limit = { tag = GEN original_tag = GEN }
+@ruling GEN GEN_hans_frank CBIO_GEN_hans_frank_desc fascism nazism
+}
+}
+GEO = {
+if = { limit = { tag = GEO original_tag = GEO }
+@army GEO GEO_giorgi_kvinitadze CBIO_GEO_giorgi_kvinitadze_desc
+@army GEO GEO_shalva_maglakelidze CBIO_GEO_shalva_maglakelidze_desc
+@ruling GEO GEO_george_bagration CBIO_GEO_george_bagration_desc neutrality despotism
+@ruling GEO GEO_grigol_robakidze CBIO_GEO_grigol_robakidze_desc fascism fascism_ideology
+@ruling GEO GEO_kandid_charkviani CBIO_GEO_kandid_charkviani_desc communism stalinism
+@ruling GEO GEO_noe_zhordania CBIO_GEO_noe_zhordania_desc democratic liberalism
+}
+}
+GER = {
+if = { limit = { tag = GER original_tag = GER }
+@both GER GER_wilhelm_pieck CBIO_GER_wilhelm_pieck_desc communism stalinism
+@both GER GER_konrad_adenauer CBIO_GER_konrad_adenauer_desc democratic conservatism
+@ruling GER GER_adolf_hitler GER_adolf_hitler_desc fascism nazism
+@army GER GER_albert_kesselring CBIO_GER_albert_kesselring_desc
+@army GER GER_alexander_von_falkenhausen CBIO_GER_alexander_von_falkenhausen_desc
+@army GER GER_alfred_jodl CBIO_GER_alfred_jodl_desc
+@army GER GER_arno_von_lenski CBIO_GER_arno_von_lenski_desc
+@army GER GER_august_von_mackensen CBIO_GER_august_von_mackensen_desc
+@army GER GER_erich_von_manstein CBIO_GER_erich_von_manstein_desc
+@army GER GER_ernsteberhard_hell CBIO_GER_ernsteberhard_hell_desc
+@army GER GER_erwin_rommel CBIO_GER_erwin_rommel_desc
+@army GER GER_erwin_von_witzleben CBIO_GER_erwin_von_witzleben_desc
+@army GER GER_ewald_von_kleist CBIO_GER_ewald_von_kleist_desc
+@army GER GER_fedor_von_bock CBIO_GER_fedor_von_bock_desc
+@army GER GER_felix_steiner CBIO_GER_felix_steiner_desc
+@army GER GER_franz_ritter_von_epp CBIO_GER_franz_ritter_von_epp_desc
+@army GER GER_friedrich_paulus CBIO_GER_friedrich_paulus_desc
+@army GER GER_friedrich_schulz CBIO_GER_friedrich_schulz_desc
+@army GER GER_georg_von_kuchler CBIO_GER_georg_von_kuchler_desc
+@army GER GER_georghans_reinhardt CBIO_GER_georghans_reinhardt_desc
+@army GER GER_gerd_von_rundstedt CBIO_GER_gerd_von_rundstedt_desc
+@army GER GER_gotthard_heinrici CBIO_GER_gotthard_heinrici_desc
+@army GER GER_gunther_von_kluge CBIO_GER_gunther_von_kluge_desc
+@army GER GER_hans_kahle CBIO_GER_hans_kahle_desc
+@army GER GER_hans_krebs CBIO_GER_hans_krebs_desc
+@army GER GER_hans_marchwitza CBIO_GER_hans_marchwitza_desc
+@army GER GER_hasso_von_manteuffel CBIO_GER_hasso_von_manteuffel_desc
+@army GER GER_heinz_guderian CBIO_GER_heinz_guderian_desc
+@army GER GER_hermann_erhardt CBIO_GER_hermann_erhardt_desc
+@army GER GER_hermann_hoth CBIO_GER_hermann_hoth_desc
+@army GER GER_johannes_blaskowitz CBIO_GER_johannes_blaskowitz_desc
+@army GER GER_jurgen_von_blumenthal CBIO_GER_jurgen_von_blumenthal_desc
+@army GER GER_kurt_student CBIO_GER_kurt_student_desc
+@army GER GER_maximilian_von_weichs CBIO_GER_maximilian_von_weichs_desc
+@army GER GER_oswald_lutz CBIO_GER_oswald_lutz_desc
+@army GER GER_paul_hausser CBIO_GER_paul_hausser_desc
+@army GER GER_paul_von_lettow_vorbeck CBIO_GER_paul_von_lettow_vorbeck_desc
+@army GER GER_sepp_dietrich CBIO_GER_sepp_dietrich_desc
+@army GER GER_vincenz_muller CBIO_GER_vincenz_muller_desc
+@army GER GER_walter_kruger CBIO_GER_walter_kruger_desc
+@army GER GER_walter_model CBIO_GER_walter_model_desc
+@army GER GER_walther_nehring CBIO_GER_walther_nehring_desc
+@army GER GER_werner_von_blomberg CBIO_GER_werner_von_blomberg_desc
+@army GER GER_werner_von_fritsch CBIO_GER_werner_von_fritsch_desc
+@army GER GER_wilhelm_list CBIO_GER_wilhelm_list_desc
+@army GER GER_wilhelm_ritter_von_leeb CBIO_GER_wilhelm_ritter_von_leeb_desc
+@navy GER GER_alfred_saalwachter CBIO_GER_alfred_saalwachter_desc
+@navy GER GER_erich_raeder CBIO_GER_erich_raeder_desc
+@navy GER GER_gunther_lutjens CBIO_GER_gunther_lutjens_desc
+@navy GER GER_hermann_boehm CBIO_GER_hermann_boehm_desc
+@navy GER GER_karl_donitz CBIO_GER_karl_donitz_desc
+@navy GER GER_rolf_carls CBIO_GER_rolf_carls_desc
+@navy GER GER_wilhelm_marschall CBIO_GER_wilhelm_marschall_desc
+}
+}
+GHA = {
+if = { limit = { tag = GHA original_tag = GHA }
+@ruling GHA GHA_kwame_nkrumah CBIO_GHA_kwame_nkrumah_desc democratic socialism
+}
+}
+GOW = {
+if = { limit = { tag = GOW original_tag = GOW }
+@ruling GOW INS_sultan_muhibuddin CBIO_INS_sultan_muhibuddin_desc neutrality despotism
+}
+}
+GRE = {
+if = { limit = { tag = GRE original_tag = GRE }
+@both GRE GRE_nikos_zachariadis CBIO_GRE_nikos_zachariadis_desc communism stalinism
+@ruling GRE GRE_eleftherios_venizelos CBIO_GRE_eleftherios_venizelos_desc democratic liberalism
+@ruling GRE GRE_ioannis_metaxas CBIO_GRE_ioannis_metaxas_desc fascism fascism_ideology
+@ruling GRE GRE_george_mercouris CBIO_GRE_george_mercouris_desc fascism gen_nazism
+@ruling GRE GRE_georgios_kosmidis CBIO_GRE_georgios_kosmidis_desc fascism nazism
+@ruling GRE GRE_konstantinos_demertzis CBIO_GRE_konstantinos_demertzis_desc neutrality centrism
+@ruling GRE GRE_ioannis_metaxas CBIO_GRE_ioannis_metaxas_desc neutrality despotism
+@army GRE GRE_alexandros_papagos CBIO_GRE_alexandros_papagos_desc
+@army GRE GRE_charalambos_katsimitros CBIO_GRE_charalambos_katsimitros_desc
+@army GRE GRE_markos_drakos CBIO_GRE_markos_drakos_desc
+@army GRE GRE_stylianos_gonatas CBIO_GRE_stylianos_gonatas_desc
+@navy GRE GRE_alexandros_sakellariou CBIO_GRE_alexandros_sakellariou_desc
+@navy GRE GRE_dimitrios_oikonomou CBIO_GRE_dimitrios_oikonomou_desc
+@navy GRE GRE_epameinondas_kavvadias CBIO_GRE_epameinondas_kavvadias_desc
+}
+}
+GSM = {
+if = { limit = { tag = GSM original_tag = GSM }
+@ruling GSM XSM_ma_buqing XSM_ma_buqing_desc communism anti_revisionism
+@ruling GSM XSM_ma_buqing XSM_ma_buqing_desc democratic socialism
+@ruling GSM XSM_ma_buqing XSM_ma_buqing_desc fascism rexism
+@ruling GSM XSM_ma_buqing XSM_ma_buqing_desc neutrality despotism
+@army GSM XSM_ma_buqing XSM_ma_buqing_desc
+}
+}
+GUA = {
+if = { limit = { tag = GUA original_tag = GUA }
+@both GUA GUA_justo_arbenz CBIO_GUA_justo_arbenz_desc democratic conservatism
+@both GUA GUA_diego_barahona CBIO_GUA_diego_barahona_desc fascism rexism
+@ruling GUA GUA_jorge_ubico CBIO_GUA_jorge_ubico_desc neutrality despotism
+}
+}
+GXC = {
+if = { limit = { tag = GXC original_tag = GXC }
+@ruling GXC GXC_li_zongren GXC_li_zongren_desc communism anti_revisionism
+@ruling GXC GXC_li_zongren GXC_li_zongren_desc democratic socialism
+@ruling GXC GXC_li_zongren GXC_li_zongren_desc fascism rexism
+@ruling GXC GXC_li_zongren GXC_li_zongren_desc neutrality despotism
+@army GXC GXC_bai_chongxi CHI_bai_chongxi_desc
+@army GXC GXC_li_zongren GXC_li_zongren_desc
+}
+}
+HAI = {
+if = { limit = { tag = HAI original_tag = HAI }
+@both HAI HAI_jacques_roumain CBIO_HAI_jacques_roumain_desc communism marxism
+@ruling HAI HAI_sténio_vincent CBIO_HAI_stenio_vincent_desc democratic conservatism
+}
+}
+HAN = {
+if = { limit = { tag = HAN original_tag = HAN }
+@ruling HAN HAN_ernest_august CBIO_HAN_ernest_august_desc neutrality despotism
+}
+}
+HBC = {
+if = { limit = { tag = HBC original_tag = HBC }
+@ruling HBC CHI_song_zheyuan CHI_song_zheyuan_desc neutrality despotism
+@army HBC CHI_song_zheyuan CHI_song_zheyuan_desc
+@army HBC CHI_wan_fulin CHI_wan_fulin_desc
+}
+}
+HES = {
+if = { limit = { tag = HES original_tag = HES }
+@ruling HES HES_philipp_of_hesse CBIO_HES_philipp_of_hesse_desc neutrality despotism
+}
+}
+HOL = {
+if = { limit = { tag = HOL original_tag = HOL }
+@both HOL HOL_lou_de_visser CBIO_HOL_lou_de_visser_desc communism leninism
+@ruling HOL HOL_dirk_jan_de_geer CBIO_HOL_dirk_jan_de_geer_desc democratic conservatism
+@ruling HOL HOL_hendrikus_colijn CBIO_HOL_hendrikus_colijn_desc democratic conservatism
+@ruling HOL HOL_pieter_sjoerds_gerbrandy CBIO_HOL_pieter_sjoerds_gerbrandy_desc democratic conservatism
+@both HOL HOL_anton_mussert CBIO_HOL_anton_mussert_desc fascism fascism_ideology
+@ruling HOL HOL_wilhelmina CBIO_HOL_wilhelmina_desc neutrality centrism
+@ruling HOL HOL_willem_schermerhorn CBIO_HOL_willem_schermerhorn_desc neutrality centrism
+@army HOL HOL_fanny_schoonheyt CBIO_HOL_fanny_schoonheyt_desc
+@army HOL HOL_godfried_van_voorst_tot_voorst CBIO_HOL_godfried_van_voorst_tot_voorst_desc
+@army HOL HOL_izaak_reijnders CBIO_HOL_izaak_reijnders_desc
+@army HOL HOL_petrus_wilhelmus_best CBIO_HOL_petrus_wilhelmus_best_desc
+@navy HOL HOL_johannes_theodorus_furstner CBIO_HOL_johannes_theodorus_furstner_desc
+@navy HOL HOL_karel_doorman CBIO_HOL_karel_doorman_desc
+}
+}
+HON = {
+if = { limit = { tag = HON original_tag = HON }
+@ruling HON HON_tiburcio_carías_andino CBIO_HON_tiburcio_carias_andino_desc democratic conservatism
+}
+}
+HUN = {
+if = { limit = { tag = HUN original_tag = HUN }
+@both HUN HUN_matyas_rakosi CBIO_HUN_matyas_rakosi_desc communism stalinism
+@both HUN HUN_arpad_szakasits CBIO_HUN_arpad_szakasits_desc democratic socialism
+@both HUN HUN_ferenc_szalasi CBIO_HUN_ferenc_szalasi_desc fascism nazism
+@ruling HUN HUN_otto_von_habsburg CBIO_HUN_otto_von_habsburg_desc neutrality despotism
+@ruling HUN HUN_miklos_horthy CBIO_HUN_miklos_horthy_desc neutrality oligarchism
+@army HUN HUN_antal_freiherr CBIO_HUN_antal_freiherr_desc
+@army HUN HUN_bela_miklos CBIO_HUN_bela_miklos_desc
+@army HUN HUN_dezso_laszlo CBIO_HUN_dezso_laszlo_desc
+@army HUN HUN_dome_sztojay CBIO_HUN_dome_sztojay_desc
+@army HUN HUN_elemer_gorondy_novak CBIO_HUN_elemer_gorondy_novak_desc
+@army HUN HUN_ferenc_feketehalmyczeydner CBIO_HUN_ferenc_feketehalmyczeydner_desc
+@army HUN HUN_ferenc_szalasi CBIO_HUN_ferenc_szalasi_desc
+@army HUN HUN_ferenc_szombathelyi CBIO_HUN_ferenc_szombathelyi_desc
+@army HUN HUN_franz_anton_bach CBIO_HUN_franz_anton_bach_desc
+@army HUN HUN_geza_lakatos CBIO_HUN_geza_lakatos_desc
+@army HUN HUN_gusztav_jany CBIO_HUN_gusztav_jany_desc
+@army HUN HUN_henrik_werth CBIO_HUN_henrik_werth_desc
+@army HUN HUN_hugo_sonyi CBIO_HUN_hugo_sonyi_desc
+@army HUN HUN_imre_kemeri_nagy CBIO_HUN_imre_kemeri_nagy_desc
+@army HUN HUN_ivan_hindy CBIO_HUN_ivan_hindy_desc
+@army HUN HUN_janos_voros CBIO_HUN_janos_voros_desc
+@army HUN HUN_jeno_oszkar_ruszkay CBIO_HUN_jeno_oszkar_ruszkay_desc
+@army HUN HUN_jeno_ratz CBIO_HUN_jeno_ratz_desc
+@army HUN HUN_joseph_august_von_habsburg CBIO_HUN_joseph_august_von_habsburg_desc
+@army HUN HUN_jozsef_bajnoczy CBIO_HUN_jozsef_bajnoczy_desc
+@army HUN HUN_karoly_bartha CBIO_HUN_karoly_bartha_desc
+@army HUN HUN_karoly_beregfy CBIO_HUN_karoly_beregfy_desc
+@army HUN HUN_kocsard_janky CBIO_HUN_kocsard_janky_desc
+@army HUN HUN_lajos_csatay CBIO_HUN_lajos_csatay_desc
+@army HUN HUN_lajos_veress CBIO_HUN_lajos_veress_desc
+@army HUN HUN_otto_von_habsburg CBIO_HUN_otto_von_habsburg_desc
+@army HUN HUN_pal_pronay CBIO_HUN_pal_pronay_desc
+@army HUN HUN_sandor_gyorffy_bengyel CBIO_HUN_sandor_gyorffy_bengyel_desc
+@army HUN HUN_vasyl_vyshyvanyi CBIO_HUN_vasyl_vyshyvanyi_desc
+@army HUN HUN_vilmos_nagy CBIO_HUN_vilmos_nagy_desc
+@army HUN HUN_vilmos_roder CBIO_HUN_vilmos_roder_desc
+@army HUN HUN_zoltan_decleva CBIO_HUN_zoltan_decleva_desc
+@navy HUN HUN_miklos_horthy CBIO_HUN_miklos_horthy_desc
+}
+}
+HYD = {
+if = { limit = { tag = HYD original_tag = HYD }
+@army HYD RAJ_mir_osman_ali_khan CBIO_RAJ_mir_osman_ali_khan_desc
+@ruling HYD RAJ_mir_osman_ali_khan CBIO_RAJ_mir_osman_ali_khan_desc neutrality despotism
+}
+}
+ICE = {
+if = { limit = { tag = ICE original_tag = ICE }
+@ruling ICE ICE_brynjolfur_bjarnason CBIO_ICE_brynjolfur_bjarnason_desc communism marxism
+@ruling ICE ICE_olafur_thors CBIO_ICE_olafur_thors_desc democratic conservatism
+@ruling ICE ICE_hermann_jonasson CBIO_ICE_hermann_jonasson_desc democratic liberalism
+@ruling ICE ICE_gisli_sigurbjornsson CBIO_HOI120_gisli_sigurbjornsson_desc fascism gen_nazism
+@ruling ICE ICE_sveinn_bjornsson CBIO_ICE_sveinn_bjornsson_desc neutrality centrism
+@army ICE ICE_bjorn_sveinsson_bjornsson CBIO_HOI120_bjorn_bjornsson_desc
+}
+}
+IMO = {
+if = { limit = { tag = IMO original_tag = IMO }
+@ruling IMO IMO_muhammad_khalili CBIO_IMO_muhammad_khalili_desc neutrality despotism
+}
+}
+INS = {
+if = { limit = { tag = INS original_tag = INS }
+@ruling INS INS_tan_malaka CBIO_INS_tan_malaka_desc communism marxism
+@ruling INS INS_a_t_van_starkenborgh_stachouwer INS_a_t_van_starkenborgh_stachouwer_desc democratic conservatism
+@ruling INS INS_bonifacius_cornelis_de_jonge INS_bonifacius_cornelis_de_jonge_desc democratic conservatism
+@ruling INS INS_a_t_van_starkenborgh_stachouwer INS_a_t_van_starkenborgh_stachouwer_desc neutrality oligarchism
+@ruling INS INS_bonifacius_cornelis_de_jonge INS_bonifacius_cornelis_de_jonge_desc neutrality oligarchism
+@army INS INS_gatot_soebroto CBIO_INS_gatot_soebroto_desc
+@army INS INS_gerardus_johannes_berenschot CBIO_INS_gerardus_johannes_berenschot_desc
+@army INS INS_gustav_adolf_ilgen CBIO_INS_gustav_adolf_ilgen_desc
+@army INS INS_hein_ter_poorten CBIO_INS_hein_ter_poorten_desc
+@army INS INS_jacob_jan_pesman CBIO_INS_jacob_jan_pesman_desc
+@army INS INS_murk_boersta CBIO_INS_murk_boersta_desc
+@army INS INS_oerip_soemohardjo CBIO_INS_oerip_soemohardjo_desc
+@army INS INS_pierre_antoine_cox CBIO_INS_pierre_antoine_cox_desc
+@army INS INS_tjalling_bakker CBIO_INS_tjalling_bakker_desc
+@navy INS HOL_conrad_helfrich CBIO_HOL_conrad_helfrich_desc
+}
+}
+IRE = {
+if = { limit = { tag = IRE original_tag = IRE }
+@both IRE IRE_james_larkin CBIO_IRE_james_larkin_desc communism marxism
+@ruling IRE IRE_Éamon_de_valera CBIO_IRE_Eamon_de_valera_desc democratic conservatism
+@both IRE IRE_eoin_oduffy CBIO_IRE_eoin_oduffy_desc fascism fascism_ideology
+@both IRE IRE_william_norton CBIO_IRE_william_norton_desc neutrality centrism
+@army IRE IRE_michael_costello CBIO_IRE_michael_costello_desc
+}
+}
+IRQ = {
+if = { limit = { tag = IRQ original_tag = IRQ }
+@ruling IRQ IRQ_yusuf_salman_yusuf CBIO_IRQ_yusuf_salman_yusuf_desc communism leninism
+@ruling IRQ IRQ_tawfiq_al_suawaidi CBIO_IRQ_tawfiq_al_suawaidi_desc communism marxism
+@ruling IRQ IRQ_nuri_as_said CBIO_IRQ_nuri_as_said_desc democratic conservatism
+@both IRQ IRQ_rashid_ali_algaylani CBIO_IRQ_rashid_ali_algaylani_desc fascism fascism_ideology
+@ruling IRQ IRQ_faisal_ii CBIO_IRQ_faisal_ii_desc neutrality despotism
+@ruling IRQ IRQ_ghazi_i CBIO_IRQ_ghazi_i_desc neutrality despotism
+@ruling IRQ IRQ_hikmat_suleiman CBIO_IRQ_hikmat_suleiman_desc neutrality despotism
+@ruling IRQ IRQ_nuri_as_said CBIO_IRQ_nuri_as_said_desc neutrality despotism
+@ruling IRQ IRQ_yasin_al_hashimi IRQ_yasin_al_hashimi_desc neutrality despotism
+@army IRQ IRQ_abd_al_ilah CBIO_IRQ_abd_al_ilah_desc
+@army IRQ IRQ_ahmed_barzani CBIO_IRQ_ahmed_barzani_desc
+@army IRQ IRQ_bakr_sidqi CBIO_IRQ_bakr_sidqi_desc
+@army IRQ IRQ_fahmi_said CBIO_IRQ_fahmi_said_desc
+@army IRQ IRQ_hussein_fawzi CBIO_HOI120_hussein_fawzi_desc
+@army IRQ IRQ_kamil_shabib CBIO_IRQ_kamil_shabib_desc
+@army IRQ IRQ_mustafa_barzani CBIO_IRQ_mustafa_barzani_desc
+@army IRQ IRQ_salah_al_din_al_sabbagh CBIO_IRQ_salah_al_din_al_sabbagh_desc
+@army IRQ IRQ_taha_al_hashemi CBIO_IRQ_taha_al_hashemi_desc
+}
+}
+ISR = {
+if = { limit = { tag = ISR original_tag = ISR }
+@ruling ISR ISR_david_ben_gurion CBIO_ISR_david_ben_gurion_desc democratic conservatism
+}
+}
+ITA = {
+if = { limit = { tag = ITA original_tag = ITA }
+@ruling ITA ITA_palmiro_togliatti CBIO_ITA_palmiro_togliatti_desc communism marxism
+@ruling ITA ITA_sandro_pertini CBIO_ITA_sandro_pertini_desc communism stalinism
+@ruling ITA ITA_alcide_de_gasperi CBIO_ITA_alcide_de_gasperi_desc democratic conservatism
+@ruling ITA ITA_ivanoe_bonomi CBIO_ITA_ivanoe_bonomi_desc democratic liberalism
+@ruling ITA ITA_ferruccio_parri CBIO_ITA_ferruccio_parri_desc democratic socialism
+@ruling ITA ITA_benito_mussolini CBIO_ITA_benito_mussolini_desc fascism fascism_ideology
+@both ITA ITA_vittorio_emanuele_iii CBIO_ITA_vittorio_emanuele_iii_desc neutrality despotism
+@army ITA ITA_abba_jofir_doppleganger CBIO_ITA_abba_jofir_doppleganger_desc
+@army ITA ITA_ada_gobetti CBIO_ITA_ada_gobetti_desc
+@army ITA ITA_alessandro_pirzio_biroli CBIO_ITA_alessandro_pirzio_biroli_desc
+@army ITA ITA_alfredo_guzzoni CBIO_ITA_alfredo_guzzoni_desc
+@army ITA ITA_amedeo_guillet CBIO_ITA_amedeo_guillet_desc
+@army ITA ITA_annibale_bergonzoli CBIO_ITA_annibale_bergonzoli_desc
+@army ITA ITA_benito_mussolini CBIO_ITA_benito_mussolini_desc
+@army ITA ITA_carlo_geloso CBIO_ITA_carlo_geloso_desc
+@army ITA ITA_carlo_vecchiarelli CBIO_ITA_carlo_vecchiarelli_desc
+@army ITA ITA_emilio_de_bono CBIO_ITA_emilio_de_bono_desc
+@army ITA ITA_ettore_baldassarre CBIO_ITA_ettore_baldassarre_desc
+@army ITA ITA_ettore_bastico CBIO_ITA_ettore_bastico_desc
+@army ITA ITA_ezio_rosi CBIO_ITA_ezio_rosi_desc
+@army ITA ITA_francesco_zingales CBIO_ITA_francesco_zingales_desc
+@army ITA ITA_giovanni_duca CBIO_ITA_giovanni_duca_desc
+@army ITA ITA_giovanni_messe CBIO_ITA_giovanni_messe_desc
+@army ITA ITA_giuseppe_de_stefanis CBIO_ITA_giuseppe_de_stefanis_desc
+@army ITA ITA_giuseppe_pieche CBIO_ITA_giuseppe_pieche_desc
+@army ITA ITA_giuseppe_tellera CBIO_ITA_giuseppe_tellera_desc
+@army ITA ITA_haile_selassie_gugsa_doppleganger CBIO_ITA_haile_selassie_gugsa_doppleganger_desc
+@army ITA ITA_hailu_tekle_haymanot_doppleganger CBIO_ITA_hailu_tekle_haymanot_doppleganger_desc
+@army ITA ITA_hamid_idris_awate CBIO_ITA_hamid_idris_awate_desc
+@army ITA ITA_ibrahim_farag_mohammed CBIO_ITA_ibrahim_farag_mohammed_desc
+@army ITA ITA_italo_balbo CBIO_ITA_italo_balbo_desc
+@army ITA ITA_italo_gariboldi CBIO_ITA_italo_gariboldi_desc
+@army ITA ITA_luigi_longo CBIO_ITA_luigi_longo_desc
+@army ITA ITA_mario_berti CBIO_ITA_mario_berti_desc
+@army ITA ITA_mario_ricci CBIO_ITA_mario_ricci_desc
+@army ITA ITA_mario_roatta CBIO_ITA_mario_roatta_desc
+@army ITA ITA_mario_robotti CBIO_ITA_mario_robotti_desc
+@army ITA ITA_mario_vercellino CBIO_ITA_mario_vercellino_desc
+@army ITA ITA_norma_barbolini CBIO_ITA_norma_barbolini_desc
+@army ITA ITA_pietro_badoglio CBIO_ITA_pietro_badoglio_desc
+@army ITA ITA_pietro_pintor CBIO_ITA_pietro_pintor_desc
+@army ITA ITA_pompeo_colajanni CBIO_ITA_pompeo_colajanni_desc
+@army ITA ITA_prince_adalberto CBIO_ITA_prince_adalberto_desc
+@army ITA ITA_prince_filiberto CBIO_ITA_prince_filiberto_desc
+@army ITA ITA_prince_umberto CBIO_ITA_prince_umberto_desc
+@army ITA ITA_randolfo_pacciardi CBIO_ITA_randolfo_pacciardi_desc
+@army ITA ITA_rodolfo_graziani CBIO_ITA_rodolfo_graziani_desc
+@army ITA ITA_sebastiano_visconti_prasca CBIO_ITA_sebastiano_visconti_prasca_desc
+@army ITA ITA_seyoum_mengesha_doppleganger CBIO_ITA_seyoum_mengesha_doppleganger_desc
+@army ITA ITA_ubaldo_soddu CBIO_ITA_ubaldo_soddu_desc
+@army ITA ITA_ugo_cavallero CBIO_ITA_ugo_cavallero_desc
+@army ITA ITA_ugo_luca CBIO_ITA_ugo_luca_desc
+@army ITA ITA_vittorio_ambrosio CBIO_ITA_vittorio_ambrosio_desc
+@navy ITA ITA_alberto_da_zara CBIO_ITA_alberto_da_zara_desc
+@navy ITA ITA_angelo_iachino CBIO_ITA_angelo_iachino_desc
+@navy ITA ITA_carlo_bergamini CBIO_ITA_carlo_bergamini_desc
+@navy ITA ITA_giuseppe_di_bartolo CBIO_ITA_giuseppe_di_bartolo_desc
+@navy ITA ITA_giuseppe_fioravanzo CBIO_ITA_giuseppe_fioravanzo_desc
+@navy ITA ITA_inigo_campioni CBIO_ITA_inigo_campioni_desc
+@navy ITA ITA_junio_valerio_borghese CBIO_ITA_junio_valerio_borghese_desc
+@navy ITA ITA_prince_aimone CBIO_ITA_prince_aimone_desc
+}
+}
+JAP = {
+if = { limit = { tag = JAP original_tag = JAP }
+@ruling JAP JAP_kyuichi_tokuda CBIO_JAP_kyuichi_tokuda_desc communism marxism
+@ruling JAP JAP_machida_chuuji JAP_machida_chuuji_desc democratic liberalism
+@ruling JAP JAP_tetsu_katayama CBIO_JAP_tetsu_katayama_desc democratic liberalism
+@ruling JAP JAP_adachi_kenzo CBIO_JAP_adachi_kenzo_desc fascism fascism_ideology
+@ruling JAP JAP_fumimaro_konoe CBIO_JAP_fumimaro_konoe_desc neutrality japan_militarism_ideology
+@ruling JAP JAP_keisuke_okada JAP_keisuke_okada_desc neutrality japan_militarism_ideology
+@ruling JAP JAP_koki_hirota CBIO_JAP_koki_hirota_desc neutrality japan_militarism_ideology
+@ruling JAP JAP_senjuro_hayashi CBIO_JAP_senjuro_hayashi_desc neutrality japan_militarism_ideology
+@army JAP JAP_akira_muto CBIO_JAP_akira_muto_desc
+@army JAP JAP_asaichi_isobe CBIO_JAP_asaichi_isobe_desc
+@army JAP JAP_emperor_yasuhito CBIO_JAP_emperor_yasuhito_desc
+@army JAP JAP_harukichi_hyakutake CBIO_JAP_harukichi_hyakutake_desc
+@army JAP JAP_hatazo_adachi CBIO_JAP_hatazo_adachi_desc
+@army JAP JAP_hayao_tada CBIO_JAP_hayao_tada_desc
+@army JAP JAP_hideki_tojo CBIO_JAP_hideki_tojo_desc
+@army JAP JAP_hideo_iwakuro CBIO_JAP_hideo_iwakuro_desc
+@army JAP JAP_hisaichi_terauchi CBIO_JAP_hisaichi_terauchi_desc
+@army JAP JAP_hitoshi_imamura CBIO_JAP_hitoshi_imamura_desc
+@army JAP JAP_isamu_cho CBIO_JAP_isamu_cho_desc
+@army JAP JAP_iwane_matsui CBIO_JAP_iwane_matsui_desc
+@army JAP JAP_jinzaburo_masaki CBIO_JAP_jinzaburo_masaki_desc
+@army JAP JAP_jo_iimura CBIO_JAP_jo_iimura_desc
+@army JAP JAP_kanin_kotohito CBIO_JAP_kanin_kotohito_desc
+@army JAP JAP_kanji_ishiwara CBIO_JAP_kanji_ishiwara_desc
+@army JAP JAP_keisuke_fujie CBIO_JAP_keisuke_fujie_desc
+@army JAP JAP_kenji_doihara CBIO_JAP_kenji_doihara_desc
+@army JAP JAP_kenkichi_ueda CBIO_JAP_kenkichi_ueda_desc
+@army JAP JAP_kiichiro_higuchi CBIO_JAP_kiichiro_higuchi_desc
+@army JAP JAP_kingoro_hashimoto CBIO_JAP_kingoro_hashimoto_desc
+@army JAP JAP_kiyosada_koda CBIO_JAP_kiyosada_koda_desc
+@army JAP JAP_kuniaki_koiso CBIO_JAP_kuniaki_koiso_desc
+@army JAP JAP_masaharu_homma CBIO_JAP_masaharu_homma_desc
+@army JAP JAP_masakazu_kawabe CBIO_JAP_masakazu_kawabe_desc
+@army JAP JAP_masanobu_tsuji CBIO_JAP_masanobu_tsuji_desc
+@army JAP JAP_masatane_kanda CBIO_JAP_masatane_kanda_desc
+@army JAP JAP_michitaro_komatsubara CBIO_JAP_michitaro_komatsubara_desc
+@army JAP JAP_naruhiko_higashikuni CBIO_JAP_naruhiko_higashikuni_desc
+@army JAP JAP_nashimoto_morimasa CBIO_JAP_nashimoto_morimasa_desc
+@army JAP JAP_otozo_yamada CBIO_JAP_otozo_yamada_desc
+@army JAP JAP_rikichi_ando CBIO_JAP_rikichi_ando_desc
+@army JAP JAP_saburo_aizawa CBIO_JAP_saburo_aizawa_desc
+@army JAP JAP_sadao_araki CBIO_JAP_sadao_araki_desc
+@army JAP JAP_seishiro_itagaki CBIO_JAP_seishiro_itagaki_desc
+@army JAP JAP_senjuro_hayashi CBIO_JAP_senjuro_hayashi_desc
+@army JAP JAP_shigeru_honjo CBIO_JAP_shigeru_honjo_desc
+@army JAP JAP_shiro_nonaka CBIO_JAP_shiro_nonaka_desc
+@army JAP JAP_shizuichi_tanaka CBIO_JAP_shizuichi_tanaka_desc
+@army JAP JAP_shunroku_hata CBIO_JAP_shunroku_hata_desc
+@army JAP JAP_tadaichi_wakamatsu CBIO_JAP_tadaichi_wakamatsu_desc
+@army JAP JAP_takaji_muranaka CBIO_JAP_takaji_muranaka_desc
+@army JAP JAP_takashi_sakai CBIO_JAP_takashi_sakai_desc
+@army JAP JAP_teruzo_ando CBIO_JAP_teruzo_ando_desc
+@army JAP JAP_tomoyuki_yamashita CBIO_JAP_tomoyuki_yamashita_desc
+@army JAP JAP_toshizo_nishio CBIO_JAP_toshizo_nishio_desc
+@army JAP JAP_tsuneyoshi_takeda CBIO_JAP_tsuneyoshi_takeda_desc
+@army JAP JAP_yasuhide_kurihara CBIO_JAP_yasuhide_kurihara_desc
+@army JAP JAP_yasuhiko_asaka CBIO_JAP_yasuhiko_asaka_desc
+@army JAP JAP_yasuji_okamura CBIO_JAP_yasuji_okamura_desc
+@army JAP JAP_yoshijiro_umezu CBIO_JAP_yoshijiro_umezu_desc
+@army JAP JAP_yoshitoshi_tokugawa CBIO_JAP_yoshitoshi_tokugawa_desc
+@army JAP JAP_yoshiyuki_kawashima CBIO_JAP_yoshiyuki_kawashima_desc
+@navy JAP JAP_chuuichi_nagumo CBIO_JAP_chuuichi_nagumo_desc
+@navy JAP JAP_gengo_hyakutake CBIO_JAP_gengo_hyakutake_desc
+@navy JAP JAP_hiroaki_abe CBIO_JAP_hiroaki_abe_desc
+@navy JAP JAP_isoroku_yamamoto CBIO_JAP_isoroku_yamamoto_desc
+@navy JAP JAP_jisaburo_ozawa CBIO_JAP_jisaburo_ozawa_desc
+@navy JAP JAP_kiyoshi_hasegawa CBIO_JAP_kiyoshi_hasegawa_desc
+@navy JAP JAP_masafumi_arima CBIO_JAP_masafumi_arima_desc
+@navy JAP JAP_mineichi_koga CBIO_JAP_mineichi_koga_desc
+@navy JAP JAP_mitsumasa_yonai CBIO_JAP_mitsumasa_yonai_desc
+@navy JAP JAP_nobutake_kondo CBIO_JAP_nobutake_kondo_desc
+@navy JAP JAP_shigeyoshi_inoue CBIO_JAP_shigeyoshi_inoue_desc
+@navy JAP JAP_soemu_toyoda CBIO_JAP_soemu_toyoda_desc
+@navy JAP JAP_tadashige_daigo CBIO_JAP_tadashige_daigo_desc
+@navy JAP JAP_takeo_takagi CBIO_JAP_takeo_takagi_desc
+@navy JAP JAP_tamon_yamaguchi CBIO_JAP_tamon_yamaguchi_desc
+@navy JAP JAP_teijiro_toyoda CBIO_JAP_teijiro_toyoda_desc
+@navy JAP JAP_yuzuru_hiraga CBIO_JAP_yuzuru_hiraga_desc
+@navy JAP JAP_zengo_yoshida CBIO_JAP_zengo_yoshida_desc
+}
+}
+JOR = {
+if = { limit = { tag = JOR original_tag = JOR }
+@ruling JOR JOR_abdullah_bin_al_hussein CBIO_JOR_abdullah_bin_al_hussein_desc neutrality despotism
+}
+}
+KAL = {
+if = { limit = { tag = KAL original_tag = KAL }
+@ruling KAL KAL_im_badmayev CBIO_KAL_im_badmayev_desc communism leninism
+@ruling KAL KAL_nikolai_tundutov CBIO_KAL_nikolai_tundutov_desc democratic conservatism
+}
+}
+KAR = {
+if = { limit = { tag = KAR original_tag = KAR }
+@army KAR KAR_jalmari_takkinen CBIO_KAR_jalmari_takkinen_desc
+@ruling KAR KAR_jalmari_takkinen CBIO_KAR_jalmari_takkinen_desc neutrality centrism
+@ruling KAR KAR_peteris_irklis CBIO_KAR_peteris_irklis_desc communism marxism
+@ruling KAR KAR_ukki_vainamoinen CBIO_HOI120_vasili_levonen_desc democratic conservatism
+}
+}
+KAS = {
+if = { limit = { tag = KAS original_tag = KAS }
+@army KAS RAJ_maharaja_hari_singh CBIO_RAJ_maharaja_hari_singh_desc
+@ruling KAS RAJ_maharaja_hari_singh CBIO_RAJ_maharaja_hari_singh_desc neutrality despotism
+}
+}
+KAT = {
+if = { limit = { tag = KAT original_tag = KAT }
+@ruling KAT KAT_moise_tshombe CBIO_KAT_moise_tshombe_desc neutrality centrism
+}
+}
+KBK = {
+if = { limit = { tag = KBK original_tag = KBK }
+@ruling KBK KBK_betal_kalmyk CBIO_KBK_betal_kalmyk_desc communism stalinism
+}
+}
+KHI = {
+if = { limit = { tag = KHI original_tag = KHI }
+@ruling KHI KHI_junaid_khan CBIO_KHI_junaid_khan_desc fascism fascism_ideology
+@ruling KHI KHI_nedirbay_aytakov CBIO_KHI_nedirbay_aytakov_desc communism leninism
+}
+}
+KHM = {
+if = { limit = { tag = KHM original_tag = KHM }
+@ruling KHM KHM_ma_hushan KHM_ma_hushan_desc neutrality despotism
+@army KHM KHM_ma_hushan KHM_ma_hushan_desc
+@army KHM KHM_ma_zhancang KHM_ma_zhancang_desc
+@army KHM KHM_mahmut_muhiti KHM_mahmut_muhiti_desc
+@army KHM XSM_ma_hongbin XSM_ma_hongbin_desc
+}
+}
+KKP = {
+if = { limit = { tag = KKP original_tag = KKP }
+@ruling KKP KKP_islam_sadyk CBIO_KKP_islam_sadyk_desc communism stalinism
+}
+}
+KLT = {
+if = { limit = { tag = KLT original_tag = KLT }
+@army KLT RAJ_ahmad_yar_khan CBIO_RAJ_ahmad_yar_khan_desc
+@ruling KLT RAJ_ahmad_yar_khan CBIO_RAJ_ahmad_yar_khan_desc neutrality despotism
+}
+}
+KOM = {
+if = { limit = { tag = KOM original_tag = KOM }
+@ruling KOM KOM_pavel_murashev CBIO_KOM_pavel_murashev_desc communism stalinism
+}
+}
+KOR = {
+if = { limit = { tag = KOR original_tag = KOR }
+@army KOR KOR_choe_hyon CBIO_KOR_choe_hyon_desc
+@ruling KOR KOR_kim_il_sung CBIO_KOR_kim_il_sung_desc communism stalinism
+@ruling KOR KOR_syngman_rhee KOR_syngman_rhee_desc democratic conservatism
+@ruling KOR KOR_yi_un CBIO_KOR_yi_un_desc fascism fascism_ideology
+}
+}
+KUB = {
+if = { limit = { tag = KUB original_tag = KUB }
+@army KUB KUB_ivanis_vasily_nikolaevich CBIO_KUB_ivanis_vasily_nikolaevich_desc
+@ruling KUB KUB_ivanis_vasily_nikolaevich CBIO_KUB_ivanis_vasily_nikolaevich_desc neutrality despotism
+}
+}
+KUM = {
+if = { limit = { tag = KUM original_tag = KUM }
+@army KUM KUM_yulbars_khan KUM_yulbars_khan_desc
+@ruling KUM KUM_yulbars_khan KUM_yulbars_khan_desc neutrality despotism
+}
+}
+KUR = {
+if = { limit = { tag = KUR original_tag = KUR }
+@army KUR KUR_ferzende_bege_haseni CBIO_KUR_ferzende_bege_haseni_desc
+@army KUR KUR_ishan_nuri CBIO_KUR_ishan_nuri_desc
+@ruling KUR KUR_ishan_nuri CBIO_KUR_ishan_nuri_desc fascism fascism_ideology
+@ruling KUR KUR_mahmud_barzanji KUR_mahmud_barzanji_desc neutrality despotism
+@ruling KUR KUR_qazi_muhamad CBIO_KUR_qazi_muhamad_desc communism marxism
+@ruling KUR KUR_seyid_riza CBIO_KUR_seyid_riza_desc democratic conservatism
+}
+}
+KUW = {
+if = { limit = { tag = KUW original_tag = KUW }
+@ruling KUW KUW_ahmad_al_sabah CBIO_KUW_ahmad_al_sabah_desc neutrality despotism
+@army KUW KUW_ahmad_al_sabah CBIO_KUW_ahmad_al_sabah_desc
+}
+}
+LAO = {
+if = { limit = { tag = LAO original_tag = LAO }
+@ruling LAO LAO_kou_voravong CBIO_LAO_kou_voravong_desc democratic conservatism
+@ruling LAO LAO_souphanouvong CBIO_LAO_souphanouvong_desc communism marxism
+}
+}
+LAT = {
+if = { limit = { tag = LAT original_tag = LAT }
+@ruling LAT LAT_augusts_kirhensteins CBIO_LAT_augusts_kirhensteins_desc communism marxism
+@ruling LAT LAT_vilis_lacis CBIO_LAT_vilis_lacis_desc communism marxism
+@ruling LAT LAT_alberts_kvesis CBIO_LAT_alberts_kvesis_desc democratic conservatism
+@ruling LAT LAT_fricis_menders CBIO_LAT_fricis_menders_desc democratic socialism
+@both LAT LAT_gustavs_celminsh CBIO_LAT_gustavs_celminsh_desc fascism fascism_ideology
+@ruling LAT LAT_janis_balodis CBIO_LAT_janis_balodis_desc neutrality oligarchism
+@ruling LAT LAT_karlis_ulmanis CBIO_LAT_karlis_ulmanis_desc neutrality oligarchism
+@army LAT LAT_andrejs_krustinsh CBIO_LAT_andrejs_krustinsh_desc
+@army LAT LAT_fricis_virsaitis CBIO_LAT_fricis_virsaitis_desc
+@army LAT LAT_hermanis_buks CBIO_LAT_hermanis_buks_desc
+@army LAT LAT_janis_balodis CBIO_LAT_janis_balodis_desc
+@army LAT LAT_krisjanis_berkis CBIO_LAT_krisjanis_berkis_desc
+@army LAT LAT_martinsh_penikis CBIO_LAT_martinsh_penikis_desc
+@army LAT LAT_zhanis_bahs CBIO_LAT_zhanis_bahs_desc
+}
+}
+LBV = {
+if = { limit = { tag = LBV original_tag = LBV }
+@ruling LBV LBV_robert_von_habsburg CBIO_LBV_robert_von_habsburg_desc neutrality despotism
+}
+}
+LEB = {
+if = { limit = { tag = LEB original_tag = LEB }
+@ruling LEB LEB_abdallah_beyhum CBIO_LEB_abdallah_beyhum_desc democratic liberalism
+@both LEB LEB_alfred_naqqache CBIO_LEB_alfred_naqqache_desc fascism fascism_ideology
+}
+}
+LIT = {
+if = { limit = { tag = LIT original_tag = LIT }
+@ruling LIT LIT_zigmas_angarietis CBIO_LIT_zigmas_angarietis_desc communism marxism
+@ruling LIT LIT_antanas_snieckus CBIO_LIT_antanas_snieckus_desc communism stalinism
+@ruling LIT LIT_kazys_grinius CBIO_LIT_kazys_grinius_desc democratic socialism
+@ruling LIT LIT_augustinas_voldemaras CBIO_LIT_augustinas_voldemaras_desc fascism fascism_ideology
+@ruling LIT LIT_karl_gero CBIO_LIT_karl_gero_desc neutrality despotism
+@ruling LIT LIT_antanas_smetona CBIO_LIT_antanas_smetona_desc neutrality oligarchism
+@ruling LIT LIT_stasys_rastikis CBIO_LIT_stasys_rastikis_desc neutrality oligarchism
+@army LIT LIT_antanas_gustaitis CBIO_LIT_antanas_gustaitis_desc
+@army LIT LIT_edvardas_adamkavicius CBIO_LIT_edvardas_adamkavicius_desc
+@army LIT LIT_jonas_cernius CBIO_LIT_jonas_cernius_desc
+@army LIT LIT_kazys_musteikis CBIO_LIT_kazys_musteikis_desc
+@army LIT LIT_kazys_skuchas CBIO_LIT_kazys_skuchas_desc
+@army LIT LIT_stasys_pundzevichius CBIO_LIT_stasys_pundzevichius_desc
+@army LIT LIT_stasys_rastikis CBIO_LIT_stasys_rastikis_desc
+}
+}
+LUX = {
+if = { limit = { tag = LUX original_tag = LUX }
+@both LUX LUX_charles_marx CBIO_LUX_charles_marx_desc communism marxism
+@ruling LUX LUX_joseph_bech CBIO_LUX_joseph_bech_desc democratic conservatism
+@ruling LUX LUX_pierre_dupong CBIO_LUX_pierre_dupong_desc democratic conservatism
+@both LUX LUX_damian_kratzenberg CBIO_LUX_damian_kratzenberg_desc fascism nazism
+@both LUX LUX_charlotte CBIO_LUX_charlotte_desc neutrality despotism
+@army LUX LUX_emile_speller CBIO_LUX_emile_speller_desc
+@army LUX LUX_felix_of_luxembourg CBIO_LUX_felix_of_luxembourg_desc
+@army LUX LUX_guillaume_konsbruck CBIO_LUX_guillaume_konsbruck_desc
+}
+}
+MAL = {
+if = { limit = { tag = MAL original_tag = MAL }
+@both MAL MAL_lai_teck CBIO_MAL_lai_teck_desc communism marxism
+@ruling MAL MAL_onn_jaafar CBIO_MAL_onn_jaafar_desc democratic conservatism
+@ruling MAL MAL_shenton_thomas MAL_shenton_thomas_desc democratic conservatism
+@both MAL MAL_ibrahim_hj_yaacob CBIO_MAL_ibrahim_hj_yaacob_desc neutrality moderatism
+}
+}
+MAN = {
+if = { limit = { tag = MAN original_tag = MAN }
+@ruling MAN MAN_zhao_shangzhi CBIO_MAN_zhao_shangzhi_desc communism marxism
+@both MAN MAN_ma_zhanshan CBIO_MAN_ma_zhanshan_desc democratic conservatism
+@ruling MAN MAN_zhang_jinghui MAN_zhang_jinghui_desc fascism emperor_fascism
+@ruling MAN MAN_aisin_gioro_puyi MAN_aisin_gioro_puyi_desc neutrality despotism
+@army MAN MAN_jonjurjab MAN_jonjurjab_desc
+@army MAN MAN_ma_zhanshan CBIO_MAN_ma_zhanshan_desc
+@army MAN MAN_urzhin_garmaev MAN_urzhin_garmaev_desc
+@army MAN MAN_yoshiko_kawashima MAN_yoshiko_kawashima_desc
+@army MAN MAN_yu_zishan MAN_yu_zishan_desc
+@army MAN MAN_zhang_haipeng MAN_zhang_haipeng_desc
+@army MAN MAN_zhang_jinghui MAN_zhang_jinghui_desc
+@army MAN SOV_grigory_semyonov CBIO_SOV_grigory_semyonov_desc
+}
+}
+MEK = {
+if = { limit = { tag = MEK original_tag = MEK }
+@ruling MEK MEK_christian_louis CBIO_MEK_christian_louis_desc neutrality despotism
+}
+}
+MEL = {
+if = { limit = { tag = MEL original_tag = MEL }
+@ruling MEL MEL_zinovy_zhadinov CBIO_MEL_zinovy_zhadinov_desc communism marxism
+}
+}
+MEN = {
+if = { limit = { tag = MEN original_tag = MEN }
+@ruling MEN MEN_serendongrub CBIO_MEN_serendongrub_desc communism marxism
+@ruling MEN MEN_chin_yung_chang MEN_chin_yung_chang_desc democratic conservatism
+@ruling MEN MEN_prince_demchugdongrub MEN_prince_demchugdongrub_desc fascism fascism_ideology
+@ruling MEN MEN_prince_demchugdongrub MEN_prince_demchugdongrub_desc neutrality despotism
+@ruling MEN MEN_yondonwangchug MEN_yondonwangchug_desc neutrality despotism
+@army MEN MEN_altanochir MEN_altanochir_desc
+@army MEN MEN_jodbajab MEN_jodbajab_desc
+@army MEN MEN_li_shouxin MEN_li_shouxin_desc
+@army MEN MEN_prince_demchugdongrub MEN_prince_demchugdongrub_desc
+}
+}
+MEX = {
+if = { limit = { tag = MEX original_tag = MEX }
+@both MEX MEX_hernan_laborde CBIO_MEX_hernan_laborde_desc communism leninism
+@ruling MEX MEX_salvador_abascal CBIO_MEX_salvador_abascal_desc fascism falangism
+@ruling MEX MEX_saturnino_cedillo CBIO_MEX_saturnino_cedillo_desc fascism falangism
+@ruling MEX MEX_lazaro_cardenas CBIO_MEX_lazaro_cardenas_desc neutrality moderatism
+@army MEX MEX_abelardo_rodriguez CBIO_MEX_abelardo_rodriguez_desc
+@army MEX MEX_gildardo_magana CBIO_MEX_gildardo_magana_desc
+@army MEX MEX_heliodoro_charis CBIO_MEX_heliodoro_charis_desc
+@army MEX MEX_lazaro_cardenas CBIO_MEX_lazaro_cardenas_desc
+@army MEX MEX_luis_farell CBIO_MEX_luis_farell_desc
+@army MEX MEX_manuel_avila_camacho CBIO_MEX_manuel_avila_camacho_desc
+@army MEX MEX_manuel_perez_trevino CBIO_MEX_manuel_perez_trevino_desc
+@navy MEX MEX_heriberto_corona CBIO_MEX_heriberto_corona_desc
+@navy MEX MEX_othon_blanco CBIO_MEX_othon_blanco_desc
+}
+}
+MNT = {
+if = { limit = { tag = MNT original_tag = MNT }
+@army MNT MNT_blazo_dukanovic CBIO_MNT_blazo_dukanovic_desc
+@army MNT MNT_blazo_jovanovic CBIO_MNT_blazo_jovanovic_desc
+@army MNT MNT_kristo_popovic CBIO_MNT_kristo_popovic_desc
+@ruling MNT MNT_blazo_dukanovic CBIO_MNT_blazo_dukanovic_desc fascism fascism_ideology
+@ruling MNT MNT_blazo_jovanovic CBIO_MNT_blazo_jovanovic_desc communism leninism
+@ruling MNT MNT_kristo_popovic CBIO_MNT_kristo_popovic_desc neutrality oligarchism
+}
+}
+MON = {
+if = { limit = { tag = MON original_tag = MON }
+@ruling MON MON_anandyn_amar MON_anandyn_amar_desc communism marxism
+@ruling MON MON_khorloogiin_choibalsan MON_khorloogiin_choibalsan_desc communism stalinism
+@army MON MON_khorloogiin_choibalsan MON_khorloogiin_choibalsan_desc
+}
+}
+MPU = {
+if = { limit = { tag = MPU original_tag = MPU }
+@army MPU RAJ_bodh_chandra_singh CBIO_RAJ_bodh_chandra_singh_desc
+@ruling MPU RAJ_bodh_chandra_singh CBIO_RAJ_bodh_chandra_singh_desc neutrality despotism
+}
+}
+MYS = {
+if = { limit = { tag = MYS original_tag = MYS }
+@army MYS RAJ_maharaja_jayachamarajendra_wadiyar CBIO_RAJ_maharaja_jayachamarajendra_wadiyar_desc
+@ruling MYS RAJ_maharaja_jayachamarajendra_wadiyar CBIO_RAJ_maharaja_jayachamarajendra_wadiyar_desc neutrality despotism
+}
+}
+NEP = {
+if = { limit = { tag = NEP original_tag = NEP }
+@both NEP NEP_bhakti_thapa CBIO_NEP_bhakti_thapa_desc democratic socialism
+@ruling NEP NEP_amar_thapa CBIO_NEP_amar_thapa_desc fascism gen_nazism
+@ruling NEP NEP_juddha_rana NEP_juddha_rana_desc neutrality despotism
+}
+}
+NIC = {
+if = { limit = { tag = NIC original_tag = NIC }
+@both NIC NIC_juan_bautista_sacasa CBIO_NIC_juan_bautista_sacasa_desc democratic liberalism
+@ruling NIC NIC_anastasio_somoza_garcía CBIO_NIC_anastasio_somoza_garcia_desc neutrality despotism
+}
+}
+NOA = {
+if = { limit = { tag = NOA original_tag = NOA }
+@ruling NOA NOA_vasily_lemayev CBIO_NOA_vasily_lemayev_desc communism stalinism
+}
+}
+NOR = {
+if = { limit = { tag = NOR original_tag = NOR }
+@ruling NOR NOR_olav_scheflo CBIO_NOR_olav_scheflo_desc communism marxism
+@ruling NOR NOR_adam_egede_nissen CBIO_NOR_adam_egede_nissen_desc communism stalinism
+@ruling NOR NOR_johan_h_andresen CBIO_NOR_johan_h_andresen_desc democratic conservatism
+@ruling NOR NOR_johan_nygaardsvold CBIO_NOR_johan_nygaardsvold_desc democratic socialism
+@ruling NOR NOR_martin_tranmael CBIO_NOR_martin_tranmael_desc democratic socialism
+@ruling NOR NOR_vidkun_quisling CBIO_NOR_vidkun_quisling_desc fascism fascism_ideology
+@ruling NOR NOR_jonas_lie CBIO_NOR_jonas_lie_desc fascism gen_nazism
+@ruling NOR NOR_josef_terboven CBIO_NOR_josef_terboven_desc fascism nazism
+@ruling NOR NOR_king_haakon_vii CBIO_NOR_king_haakon_vii_desc neutrality despotism
+@ruling NOR NOR_peder_anker_wedel_jarlsberg CBIO_NOR_peder_anker_wedel_jarlsberg_desc neutrality despotism
+@ruling NOR NOR_prince_olav CBIO_NOR_prince_olav_desc neutrality despotism
+@ruling NOR NOR_queen_mathilde_i CBIO_HOI120_maud_desc neutrality despotism
+@army NOR NOR_carl_gustav_fleischer CBIO_NOR_carl_gustav_fleischer_desc
+@army NOR NOR_jacob_ager_laurantzon CBIO_NOR_jacob_ager_laurantzon_desc
+@army NOR NOR_jacob_hivden_haug CBIO_NOR_jacob_hivden_haug_desc
+@army NOR NOR_lev_trotsky CBIO_NOR_lev_trotsky_desc
+@army NOR NOR_otto_ruge CBIO_NOR_otto_ruge_desc
+@army NOR NOR_wilhelm_von_tangen_hansteen CBIO_NOR_wilhelm_von_tangen_hansteen_desc
+@navy NOR NOR_carsten_tank_nielsen CBIO_NOR_carsten_tank_nielsen_desc
+@navy NOR NOR_edgar_otto CBIO_NOR_edgar_otto_desc
+@navy NOR NOR_edvard_christian_danielsen CBIO_NOR_edvard_christian_danielsen_desc
+@navy NOR NOR_elias_corneliussen CBIO_NOR_elias_corneliussen_desc
+@navy NOR NOR_henry_diesen CBIO_NOR_henry_diesen_desc
+@navy NOR NOR_jacob_von_der_lippe CBIO_NOR_jacob_von_der_lippe_desc
+@navy NOR NOR_king_haakon_vii CBIO_NOR_king_haakon_vii_desc
+}
+}
+NXM = {
+if = { limit = { tag = NXM original_tag = NXM }
+@ruling NXM XSM_ma_hongkui XSM_ma_hongkui_desc communism anti_revisionism
+@ruling NXM XSM_ma_hongkui XSM_ma_hongkui_desc democratic socialism
+@ruling NXM XSM_ma_hongkui XSM_ma_hongkui_desc fascism rexism
+@ruling NXM XSM_ma_hongkui XSM_ma_hongkui_desc neutrality despotism
+@army NXM XSM_ma_hongkui XSM_ma_hongkui_desc
+}
+}
+NZL = {
+if = { limit = { tag = NZL original_tag = NZL }
+@both NZL NZL_elsie_farrelly CBIO_NZL_elsie_farrelly_desc communism marxism
+@ruling NZL NZL_michael_joseph_savage CBIO_NZL_michael_joseph_savage_desc democratic socialism
+@ruling NZL NZL_peter_fraser CBIO_NZL_peter_fraser_desc democratic socialism
+@both NZL NZL_john_ormond CBIO_NZL_john_ormond_desc fascism fascism_ideology
+@both NZL NZL_sidney_holland CBIO_NZL_sidney_holland_desc neutrality centrism
+@army NZL NZL_bernard_freyberg CBIO_NZL_bernard_freyberg_desc
+@army NZL NZL_robert_row CBIO_NZL_robert_row_desc
+@army NZL NZL_william_stevens CBIO_NZL_william_stevens_desc
+@navy NZL NZL_edmund_rupert_drummond CBIO_NZL_edmund_rupert_drummond_desc
+@navy NZL NZL_peter_phipps CBIO_NZL_peter_phipps_desc
+}
+}
+OKN = {
+if = { limit = { tag = OKN original_tag = OKN }
+@ruling OKN OKN_hiroshi_sho CBIO_OKN_hiroshi_sho_desc neutrality despotism
+}
+}
+OMA = {
+if = { limit = { tag = OMA original_tag = OMA }
+@both OMA OMA_halil_ibn_halil OMA_halil_ibn_halil_desc communism anarchist_communism
+@both OMA OMA_ahmad_ibn_jafar OMA_ahmad_ibn_jafar_desc democratic liberalism
+@both OMA OMA_iskandar_ibn_ali OMA_iskandar_ibn_ali_desc fascism fascism_ideology
+@ruling OMA OMA_said_bin_taimur OMA_said_bin_taimur_desc neutrality despotism
+}
+}
+PAL = {
+if = { limit = { tag = PAL original_tag = PAL }
+@ruling PAL PAL_harold_macmichael CBIO_PAL_harold_macmichael_desc neutrality oligarchism
+}
+}
+PAN = {
+if = { limit = { tag = PAN original_tag = PAN }
+@ruling PAN PAN_harmodio_arias_madrid CBIO_PAN_harmodio_arias_madrid_desc democratic liberalism
+@ruling PAN PAN_juan_demostenes_arosemena CBIO_PAN_juan_demostenes_arosemena_desc democratic liberalism
+}
+}
+PAR = {
+if = { limit = { tag = PAR original_tag = PAR }
+@ruling PAR PAR_rafael_franco CBIO_PAR_rafael_franco_desc communism marxism
+@ruling PAR PAR_Eusebio_Ayala CBIO_PAR_Eusebio_Ayala_desc democratic liberalism
+@both PAR PAR_juan_natalicio_gonzalez CBIO_PAR_juan_natalicio_gonzalez_desc fascism rexism
+@both PAR PAR_higinio_morinigo CBIO_PAR_higinio_morinigo_desc neutrality despotism
+@army PAR PAR_Jose_Felix_Estigarribia CBIO_PAR_Jose_Felix_Estigarribia_desc
+@army PAR PAR_higinio_morinigo CBIO_PAR_higinio_morinigo_desc
+@army PAR PAR_rafael_franco CBIO_PAR_rafael_franco_desc
+}
+}
+PER = {
+if = { limit = { tag = PER original_tag = PER }
+@ruling PER PER_iraj_eskandari CBIO_PER_iraj_eskandari_desc communism marxism
+@ruling PER PER_ruhollah_khomeini CBIO_PER_ruhollah_khomeini_desc communism marxism
+@ruling PER PER_soleiman_eskandari CBIO_PER_soleiman_eskandari_desc communism marxism
+@ruling PER PER_mohammad_ali_foroughi CBIO_PER_mohammad_ali_foroughi_desc democratic conservatism
+@ruling PER PER_mohammad_mosaddegh CBIO_PER_mohammad_mosaddegh_desc democratic conservatism
+@ruling PER PER_zia_ol_din_tabatabee CBIO_PER_zia_ol_din_tabatabee_desc democratic conservatism
+@ruling PER PER_mohammad_hassan_mirza CBIO_PER_mohammad_hassan_mirza_desc neutrality despotism
+if = { limit = { has_character = PER_mohammed_reza_pahlavi has_dlc = "Graveyard of Empires" }
+    if = { limit = { has_government = neutrality has_country_leader_ideology = despotism }
+     if = { limit = { has_country_leader = { character = PER_mohammed_reza_pahlavi ruling_only = yes } PER_mohammed_reza_pahlavi = { is_character = PER_mohammed_reza_pahlavi owner = { tag = PER } has_ideology = despotism } }
+      set_country_leader_description = { desc = "CBX_UNIFIED_PER_CROWN_046" }
+     }
+    }
+}
+@ruling PER PER_reza_shah_pahlavi PER_reza_shah_pahlavi_desc neutrality despotism
+@army PER PER_ahmad_amir_ahmadi CBIO_PER_ahmad_amir_ahmadi_desc
+@army PER PER_ali_akbar_derakhshani CBIO_HOI120_derakhshani_desc
+@army PER PER_assadollah_hosseinpoor CBIO_HOI120_hosseinpour_desc
+@army PER PER_bahram_aryana CBIO_PER_bahram_aryana_desc
+@army PER PER_fazlollah_zahedi CBIO_PER_fazlollah_zahedi_desc
+@army PER PER_gholam_ali_oveissi CBIO_PER_gholam_ali_oveissi_desc
+@army PER PER_ghulam_yahya_daneshian CBIO_PER_ghulam_yahya_daneshian_desc
+@army PER PER_haj_ali_razmara CBIO_HOI120_razmara_desc
+@army PER PER_hasan_arfa CBIO_PER_hasan_arfa_desc
+@army PER PER_jafar_kavian CBIO_PER_jafar_kavian_desc
+@army PER PER_reza_shah_pahlavi CBIO_PER_reza_shah_pahlavi_desc
+@navy PER PER_abdollah_zelli CBIO_HOI120_abdollah_zelli_desc
+@navy PER PER_gholamali_bayandor CBIO_PER_gholamali_bayandor_desc
+}
+}
+PHI = {
+if = { limit = { tag = PHI original_tag = PHI }
+if = { limit = { has_character = USA_douglas_macarthur USA = { NOT = { has_character = USA_douglas_macarthur } } }
+    USA_douglas_macarthur = {
+     if = { limit = { is_character = USA_douglas_macarthur is_unit_leader = yes is_army_leader = yes owner = { tag = PHI } }
+      set_leader_description = "CBIO_USA_douglas_macarthur_desc"
+     }
+    }
+}
+@ruling PHI PHI_cristanto_evangelista CBIO_PHI_cristanto_evangelista_desc communism marxism
+@ruling PHI PHI_manuel_luis_quezon PHI_manuel_luis_quezon_desc democratic conservatism
+@ruling PHI PHI_artemio_ricarte CBIO_PHI_artemio_ricarte_desc fascism fascism_ideology
+@ruling PHI PHI_emilio_aguinaldo CBIO_PHI_emilio_aguinaldo_desc neutrality despotism
+@army PHI PHI_edward_king CBIO_PHI_edward_king_desc
+@army PHI PHI_iwaichi_fujiwara CBIO_PHI_iwaichi_fujiwara_desc
+@army PHI PHI_luis_taruc CBIO_PHI_luis_taruc_desc
+@army PHI PHI_ramon_magsaysay CBIO_PHI_ramon_magsaysay_desc
+@army PHI PHI_vicente_p_lim CBIO_PHI_vicente_p_lim_desc
+@army PHI PHI_yuitsu_tsuchihashi CBIO_PHI_yuitsu_tsuchihashi_desc
+@navy PHI PHI_enrique_jurado CBIO_PHI_enrique_jurado_desc
+@navy PHI PHI_infante_juan_iii CBIO_PHI_infante_juan_iii_desc
+@navy PHI PHI_john_wilkes CBIO_PHI_john_wilkes_desc
+@navy PHI PHI_jose_v_andrada CBIO_PHI_jose_v_andrada_desc
+@navy PHI PHI_okawachi_denshichi CBIO_PHI_okawachi_denshichi_desc
+@navy PHI PHI_thomas_hart CBIO_PHI_thomas_hart_desc
+@army PHI USA_jonathan_wainwright CBIO_USA_jonathan_wainwright_desc
+}
+}
+POK = {
+if = { limit = { tag = POK original_tag = POK }
+@ruling POK INS_syarif_muhammad_alkadrie CBIO_INS_syarif_muhammad_alkadrie_desc neutrality despotism
+}
+}
+POL = {
+if = { limit = { tag = POL original_tag = POL }
+@ruling POL POL_wladyslaw_gomulka CBIO_POL_wladyslaw_gomulka_desc communism leninism
+@ruling POL POL_maria_koszutska CBIO_POL_maria_koszutska_desc communism marxism
+@ruling POL POL_wladyslaw_raczkiewicz CBIO_POL_wladyslaw_raczkiewicz_desc democratic liberalism
+@ruling POL POL_stanislaw_mikolajczyk CBIO_POL_stanislaw_mikolajczyk_desc democratic socialism
+@ruling POL POL_wincenty_witos CBIO_POL_wincenty_witos_desc democratic socialism
+@ruling POL POL_boleslaw_piasecki CBIO_POL_boleslaw_piasecki_desc fascism falangism
+@ruling POL POL_roman_dmowski CBIO_POL_roman_dmowski_desc fascism fascism_ideology
+@ruling POL POL_pavel_bermondt_avalov CBIO_POL_pavel_bermondt_avalov_desc fascism gen_nazism
+@ruling POL POL_anna_andersson CBIO_POL_anna_andersson_desc neutrality despotism
+@ruling POL POL_friedrich_christian CBIO_POL_friedrich_christian_desc neutrality despotism
+@ruling POL POL_karl_albrecht CBIO_POL_karl_albrecht_desc neutrality despotism
+@ruling POL POL_sejmik_regency CBIO_POL_sejmik_regency_desc neutrality despotism
+@ruling POL POL_wojtek CBIO_POL_wojtek_desc neutrality despotism
+@ruling POL POL_boleslaw_wieniawa_glugoszowski CBIO_POL_boleslaw_wieniawa_glugoszowski_desc neutrality oligarchism
+@ruling POL POL_ignacy_moscicki CBIO_POL_ignacy_moscicki_desc neutrality oligarchism
+@ruling POL POL_witold_pilecki CBIO_POL_witold_pilecki_desc neutrality oligarchism
+@ruling POL POL_wladyslaw_sikorski CBIO_POL_wladyslaw_sikorski_desc neutrality oligarchism
+@army POL POL_boleslaw_wieniawa_glugoszowski CBIO_POL_boleslaw_wieniawa_glugoszowski_desc
+@army POL POL_edward_rydzsmigly CBIO_POL_edward_rydzsmigly_desc
+@army POL POL_jozef_haller CBIO_POL_jozef_haller_desc
+@army POL POL_kazimierz_sosnkowski CBIO_POL_kazimierz_sosnkowski_desc
+@army POL POL_lucjan_zeligowski CBIO_POL_lucjan_zeligowski_desc
+@army POL POL_marian_kukiel CBIO_POL_marian_kukiel_desc
+@army POL POL_roman_abraham CBIO_POL_roman_abraham_desc
+@army POL POL_rudinger_von_der_goltz CBIO_POL_rudinger_von_der_goltz_desc
+@army POL POL_stanislaw_kopanski CBIO_POL_stanislaw_kopanski_desc
+@army POL POL_stanislaw_sosabowski CBIO_POL_stanislaw_sosabowski_desc
+@army POL POL_tadeusz_kutrzeba CBIO_POL_tadeusz_kutrzeba_desc
+@army POL POL_vladislav_korchits CBIO_POL_vladislav_korchits_desc
+@army POL POL_wincenty_kowalski CBIO_POL_wincenty_kowalski_desc
+@army POL POL_witold_pilecki CBIO_POL_witold_pilecki_desc
+@army POL POL_wladyslaw_anders CBIO_POL_wladyslaw_anders_desc
+@army POL POL_wladyslaw_bortnowski CBIO_POL_wladyslaw_bortnowski_desc
+@army POL POL_wladyslaw_sikorski CBIO_POL_wladyslaw_sikorski_desc
+@army POL POL_wojtek CBIO_POL_wojtek_desc
+@navy POL POL_jozef_unrug CBIO_POL_jozef_unrug_desc
+@navy POL POL_karol_korytowski CBIO_POL_karol_korytowski_desc
+@navy POL POL_stefan_frankowski CBIO_POL_stefan_frankowski_desc
+}
+}
+POR = {
+if = { limit = { tag = POR original_tag = POR }
+@ruling POR POR_bento_goncalves CBIO_POR_bento_goncalves_desc communism marxism
+@ruling POR POR_jose_norton_de_matos CBIO_POR_jose_norton_de_matos_desc democratic liberalism
+@ruling POR POR_rolao_preto CBIO_POR_rolao_preto_desc fascism fascism_ideology
+@ruling POR POR_antonio_de_oliveira_salazar CBIO_POR_antonio_de_oliveira_salazar_desc neutrality despotism
+@army POR POR_jose_vicente_de_freitas CBIO_POR_jose_vicente_de_freitas_desc
+@army POR POR_luis_augusto_ferreira_martins CBIO_POR_luis_augusto_ferreira_martins_desc
+@army POR POR_raul_augusto_esteves CBIO_POR_raul_augusto_esteves_desc
+@navy POR POR_jose_mendes_cabecadas CBIO_POR_jose_mendes_cabecadas_desc
+}
+}
+PRC = {
+if = { limit = { tag = PRC original_tag = PRC }
+@ruling PRC PRC_mao_zedong PRC_mao_zedong_leader_desc communism marxism
+@ruling PRC PRC_zhang_wentian PRC_zhang_wentian_leader_desc communism marxism
+@both PRC PRC_luo_zhao PRC_luo_zhao_leader_desc fascism fascism_ideology
+@both PRC PRC_liang_ma PRC_liang_ma_leader_desc neutrality oligarchism
+@army PRC PRC_bo_gu PRC_bo_gu_commander_desc
+@army PRC PRC_chen_geng PRC_chen_geng_commander_desc
+@army PRC PRC_chen_yi PRC_chen_yi_commander_desc
+@army PRC PRC_cheng_zihua PRC_cheng_zihua_commander_desc
+@army PRC PRC_deng_zihiu PRC_deng_zihiu_commander_desc
+@army PRC PRC_gao_gang PRC_gao_gang_commander_desc
+@army PRC PRC_he_long PRC_he_long_commander_desc
+@army PRC PRC_li_zhen PRC_li_zhen_commander_desc
+@army PRC PRC_lin_biao PRC_lin_biao_commander_desc
+@army PRC PRC_liu_bocheng PRC_liu_bocheng_commander_desc
+@army PRC PRC_lu_sheng PRC_lu_sheng_commander_desc
+@army PRC PRC_luo_ronghuan PRC_luo_ronghuan_commander_desc
+@army PRC PRC_luo_ruiqing PRC_luo_ruiqing_commander_desc
+@army PRC PRC_mao_zedong PRC_mao_zedong_commander_desc
+@army PRC PRC_nie_rongzhen PRC_nie_rongzhen_commander_desc
+@army PRC PRC_otto_braun PRC_otto_braun_commander_desc
+@army PRC PRC_peng_dehuai PRC_peng_dehuai_commander_desc
+@army PRC PRC_su_yu PRC_su_yu_commander_desc
+@army PRC PRC_ulanhu PRC_ulanhu_commander_desc
+@army PRC PRC_xiao_ke PRC_xiao_ke_commander_desc
+@army PRC PRC_ye_jianying PRC_ye_jianying_commander_desc
+@army PRC PRC_ye_ting PRC_ye_ting_commander_desc
+@army PRC PRC_zhang_dingcheng PRC_zhang_dingcheng_commander_desc
+@army PRC PRC_zhang_guotao PRC_zhang_guotao_commander_desc
+@army PRC PRC_zhang_qinqiu PRC_zhang_qinqiu_commander_desc
+@army PRC PRC_zhang_yunyi PRC_zhang_yunyi_commander_desc
+@army PRC PRC_zhang_zongxun PRC_zhang_zongxun_commander_desc
+@army PRC PRC_zhu_de PRC_zhu_de_commander_desc
+@army PRC PRC_ziao_jingguang PRC_ziao_jingguang_commander_desc
+@army PRC PRC_zuo_quan PRC_zuo_quan_commander_desc
+@navy PRC PRC_rao_shoukun PRC_rao_shoukun_admiral_desc
+@navy PRC PRC_su_zhenhua PRC_su_zhenhua_admiral_desc
+}
+}
+PRE = {
+if = { limit = { tag = PRE original_tag = PRE }
+@army PRE PRE_eitel_friedrich CBIO_PRE_eitel_friedrich_desc
+@ruling PRE PRE_eitel_friedrich CBIO_PRE_eitel_friedrich_desc neutrality despotism
+}
+}
+PRU = {
+if = { limit = { tag = PRU original_tag = PRU }
+@ruling PRU PRU_manuel_prado_ugarteche CBIO_PRU_manuel_prado_ugarteche_desc fascism fascism_ideology
+@ruling PRU PRU_Óscar_benavides CBIO_PRU_oscar_benavides_larrea_desc fascism fascism_ideology
+}
+}
+RAJ = {
+if = { limit = { tag = RAJ original_tag = RAJ }
+if = { limit = { NOT = { has_dlc = "Graveyard of Empires" } exists = yes has_government = neutrality has_country_leader_ideology = despotism has_character = RAJ_lord_linlithgow
+ has_country_leader = { character = RAJ_lord_linlithgow ruling_only = yes }
+ RAJ_lord_linlithgow = { is_character = RAJ_lord_linlithgow owner = { tag = RAJ original_tag = RAJ } has_ideology = despotism is_country_leader = yes } }
+ set_country_leader_description = { desc = "CBIO_RAJ_lord_linlithgow_desc" }
+}
+@both RAJ RAJ_p_krishna_pillai CBIO_RAJ_p_krishna_pillai_desc communism marxism
+@ruling RAJ RAJ_mahatma_mohandas_gandhi CBIO_RAJ_mahatma_mohandas_gandhi_desc democratic liberalism
+@ruling RAJ RAJ_v_d_savarkar CBIO_RAJ_v_d_savarkar_desc fascism fascism_ideology
+@ruling RAJ RAJ_freeman_freeman_thomas CBIO_RAJ_freeman_freeman_thomas_desc neutrality centrism
+@ruling RAJ RAJ_lord_linlithgow RAJ_lord_linlithgow_desc neutrality centrism
+@army RAJ RAJ_GOE_arcot_doraiswamy_loganadan CBIO_RAJ_GOE_arcot_doraiswamy_loganadan_desc
+@army RAJ RAJ_GOE_ishar_singh CBIO_RAJ_GOE_ishar_singh_desc
+@army RAJ RAJ_GOE_kodandera_subayya_thimayya CBIO_RAJ_GOE_kodandera_subayya_thimayya_desc
+@army RAJ RAJ_GOE_mohammad_usman CBIO_RAJ_GOE_mohammad_usman_desc
+@army RAJ RAJ_GOE_mohammed_zaman_kiani CBIO_RAJ_GOE_mohammed_zaman_kiani_desc
+@army RAJ RAJ_GOE_montagu_stopford CBIO_RAJ_GOE_montagu_stopford_desc
+@army RAJ RAJ_GOE_muhammad_ayub_khan CBIO_RAJ_GOE_muhammad_ayub_khan_desc
+@army RAJ RAJ_GOE_muhammad_musa CBIO_RAJ_GOE_muhammad_musa_desc
+@army RAJ RAJ_GOE_parkash_singh CBIO_RAJ_GOE_parkash_singh_desc
+@army RAJ RAJ_GOE_rajendrasinhji_jadeja CBIO_RAJ_GOE_rajendrasinhji_jadeja_desc
+@army RAJ RAJ_GOE_sam_manekshaw CBIO_RAJ_GOE_sam_manekshaw_desc
+@army RAJ RAJ_GOE_shah_nawaz_khan CBIO_RAJ_GOE_shah_nawaz_khan_desc
+@army RAJ RAJ_GOE_yahya_khan CBIO_RAJ_GOE_yahya_khan_desc
+@army RAJ RAJ_douglas_gracey CBIO_RAJ_douglas_gracey_desc
+@army RAJ RAJ_frank_messervy CBIO_RAJ_frank_messervy_desc
+@army RAJ RAJ_kodandera_cariappa CBIO_RAJ_kodandera_cariappa_desc
+@army RAJ RAJ_noel_beresfordpeirse CBIO_RAJ_noel_beresfordpeirse_desc
+@army RAJ RAJ_subhas_chanda_bose CBIO_RAJ_subhas_chanda_bose_desc
+@navy RAJ RAJ_herbert_fitzherbert CBIO_RAJ_herbert_fitzherbert_desc
+}
+}
+RAP = {
+if = { limit = { tag = RAP original_tag = RAP }
+@ruling RAP RAP_juan_tepano CBIO_RAP_juan_tepano_desc democratic conservatism
+@ruling RAP RAP_valentino_riroroko_tuki CBIO_HOI120_valentino_riroroko_tuki_desc neutrality despotism
+}
+}
+RAS = {
+if = { limit = { tag = RAS original_tag = RAS }
+@army RAS RAJ_chithira_thirunal_balarma_varma CBIO_RAJ_chithira_thirunal_balarma_varma_desc
+@ruling RAS RAJ_chithira_thirunal_balarma_varma CBIO_RAJ_chithira_thirunal_balarma_varma_desc neutrality despotism
+}
+}
+RHI = {
+if = { limit = { tag = RHI original_tag = RHI }
+@ruling RHI RHI_josef_friedrich_matthes CBIO_RHI_josef_friedrich_matthes_desc democratic socialism
+}
+}
+RIF = {
+if = { limit = { tag = RIF original_tag = RIF }
+@ruling RIF RIF_abd_el_krim CBIO_RIF_abd_el_krim_desc neutrality despotism
+}
+}
+RJP = {
+if = { limit = { tag = RJP original_tag = RJP }
+@army RJP RAJ_umed_singh CBIO_RAJ_umed_singh_desc
+@ruling RJP RAJ_umed_singh CBIO_RAJ_umed_singh_desc neutrality despotism
+}
+}
+RKA = {
+if = { limit = { tag = RKA original_tag = RKA }
+@ruling RKA RKA_heinrich_schnee CBIO_RKA_heinrich_schnee_desc fascism nazism
+}
+}
+RKB = {
+if = { limit = { tag = RKB original_tag = RKB }
+@ruling RKB RKB_josef_grohe CBIO_RKB_josef_grohe_desc fascism nazism
+}
+}
+RKH = {
+if = { limit = { tag = RKH original_tag = RKH }
+@ruling RKH GER_konstantin_von_neurath GER_konstantin_von_neurath_desc fascism nazism
+@army RKH RKH_erich_friderici CBIO_RKH_erich_friderici_desc
+@army RKH RKH_jaroslav_eminger CBIO_RKH_jaroslav_eminger_desc
+}
+}
+RKI = {
+if = { limit = { tag = RKI original_tag = RKI }
+@ruling RKI GER_walter_warlimont CBIO_GER_walter_warlimont_desc fascism nazism
+}
+}
+RKK = {
+if = { limit = { tag = RKK original_tag = RKK }
+@ruling RKK RKK_arno_schickedanz CBIO_RKK_arno_schickedanz_desc fascism nazism
+}
+}
+RKM = {
+if = { limit = { tag = RKM original_tag = RKM }
+@ruling RKM RKM_siegfried_kasche CBIO_RKM_siegfried_kasche_desc fascism nazism
+}
+}
+RKO = {
+if = { limit = { tag = RKO original_tag = RKO }
+@ruling RKO RKO_hinrich_lohse CBIO_RKO_hinrich_lohse_desc fascism nazism
+}
+}
+RKT = {
+if = { limit = { tag = RKT original_tag = RKT }
+@ruling RKT RKT_weli_kayum_khan CBIO_RKT_weli_kayum_khan_desc fascism nazism
+}
+}
+RKU = {
+if = { limit = { tag = RKU original_tag = RKU }
+@ruling RKU RKU_erich_koch CBIO_RKU_erich_koch_desc fascism nazism
+}
+}
+RNA = {
+if = { limit = { tag = RNA original_tag = RNA }
+@ruling RNA RNA_theodor_seitz CBIO_RNA_theodor_seitz_desc fascism nazism
+}
+}
+RNG = {
+if = { limit = { tag = RNG original_tag = RNG }
+@ruling RNG RNG_sun_dianying CBIO_RNG_sun_dianying_desc neutrality despotism
+}
+}
+ROM = {
+if = { limit = { tag = ROM original_tag = ROM }
+@ruling ROM ROM_constantin_ion_parhon CBIO_ROM_constantin_ion_parhon_desc communism leninism
+@ruling ROM ROM_petru_groza CBIO_ROM_petru_groza_desc communism marxism
+@ruling ROM ROM_boris_stefanov CBIO_HOI120_stefanov_desc communism stalinism
+@ruling ROM ROM_gheorghe_tatarescu CBIO_ROM_gheorghe_tatarescu_desc democratic conservatism
+@ruling ROM ROM_constantin_bratianu CBIO_HOI120_bratianu_desc democratic liberalism
+@ruling ROM ROM_king_michael CBIO_ROM_king_michael_desc democratic liberalism
+@ruling ROM ROM_corneliu_codreanu CBIO_ROM_corneliu_codreanu_desc fascism fascism_ideology
+@ruling ROM ROM_horia_sima CBIO_HOI120_sima_desc fascism fascism_ideology
+@ruling ROM ROM_octavian_goga CBIO_ROM_octavian_goga_desc fascism fascism_ideology
+@ruling ROM ROM_carol_ii CBIO_ROM_carol_ii_desc neutrality despotism
+@ruling ROM ROM_king_michael CBIO_ROM_king_michael_desc neutrality despotism
+@army ROM ROM_constantin_atanasescu CBIO_HOI120_constantin_atanasescu_desc
+@army ROM ROM_constantin_constantinescu_claps CBIO_HOI120_constantin_constantinescu_claps_desc
+@army ROM ROM_constantin_prezan CBIO_HOI120_constantin_prezan_desc
+@army ROM ROM_constantin_sanatescu CBIO_ROM_constantin_sanatescu_desc
+@army ROM ROM_emil_bodnaras CBIO_HOI120_emil_bodnaras_desc
+@army ROM ROM_gheorghe_argeseanu CBIO_ROM_gheorghe_argeseanu_desc
+@army ROM ROM_gheorghe_avramescu CBIO_ROM_gheorghe_avramescu_desc
+@army ROM ROM_grigore_georgescu CBIO_HOI120_georgescu_desc
+@army ROM ROM_ioan_mihail_racovita CBIO_ROM_ioan_mihail_racovita_desc
+@army ROM ROM_ion_antonescu CBIO_ROM_ion_antonescu_desc
+@army ROM ROM_iosif_iacobici CBIO_HOI120_iosif_iacobici_desc
+@army ROM ROM_nicolae_ciuperca CBIO_HOI120_nicolae_ciuperca_desc
+@army ROM ROM_nicolae_radescu CBIO_HOI120_radescu_desc
+@army ROM ROM_petre_dumitrescu CBIO_ROM_petre_dumitrescu_desc
+@army ROM ROM_vasile_atanasiu CBIO_HOI120_vasile_atanasiu_desc
+@navy ROM ROM_eugen_rosca CBIO_HOI120_eugen_rosca_desc
+@navy ROM ROM_horia_macellariu CBIO_ROM_horia_macellariu_desc
+@navy ROM ROM_petre_barbureanu CBIO_HOI120_petre_barbureanu_desc
+@navy ROM ROM_victor_schmidt CBIO_HOI120_victor_schmidt_desc
+}
+}
+RUT = {
+if = { limit = { tag = RUT original_tag = RUT }
+@army RUT RUT_sergei_fedorovich_efremov CBIO_RUT_sergei_fedorovich_efremov_desc
+@army RUT RUT_vasily_zakharovich_filonovich CBIO_RUT_vasily_zakharovich_filonovich_desc
+@ruling RUT RUT_augustin_voloshyn CBIO_RUT_augustin_voloshyn_desc democratic conservatism
+@ruling RUT RUT_vasil_bilak CBIO_RUT_vasil_bilak_desc communism stalinism
+}
+}
+RWA = {
+if = { limit = { tag = RWA original_tag = RWA }
+@army RWA RWA_mutara_rudahigwa CBIO_RWA_mutara_rudahigwa_desc
+@ruling RWA RWA_mutara_rudahigwa CBIO_RWA_mutara_rudahigwa_desc neutrality despotism
+}
+}
+SAF = {
+if = { limit = { tag = SAF original_tag = SAF }
+@both SAF SAF_moses_kotane CBIO_SAF_moses_kotane_desc communism marxism
+@ruling SAF SAF_j_b_m_hertzog CBIO_SAF_j_b_m_hertzog_desc democratic conservatism
+@ruling SAF SAF_jan_smuts CBIO_SAF_jan_smuts_desc democratic conservatism
+@both SAF SAF_d_f_malan CBIO_SAF_d_f_malan_desc fascism fascism_ideology
+@both SAF SAF_pixley_ka_isaka_seme CBIO_SAF_pixley_ka_isaka_seme_desc neutrality centrism
+@army SAF SAF_george_edwin_brink CBIO_SAF_george_edwin_brink_desc
+@navy SAF SAF_guy_hallifax CBIO_SAF_guy_hallifax_desc
+}
+}
+SAU = {
+if = { limit = { tag = SAU original_tag = SAU }
+@ruling SAU SAU_abdulaziz_ibn_saud SAU_abdulaziz_ibn_saud_desc neutrality despotism
+}
+}
+SAX = {
+if = { limit = { tag = SAX original_tag = SAX }
+@ruling SAX SAX_george_of_saxony CBIO_SAX_george_of_saxony_desc neutrality despotism
+}
+}
+SHL = {
+if = { limit = { tag = SHL original_tag = SHL }
+@ruling SHL SHL_hermann_ludemann CBIO_SHL_hermann_ludemann_desc democratic socialism
+}
+}
+SHX = {
+if = { limit = { tag = SHX original_tag = SHX }
+@ruling SHX SHX_yan_xishan SHX_yan_xishan_desc neutrality despotism
+@army SHX SHX_wang_jingguo SHX_wang_jingguo_desc
+@army SHX CHI_fu_zuoyi CHI_fu_zuoyi_desc
+}
+}
+SIA = {
+if = { limit = { tag = SIA original_tag = SIA }
+@both SIA SIA_pridi_banomyong CBIO_SIA_pridi_banomyong_desc democratic socialism
+@ruling SIA SIA_plaek_phibunsongkhram CBIO_SIA_plaek_phibunsongkhram_desc fascism fascism_ideology
+@ruling SIA SIA_phraya_phahon CBIO_SIA_phraya_phahon_desc neutrality despotism
+@army SIA SIA_aditya_dibabha CBIO_SIA_aditya_dibabha_desc
+@army SIA SIA_adul_aduldejajaras CBIO_SIA_adul_aduldejajaras_desc
+@army SIA SIA_bowardej CBIO_SIA_bowardej_desc
+@army SIA SIA_charun_rattanakun_seriroengrit CBIO_SIA_charun_rattanakun_seriroengrit_desc
+@army SIA SIA_jira_wichitsongkhram CBIO_SIA_jira_wichitsongkhram_desc
+@army SIA SIA_luang_chawengsaksongkhram CBIO_SIA_luang_chawengsaksongkhram_desc
+@army SIA SIA_luang_haansongkhram CBIO_SIA_luang_haansongkhram_desc
+@army SIA SIA_mangkorn_phromyothi CBIO_SIA_mangkorn_phromyothi_desc
+@army SIA SIA_phichit_kriangsakphichit CBIO_SIA_phichit_kriangsakphichit_desc
+@army SIA SIA_phin_choonhavan CBIO_SIA_phin_choonhavan_desc
+@army SIA SIA_phraya_songsuradet CBIO_SIA_phraya_songsuradet_desc
+@army SIA SIA_plaek_phibunsongkhram CBIO_SIA_plaek_phibunsongkhram_desc
+@army SIA SIA_prince_subhasvasti CBIO_HOI120_subhasvasti_desc
+@army SIA SIA_rangsit_prayurasakdi CBIO_SIA_rangsit_prayurasakdi_desc
+@army SIA SIA_tiang_sirikhan CBIO_SIA_tiang_sirikhan_desc
+@navy SIA SIA_luang_subhachalasai CBIO_SIA_luang_subhachalasai_desc
+@navy SIA SIA_prayoon_yuthasastrkosol CBIO_SIA_prayoon_yuthasastrkosol_desc
+@navy SIA SIA_sindh_kamalanavin CBIO_SIA_sindh_kamalanavin_desc
+}
+}
+SIC = {
+if = { limit = { tag = SIC original_tag = SIC }
+@ruling SIC SIC_liu_xiang SIC_liu_xiang_desc neutrality despotism
+@ruling SIC SIC_yang_sen SIC_yang_sen_desc neutrality despotism
+@army SIC SIC_liu_wenhui SIC_liu_wenhui_desc
+@army SIC SIC_liu_xiang SIC_liu_xiang_desc
+@army SIC SIC_yang_sen SIC_yang_sen_desc
+@army SIC CHI_gu_zhutong CHI_gu_zhutong_desc
+}
+}
+SIK = {
+if = { limit = { tag = SIK original_tag = SIK }
+@ruling SIK SIK_sheng_shicai SIK_sheng_shicai_desc communism stalinism
+@ruling SIK SIK_sheng_shicai SIK_sheng_shicai_desc democratic socialism
+@ruling SIK SIK_sheng_shicai SIK_sheng_shicai_desc fascism rexism
+@ruling SIK SIK_sheng_shicai SIK_sheng_shicai_desc neutrality despotism
+@army SIK SIK_chiang_yufen SIK_chiang_yufen_desc
+@army SIK SIK_sheng_shiqi SIK_sheng_shiqi_desc
+}
+}
+SIL = {
+if = { limit = { tag = SIL original_tag = SIL }
+@ruling SIL SIL_alexander_hochberg CBIO_SIL_alexander_hochberg_desc neutrality despotism
+@ruling SIL SIL_jozsef_kozdon CBIO_SIL_jozsef_kozdon_desc democratic socialism
+}
+}
+SLO = {
+if = { limit = { tag = SLO original_tag = SLO }
+@ruling SLO SLO_karol_smidke CBIO_SLO_karol_smidke_desc communism stalinism
+@ruling SLO SLO_jan_ursiny CBIO_SLO_jan_ursiny_desc democratic conservatism
+@ruling SLO SLO_jozef_tiso CBIO_SLO_jozef_tiso_desc fascism fascism_ideology
+@ruling SLO SLO_vojtech_tuka CBIO_SLO_vojtech_tuka_desc fascism gen_nazism
+@ruling SLO SLO_jozef_tiso CBIO_SLO_jozef_tiso_desc neutrality despotism
+@army SLO SLO_augustin_malar CBIO_SLO_augustin_malar_desc
+@army SLO SLO_jozef_turanec CBIO_SLO_jozef_turanec_desc
+@army SLO SLO_rudolf_viest CBIO_SLO_rudolf_viest_desc
+@army SLO SLO_stefan_jurech CBIO_SLO_stefan_jurech_desc
+@army SLO SLO_vojtech_tuka CBIO_SLO_vojtech_tuka_desc
+}
+}
+SND = {
+if = { limit = { tag = SND original_tag = SND }
+@ruling SND SND_han_fuju SND_han_fuju_desc neutrality despotism
+@army SND SND_han_fuju SND_han_fuju_desc
+@army SND CHI_sun_tongxuan CHI_sun_tongxuan_desc
+}
+}
+SOK = {
+if = { limit = { tag = SOK original_tag = SOK }
+@ruling SOK SOK_siddiq_abubakar CBIO_SOK_siddiq_abubakar_desc neutrality despotism
+}
+}
+SOV = {
+if = { limit = { tag = SOV original_tag = SOV }
+@ruling SOV SOV_iosif_stalin SOV_iosif_stalin_desc communism stalinism
+@both SOV SOV_aleksandr_kerensky CBIO_SOV_aleksandr_kerensky_desc democratic socialism
+@both SOV SOV_konstantin_rodzayevsky CBIO_SOV_konstantin_rodzayevsky_desc fascism fascism_ideology
+@ruling SOV SOV_metropolitan_meletius CBIO_SOV_metropolitan_meletius_desc neutrality despotism
+@ruling SOV SOV_provisional_government CBIO_SOV_provisional_government_desc neutrality despotism
+@ruling SOV SOV_tsar_vladimir_kirillovich CBIO_SOV_tsar_vladimir_kirillovich_desc neutrality despotism
+@army SOV SOV_aleksandr_cherepanov CBIO_SOV_aleksandr_cherepanov_desc
+@army SOV SOV_aleksandr_gorbatov CBIO_SOV_aleksandr_gorbatov_desc
+@army SOV SOV_aleksandr_rodzyanko CBIO_SOV_aleksandr_rodzyanko_desc
+@army SOV SOV_aleksandr_vasilevsky CBIO_SOV_aleksandr_vasilevsky_desc
+@army SOV SOV_aleksandr_yegorov CBIO_SOV_aleksandr_yegorov_desc
+@army SOV SOV_andrey_grechko CBIO_SOV_andrey_grechko_desc
+@army SOV SOV_andrey_shkuro CBIO_SOV_andrey_shkuro_desc
+@army SOV SOV_andrey_vlasov CBIO_SOV_andrey_vlasov_desc
+@army SOV SOV_andrey_yeryomenko CBIO_SOV_andrey_yeryomenko_desc
+@army SOV SOV_anton_denikin CBIO_SOV_anton_denikin_desc
+@army SOV SOV_boris_shaposhnikov CBIO_SOV_boris_shaposhnikov_desc
+@army SOV SOV_bronislav_kaminski CBIO_SOV_bronislav_kaminski_desc
+@army SOV SOV_dmitry_lelyushenko CBIO_SOV_dmitry_lelyushenko_desc
+@army SOV SOV_filipp_golikov CBIO_SOV_filipp_golikov_desc
+@army SOV SOV_georgy_zakharov CBIO_SOV_georgy_zakharov_desc
+@army SOV SOV_georgy_zhukov CBIO_SOV_georgy_zhukov_desc
+@army SOV SOV_grigory_kulik CBIO_SOV_grigory_kulik_desc
+@army SOV SOV_issa_pliyev CBIO_SOV_issa_pliyev_desc
+@army SOV SOV_ivan_chernyakhovsky CBIO_SOV_ivan_chernyakhovsky_desc
+@army SOV SOV_ivan_fedyuninsky CBIO_SOV_ivan_fedyuninsky_desc
+@army SOV SOV_ivan_konev CBIO_SOV_ivan_konev_desc
+@army SOV SOV_kirill_meretskov CBIO_SOV_kirill_meretskov_desc
+@army SOV SOV_kirill_moskalenko CBIO_SOV_kirill_moskalenko_desc
+@army SOV SOV_kliment_voroshilov CBIO_SOV_kliment_voroshilov_desc
+@army SOV SOV_konstantin_nechayev CBIO_SOV_konstantin_nechayev_desc
+@army SOV SOV_konstantin_rokossovsky CBIO_SOV_konstantin_rokossovsky_desc
+@army SOV SOV_konstantin_voskoboinik CBIO_SOV_konstantin_voskoboinik_desc
+@army SOV SOV_kuzma_galitsky CBIO_SOV_kuzma_galitsky_desc
+@army SOV SOV_leonid_govorov CBIO_SOV_leonid_govorov_desc
+@army SOV SOV_lev_dovator CBIO_SOV_lev_dovator_desc
+@army SOV SOV_maks_reyter CBIO_SOV_maks_reyter_desc
+@army SOV SOV_maksim_purkayev CBIO_SOV_maksim_purkayev_desc
+@army SOV SOV_markian_popov CBIO_SOV_markian_popov_desc
+@army SOV SOV_mikhail_tukhachevsky CBIO_SOV_mikhail_tukhachevsky_desc
+@army SOV SOV_nikandr_chibisov CBIO_SOV_nikandr_chibisov_desc
+@army SOV SOV_nikolay_berzarin CBIO_SOV_nikolay_berzarin_desc
+@army SOV SOV_nikolay_vatutin CBIO_SOV_nikolay_vatutin_desc
+@army SOV SOV_pavel_rybalko CBIO_SOV_pavel_rybalko_desc
+@army SOV SOV_pyotr_krasnov CBIO_SOV_pyotr_krasnov_desc
+@army SOV SOV_rodion_malinovsky CBIO_SOV_rodion_malinovsky_desc
+@army SOV SOV_semyon_budyonny CBIO_SOV_semyon_budyonny_desc
+@army SOV SOV_semyon_timoshenko CBIO_SOV_semyon_timoshenko_desc
+@army SOV SOV_sidor_kovpak CBIO_SOV_sidor_kovpak_desc
+@army SOV SOV_vasily_blyukher CBIO_SOV_vasily_blyukher_desc
+@army SOV SOV_vasily_chuykov CBIO_SOV_vasily_chuykov_desc
+@army SOV SOV_vasily_korzh CBIO_SOV_vasily_korzh_desc
+@army SOV SOV_vasily_kuznetsov CBIO_SOV_vasily_kuznetsov_desc
+@army SOV SOV_vitaly_primakov CBIO_SOV_vitaly_primakov_desc
+@army SOV SOV_vladimir_kosmin CBIO_SOV_vladimir_kosmin_desc
+@army SOV SOV_yakov_cherevichenko CBIO_SOV_yakov_cherevichenko_desc
+@navy SOV SOV_arseny_golovko CBIO_SOV_arseny_golovko_desc
+@navy SOV SOV_filipp_oktyabrsky CBIO_SOV_filipp_oktyabrsky_desc
+@navy SOV SOV_gordey_levchenko CBIO_SOV_gordey_levchenko_desc
+@navy SOV SOV_sergey_gorshkov CBIO_SOV_sergey_gorshkov_desc
+@navy SOV SOV_vladimir_kasatonov CBIO_SOV_vladimir_kasatonov_desc
+}
+}
+SPR = {
+if = { limit = { tag = SPR original_tag = SPR }
+@ruling SPR SPR_jose_diaz CBIO_SPR_jose_diaz_desc communism stalinism
+@ruling SPR SPR_niceto_alcala_zamora CBIO_SPR_niceto_alcala_zamora_desc democratic conservatism
+@ruling SPR SPR_manuel_fal_conde CBIO_SPR_manuel_fal_conde_desc neutrality despotism
+@army SPR SPR_antonio_cordon_garcia CBIO_SPR_antonio_cordon_garcia_desc
+@army SPR SPR_enrique_lister CBIO_SPR_enrique_lister_desc
+@army SPR SPR_gonzalo_queipo_de_llano CBIO_SPR_gonzalo_queipo_de_llano_desc
+@army SPR SPR_jose_asensio_torrado CBIO_SPR_jose_asensio_torrado_desc
+@army SPR SPR_jose_miaja CBIO_SPR_jose_miaja_desc
+@army SPR SPR_jose_millan_astray CBIO_SPR_jose_millan_astray_desc
+@army SPR SPR_juan_modesto CBIO_SPR_juan_modesto_desc
+@army SPR SPR_mohamed_meziane CBIO_SPR_mohamed_meziane_desc
+@army SPR SPR_valentin_gonzalez CBIO_SPR_valentin_gonzalez_desc
+@army SPR SPR_vicente_rojo_lluch CBIO_SPR_vicente_rojo_lluch_desc
+@navy SPR SPR_miguel_buiza_fernandez_palacios CBIO_SPR_miguel_buiza_fernandez_palacios_desc
+@ruling SPR SPA_francisco_franco CBIO_SPA_francisco_franco_desc neutrality despotism
+@ruling SPR SPA_francisco_franco CBIO_SPA_francisco_franco_desc fascism fascism_ideology
+@ruling SPR SPA_jose_antonio_primo_de_rivera CBIO_SPA_jose_antonio_primo_de_rivera_desc fascism falangism
+@army SPR SPA_francisco_franco CBIO_SPA_francisco_franco_desc
+@army SPR SPA_juan_yague CBIO_SPA_juan_yague_desc
+@army SPR SPA_agustin_munoz_grandes CBIO_SPA_agustin_munoz_grandes_desc
+@navy SPR SPA_luis_carrero_blanco CBIO_SPA_luis_carrero_blanco_desc
+@army SPR SPA_emilio_mola CBIO_SPA_emilio_mola_desc
+@army SPR SPA_jose_enrique_varela CBIO_SPA_jose_enrique_varela_desc
+@army SPR SPA_miguel_cabanellas CBIO_SPA_miguel_cabanellas_desc
+@army SPR SPR_janos_galicz CBIO_SPR_janos_galicz_desc
+@army SPR SPR_mate_zalka CBIO_SPR_mate_zalka_desc
+}
+}
+SSI = {
+if = { limit = { tag = SSI original_tag = SSI }
+@ruling SSI INS_syarif_kasim CBIO_INS_syarif_kasim_desc neutrality despotism
+}
+}
+SWE = {
+if = { limit = { tag = SWE original_tag = SWE }
+@ruling SWE SWE_nils_flyg CBIO_SWE_nils_flyg_desc communism marxism
+@ruling SWE SWE_axel_pehrssonbramstorp CBIO_SWE_axel_pehrssonbramstorp_desc democratic liberalism
+@ruling SWE SWE_gosta_bagge CBIO_SWE_gosta_bagge_desc democratic liberalism
+@ruling SWE SWE_per_albin_hansson CBIO_SWE_per_albin_hansson_desc democratic socialism
+@army SWE SWE_archibald_douglas CBIO_SWE_archibald_douglas_desc
+@army SWE SWE_axel_ljungdahl CBIO_HOI120_axel_ljungdahl_desc
+@army SWE SWE_axel_rappe CBIO_SWE_axel_rappe_desc
+@army SWE SWE_carl_ehrensvard CBIO_SWE_carl_ehrensvard_desc
+@army SWE SWE_erik_af_edholm CBIO_HOI120_edholm_desc
+@army SWE SWE_ernst_linder CBIO_SWE_ernst_linder_desc
+@army SWE SWE_folke_hogberg CBIO_HOI120_folke_hogberg_desc
+@army SWE SWE_helge_jung CBIO_SWE_helge_jung_desc
+@army SWE SWE_olof_thornell CBIO_SWE_olof_thornell_desc
+@army SWE SWE_oscar_nygren CBIO_SWE_oscar_nygren_desc
+@army SWE SWE_per_sylvan CBIO_HOI120_per_sylvan_desc
+@navy SWE SWE_charles_de_champs CBIO_HOI120_charles_de_champs_desc
+@navy SWE SWE_claes_lindstrom CBIO_HOI120_claes_lindstrom_desc
+@navy SWE SWE_fabian_tamm CBIO_SWE_fabian_tamm_desc
+@navy SWE SWE_gosta_ehrensvard CBIO_HOI120_gosta_ehrensvard_desc
+@navy SWE SWE_helge_stromback CBIO_HOI120_helge_stromback_desc
+}
+}
+SWI = {
+if = { limit = { tag = SWI original_tag = SWI }
+@both SWI SWI_fritz_platten CBIO_SWI_fritz_platten_desc communism marxism
+@ruling SWI SWI_robert_tobler CBIO_SWI_robert_tobler_desc fascism fascism_ideology
+@ruling SWI SWI_rolf_henne CBIO_SWI_rolf_henne_desc fascism nazism
+@army SWI SWI_henri_guisan CBIO_SWI_henri_guisan_desc
+@army SWI SWI_jakob_huber CBIO_SWI_jakob_huber_desc
+@army SWI SWI_jakob_labhart CBIO_SWI_jakob_labhart_desc
+@army SWI SWI_max_waibel CBIO_SWI_max_waibel_desc
+@navy SWI SWI_georg_von_trapp CBIO_SWI_georg_von_trapp_desc
+}
+}
+SYR = {
+if = { limit = { tag = SYR original_tag = SYR }
+@ruling SYR SYR_mehemed_ali_abed CBIO_SYR_mehemed_ali_abed_desc democratic conservatism
+@both SYR SYR_hashim_al_atassi CBIO_SYR_hashim_al_atassi_desc neutrality oligarchism
+}
+}
+TAN = {
+if = { limit = { tag = TAN original_tag = TAN }
+@ruling TAN TAN_salchak_toka CBIO_TAN_salchak_toka_desc communism stalinism
+}
+}
+TAT = {
+if = { limit = { tag = TAT original_tag = TAT }
+@ruling TAT TAT_alexandr_alemasov CBIO_TAT_alexandr_alemasov_desc communism stalinism
+}
+}
+THU = {
+if = { limit = { tag = THU original_tag = THU }
+@ruling THU THU_erwin_baum CBIO_THU_erwin_baum_desc democratic conservatism
+}
+}
+TIB = {
+if = { limit = { tag = TIB original_tag = TIB }
+@both TIB TIB_phuntsok_wangyal CBIO_TIB_phuntsok_wangyal_desc communism marxism
+@both TIB TIB_langdun CBIO_TIB_langdun_desc democratic conservatism
+@both TIB TIB_thubten_kunpela CBIO_TIB_thubten_kunpela_desc fascism emperor_fascism
+@ruling TIB TIB_jamphel_yeshe_gyaltsen TIB_jamphel_yeshe_gyaltsen_desc neutrality despotism
+@army TIB TIB_tsarong_dzasa TIB_tsarong_dzasa_desc
+}
+}
+TNE = {
+if = { limit = { tag = TNE original_tag = TNE }
+@ruling TNE INS_iskandar_sjah CBIO_INS_iskandar_sjah_desc neutrality despotism
+}
+}
+TOS = {
+if = { limit = { tag = TOS original_tag = TOS }
+@ruling TOS TOS_joseph_ferdinand_von_habsburg CBIO_TOS_joseph_ferdinand_von_habsburg_desc neutrality despotism
+}
+}
+TTS = {
+if = { limit = { tag = TTS original_tag = TTS }
+@ruling TTS TTS_ferdinand_pius CBIO_TTS_ferdinand_pius_desc neutrality despotism
+}
+}
+TUR = {
+if = { limit = { tag = TUR original_tag = TUR }
+@both TUR TUR_sefik_husnu CBIO_TUR_sefik_husnu_desc communism stalinism
+@both TUR TUR_celal_bayar CBIO_TUR_celal_bayar_desc democratic conservatism
+@both TUR TUR_mehmet_recep_peker CBIO_TUR_mehmet_recep_peker_desc fascism fascism_ideology
+@ruling TUR TUR_ismet_inonu CBIO_TUR_ismet_inonu_desc neutrality despotism
+@ruling TUR TUR_mustafa_kemal_ataturk CBIO_TUR_mustafa_kemal_ataturk_desc neutrality despotism
+@army TUR TUR_abdurrahman_gurman CBIO_TUR_abdurrahman_gurman_desc
+@army TUR TUR_ahmet_fevzi_pasha CBIO_TUR_ahmet_fevzi_pasha_desc
+@army TUR TUR_cemil_cahit_toydemir CBIO_TUR_cemil_cahit_toydemir_desc
+@army TUR TUR_fahrettin_altay CBIO_TUR_fahrettin_altay_desc
+@army TUR TUR_fevzi_cakmak CBIO_TUR_fevzi_cakmak_desc
+@army TUR TUR_hayrullah_fisek CBIO_TUR_hayrullah_fisek_desc
+@army TUR TUR_izzettin_chalishlar CBIO_TUR_izzettin_calislar_desc
+@army TUR TUR_kazim_karabekir CBIO_TUR_kazim_karabekir_desc
+@army TUR TUR_kazim_orbay CBIO_TUR_kazim_orbay_desc
+@army TUR TUR_mehmet_esat_pasha CBIO_TUR_mehmet_esat_pasha_desc
+@army TUR TUR_mehmet_nuri_yamut CBIO_TUR_mehmet_nuri_yamut_desc
+@army TUR TUR_mehmet_salih_omurtak CBIO_TUR_mehmet_salih_omurtak_desc
+@army TUR TUR_mustafa_muglali CBIO_TUR_mustafa_muglali_desc
+@army TUR TUR_refet_pasha CBIO_TUR_refet_pasha_desc
+@navy TUR TUR_mehmet_ali_ulgen CBIO_TUR_mehmet_ali_ulgen_desc
+@navy TUR TUR_sadik_altincan CBIO_TUR_sadik_altincan_desc
+@navy TUR TUR_sukru_okan CBIO_TUR_sukru_okan_desc
+@army TUR GER_hans_von_luck CBIO_GER_hans_von_luck_desc
+@army TUR GER_wilhelm_ritter_von_thoma CBIO_GER_wilhelm_ritter_von_thoma_desc
+@navy TUR ITA_ferdinando_umberto_filippo_adalberto CBIO_ITA_ferdinando_umberto_filippo_adalberto_desc
+}
+}
+UBD = {
+if = { limit = { tag = UBD original_tag = UBD }
+@ruling UBD UBD_heinrich_schlobitten CBIO_UBD_heinrich_schlobitten_desc neutrality despotism
+}
+}
+UDM = {
+if = { limit = { tag = UDM original_tag = UDM }
+@ruling UDM UDM_boris CBIO_UDM_boris_desc communism stalinism
+}
+}
+UKR = {
+if = { limit = { tag = UKR original_tag = UKR }
+@army UKR UKR_mykhailo_omelianovych_pavlenko CBIO_UKR_mykhailo_omelianovych_pavlenko_desc
+@army UKR UKR_pavlo_shandruk CBIO_UKR_pavlo_shandruk_desc
+@ruling UKR UKR_kost_levytsky CBIO_UKR_kost_levytsky_desc democratic conservatism
+@ruling UKR UKR_nikita_krushchyov CBIO_UKR_nikita_krushchyov_desc communism marxism
+@ruling UKR UKR_stepan_bandera CBIO_UKR_stepan_bandera_desc fascism fascism_ideology
+}
+}
+URG = {
+if = { limit = { tag = URG original_tag = URG }
+@both URG URG_eugenio_gomez CBIO_URG_eugenio_gomez_desc communism stalinism
+@ruling URG URG_alfredo_baldomir_ferrari CBIO_URG_alfredo_baldomir_ferrari_desc democratic liberalism
+@both URG URG_arnulf_fuhrmann CBIO_URG_arnulf_fuhrmann_desc fascism nazism
+@ruling URG URG_gabriel_terra CBIO_URG_gabriel_terra_desc neutrality despotism
+@ruling URG URG_luis_alberto_herrera CBIO_URG_luis_alberto_herrera_desc neutrality moderatism
+@army URG URG_alfredo_baldomir_ferrari CBIO_URG_alfredo_baldomir_ferrari_desc
+@army URG URG_arnulf_fuhrmann CBIO_URG_arnulf_fuhrmann_desc
+}
+}
+USA = {
+if = { limit = { tag = USA original_tag = USA }
+if = { limit = { has_character = USA_douglas_macarthur PHI = { NOT = { has_character = USA_douglas_macarthur } } }
+    USA_douglas_macarthur = {
+     if = { limit = { is_character = USA_douglas_macarthur is_unit_leader = yes is_army_leader = yes owner = { tag = USA } }
+      set_leader_description = "CBIO_USA_douglas_macarthur_desc"
+     }
+    }
+}
+@both USA USA_earl_browder CBIO_USA_earl_browder_desc communism marxism
+@ruling USA USA_franklin_delano_roosevelt CBIO_USA_franklin_delano_roosevelt_desc democratic liberalism
+@both USA USA_william_dudley_pelley CBIO_USA_william_dudley_pelley_desc fascism fascism_ideology
+@both USA USA_carnot_wheeler CBIO_USA_carnot_wheeler_desc neutrality oligarchism
+@army USA USA_alexander_patch CBIO_USA_alexander_patch_desc
+@army USA USA_alexander_vandegrift CBIO_USA_alexander_vandegrift_desc
+@army USA USA_clarence_huebner CBIO_USA_clarence_huebner_desc
+@army USA USA_courtney_hodges CBIO_USA_courtney_hodges_desc
+@army USA USA_dwight_d_eisenhower CBIO_USA_dwight_d_eisenhower_desc
+@army USA USA_edward_brooks CBIO_USA_edward_brooks_desc
+@army USA USA_geoffrey_keyes CBIO_USA_geoffrey_keyes_desc
+@army USA USA_george_s_patton CBIO_USA_george_s_patton_desc
+@army USA USA_j_lawton_collins CBIO_USA_j_lawton_collins_desc
+@army USA USA_joseph_stilwell CBIO_USA_joseph_stilwell_desc
+@army USA USA_leonard_gerow CBIO_USA_leonard_gerow_desc
+@army USA USA_leslie_mcnair CBIO_USA_leslie_mcnair_desc
+@army USA USA_lloyd_fredendall CBIO_USA_lloyd_fredendall_desc
+@army USA USA_lucian_truscott CBIO_USA_lucian_truscott_desc
+@army USA USA_mark_clark CBIO_USA_mark_clark_desc
+@army USA USA_maurice_rose CBIO_USA_maurice_rose_desc
+@army USA USA_omar_bradley CBIO_USA_omar_bradley_desc
+@army USA USA_oscar_griswold CBIO_USA_oscar_griswold_desc
+@army USA USA_russell_hartle CBIO_USA_russell_hartle_desc
+@army USA USA_walter_krueger CBIO_USA_walter_krueger_desc
+@army USA USA_william_simpson CBIO_USA_william_simpson_desc
+@navy USA USA_arleigh_burke CBIO_USA_arleigh_burke_desc
+@navy USA USA_charles_m_cooke_jr CBIO_USA_charles_m_cooke_jr_desc
+@navy USA USA_chester_w_nimitz CBIO_USA_chester_w_nimitz_desc
+@navy USA USA_ernest_king CBIO_USA_ernest_king_desc
+@navy USA USA_frank_jack_fletcher CBIO_USA_frank_jack_fletcher_desc
+@navy USA USA_harold_rainsford_stark CBIO_USA_harold_rainsford_stark_desc
+@navy USA USA_raymond_a_spruance CBIO_USA_raymond_a_spruance_desc
+@navy USA USA_william_halsey_jr CBIO_USA_william_halsey_jr_desc
+}
+}
+VEN = {
+if = { limit = { tag = VEN original_tag = VEN }
+@both VEN VEN_juan_bautista_fuenmayor CBIO_VEN_juan_bautista_fuenmayor_desc communism marxism
+@both VEN VEN_luis_figueroa CBIO_VEN_luis_figueroa_desc democratic liberalism
+@ruling VEN VEN_eleazar_lópez_contreras CBIO_VEN_eleazar_lopez_contreras_desc fascism fascism_ideology
+@both VEN VEN_patricio_franco CBIO_VEN_patricio_franco_desc neutrality despotism
+}
+}
+VIN = {
+if = { limit = { tag = VIN original_tag = VIN }
+@ruling VIN VIN_ho_chi_minh CBIO_VIN_ho_chi_minh_desc communism marxism
+@ruling VIN VIN_ngo_dinh_diem CBIO_VIN_ngo_dinh_diem_desc democratic conservatism
+}
+}
+WIS = {
+if = { limit = { tag = WIS original_tag = WIS }
+@army WIS RAJ_pratap_singh_rao_gaekwad CBIO_RAJ_pratap_singh_rao_gaekwad_desc
+@ruling WIS RAJ_pratap_singh_rao_gaekwad CBIO_RAJ_pratap_singh_rao_gaekwad_desc neutrality despotism
+}
+}
+WUR = {
+if = { limit = { tag = WUR original_tag = WUR }
+@ruling WUR WUR_philipp_albrecht CBIO_WUR_philipp_albrecht_desc neutrality despotism
+}
+}
+XIC = {
+if = { limit = { tag = XIC original_tag = XIC }
+@ruling XIC CHI_zhang_xueliang CHI_zhang_xueliang_desc neutrality despotism
+@army XIC CHI_zhang_xueliang CHI_zhang_xueliang_desc
+}
+}
+XSM = {
+if = { limit = { tag = XSM original_tag = XSM }
+if = { limit = { NOT = { has_dlc = "No Compromise, No Surrender" } exists = yes has_character = XSM_ma_hongbin }
+ XSM_ma_hongbin = {
+  if = { limit = { is_character = XSM_ma_hongbin is_unit_leader = yes is_army_leader = yes owner = { tag = XSM original_tag = XSM } }
+   set_leader_description = "XSM_ma_hongbin_desc"
+  }
+ }
+}
+@ruling XSM XSM_ma_bufang XSM_ma_bufang_desc communism anti_revisionism
+@ruling XSM XSM_ma_bufang XSM_ma_bufang_desc democratic socialism
+@ruling XSM XSM_ma_bufang XSM_ma_bufang_desc fascism rexism
+@ruling XSM QHM_ma_lin QHM_ma_lin_desc neutrality despotism
+@ruling XSM XSM_ma_bufang XSM_ma_bufang_desc neutrality despotism
+@army XSM XSM_han_yimu XSM_han_yimu_desc
+@army XSM XSM_han_youwen XSM_han_youwen_desc
+@army XSM XSM_ma_bufang XSM_ma_bufang_desc
+@army XSM QHM_ma_lin QHM_ma_lin_desc
+}
+}
+YAK = {
+if = { limit = { tag = YAK original_tag = YAK }
+@ruling YAK YAK_anatoly_pepelyayev CBIO_YAK_anatoly_pepelyayev_desc neutrality oligarchism
+@ruling YAK YAK_pavel_pevznyak CBIO_YAK_pavel_pevznyak_desc communism stalinism
+}
+}
+YEM = {
+if = { limit = { tag = YEM original_tag = YEM }
+@ruling YEM YEM_mustafa_ibn_umar YEM_mustafa_ibn_umar_desc communism anti_revisionism
+@both YEM YEM_chandler_ibn_khalid YEM_chandler_ibn_khalid_desc democratic liberalism
+@both YEM YEM_fuad_ibn_yusuf YEM_fuad_ibn_yusuf_desc fascism gen_nazism
+@ruling YEM YEM_imam_yahya YEM_imam_yahya_desc neutrality despotism
+}
+}
+YUG = {
+if = { limit = { tag = YUG original_tag = YUG }
+@both YUG YUG_josip_broz_tito CBIO_YUG_josip_broz_tito_desc communism leninism
+@ruling YUG YUG_peter_ii CBIO_YUG_peter_ii_desc democratic conservatism
+@ruling YUG YUG_milan_grol CBIO_YUG_milan_grol_desc democratic liberalism
+@both YUG YUG_milan_stojadinovic CBIO_YUG_milan_stojadinovic_desc fascism fascism_ideology
+@ruling YUG YUG_peter_ii CBIO_YUG_peter_ii_desc neutrality despotism
+@ruling YUG YUG_prince_paul CBIO_YUG_prince_paul_desc neutrality despotism
+@army YUG YUG_danilo_kalafatovic CBIO_YUG_danilo_kalafatovic_desc
+@army YUG YUG_ivan_gosnjak CBIO_YUG_ivan_gosnjak_desc
+@army YUG YUG_josef_depre CBIO_HOI120_josef_depre_desc
+@army YUG YUG_milutin_nedic CBIO_YUG_milutin_nedic_desc
+@army YUG YUG_petar_kosic CBIO_YUG_petar_kosic_desc
+@army YUG YUG_vladimir_Cukavac CBIO_YUG_vladimir_Cukavac_desc
+@navy YUG YUG_marijan_polic CBIO_YUG_marijan_polic_desc
+@army YUG SOV_boris_shteifon CBIO_SOV_boris_shteifon_desc
+@army YUG SOV_vasily_flug CBIO_SOV_vasily_flug_desc
+}
+}
+YUN = {
+if = { limit = { tag = YUN original_tag = YUN }
+@ruling YUN YUN_long_yun YUN_long_yun_desc communism anti_revisionism
+@ruling YUN YUN_long_yun YUN_long_yun_desc democratic socialism
+@ruling YUN YUN_long_yun YUN_long_yun_desc fascism rexism
+@ruling YUN YUN_long_yun YUN_long_yun_desc neutrality despotism
+@army YUN YUN_hu_ruoyu YUN_hu_ruoyu_desc
+@army YUN YUN_lu_han YUN_lu_han_desc
+}
+}
+LIT = {
+if = { limit = { tag = LIT original_tag = LIT has_completed_focus = LIT_lithuanian_activist_front has_idea = LIT_paramilitarists_idea has_character = LIT_pranas_saladžius }
+every_army_leader = {
+if = { limit = { is_character = LIT_pranas_saladžius }
+if = { limit = { owner = { tag = LIT original_tag = LIT } is_unit_leader = yes is_army_leader = yes }
+set_leader_description = "CBIO_HOI120_saladzius_desc"
+}
+}
+}
+}
+}
+}
+}
+} }
+ on_daily_BOL = { effect = {
+  if = { limit = {
+   has_country_flag = { flag = BOL_david_toro_resigned_flag days > 0 }
+   has_country_flag = { flag = BOL_david_toro_resigned_flag days < 2 }
+   OR = { has_game_rule = { rule = cbx45_mode option = CHECKED } has_game_rule = { rule = cbx45_mode option = SERVING } } NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} }
+   has_character = BOL_german_busch_beccera }
+   if = { limit = {
+    has_government = neutrality
+    has_country_leader = { character = BOL_german_busch_beccera ruling_only = yes } BOL_german_busch_beccera = { is_character = BOL_german_busch_beccera owner = { tag = BOL original_tag = BOL } } has_country_leader_ideology = despotism
+    BOL_german_busch_beccera = { has_ideology = despotism } }
+    set_country_leader_description = { desc = "CBIO_BOL_german_busch_beccera_desc" }
+   }
+  }
+ } }
+on_ruling_party_change = {
+effect = {
+if = { limit = { tag = ALB original_tag = ALB exists = yes is_subject_of = ITA
+has_start_date > 1939.8.13 has_start_date < 1939.8.15 date > 1939.8.13 date < 1939.9.2
+ITA = { has_country_flag = ITA_established_albania has_country_flag = { flag = ITA_established_albania days < 1 } }
+has_idea = ITA_ALB_italian_settlers has_character = ALB_tefik_mborja
+OR = { has_game_rule = { rule = cbx45_mode option = CHECKED } has_game_rule = { rule = cbx45_mode option = SERVING } } NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} }
+}
+if = { limit = { has_government = fascism has_country_leader_ideology = fascism_ideology
+has_country_leader = { character = ALB_tefik_mborja ruling_only = yes }
+ALB_tefik_mborja = { is_character = ALB_tefik_mborja has_ideology = fascism_ideology owner = { tag = ALB original_tag = ALB } } }
+set_country_leader_description = { desc = "CBIO_ALB_tefik_mborja_desc" }
+}
+}
+if = { limit = { tag = MEN original_tag = MEN exists = yes has_start_date > 1939.8.13 has_start_date < 1939.8.15 date > 1939.8.13 date < 1939.9.1 has_country_flag = { flag = MEN_moved_capital_to_zhangbei days < 17 } is_subject_of = JAP OR = { has_game_rule = { rule = cbx45_mode option = CHECKED } has_game_rule = { rule = cbx45_mode option = SERVING } } NOT = { OR = {
+TIB = { has_country_flag = r56_militia_formation_flag }
+MEN = { OR = { has_variable = r56_MEN_industry_ns_local_resources_factor has_variable = r56_MEN_industry_ns_consumer_goods_factor } }
+PRU = { OR = { has_variable = r56_PRU_economy_dm_production_speed_buildings_factor has_variable = r56_PRU_economy_dm_local_resources_factor } }
+} } has_character = MEN_prince_demchugdongrub JAP = { has_completed_focus = JAP_mengjiang_united_autonomous_government OR = { has_completed_focus = JAP_sea_purge_the_kodoha_faction has_government = fascism } } }
+if = { limit = { has_government = fascism has_country_leader = { character = MEN_prince_demchugdongrub ruling_only = yes } MEN_prince_demchugdongrub = { is_character = MEN_prince_demchugdongrub owner = { tag = MEN original_tag = MEN } } has_country_leader_ideology = fascism_ideology MEN_prince_demchugdongrub = { has_ideology = fascism_ideology } MEN_prince_demchugdongrub = { has_ideology = despotism } }
+set_country_leader_description = { desc = "MEN_prince_demchugdongrub_desc" }
+}
+}
+}
+}
+}

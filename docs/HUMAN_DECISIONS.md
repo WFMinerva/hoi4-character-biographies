@@ -12,6 +12,8 @@
 4. AI或外部写手正文必须经人工审核后才能入包。英文候选的审稿授权与双语发行的整包授权分别记录如下。 <!-- ledger:rule:ai_text_review status=confirmed -->
    2026-12-27，机主授权对 v2.0 已定简中小传的等义英译进行全 AI 译审。独立起译、双向事实复核、英文单读、盲测与返修复审通过的版本可由 AI 裁决进入隔离候选。未通过的稿件隔离。机主无需逐篇审英文。本次只批准流程，不得标为人工通过。中文、新史实、身份和挂接、本人试玩、正式发行及发布权限均沿用原规则。见[任务卡](../workbench/cards/006_合一英文版.md)。 <!-- ledger:rule:en_equivalent_candidate status=confirmed -->
    2026-12-29，机主授权将已上架的 RC04 双语实测包按代理实测结果转正为 v2.1，本次免本人复测，并授权更新稳定基准、提交推送、新建稳定标签、发布 GitHub Release 和同步记录。此决定只覆盖[发行卡 011](../workbench/cards/011_v2.1双语转正.md)所列整包，不把译文记为逐篇人工审核，也不改变以后新稿的审核规则。 <!-- ledger:rule:rc04_promotion status=confirmed -->
+
+   2027-01-01，机主确认“授权你在本机隔离实测，通过后免我复测并发布”。仅适用于[任务卡 013](../workbench/cards/013_双语小传开局脚本实测与发布.md)锁定的 v2.2 整包。允许提交、合并、推送、稳定标签、GitHub 发行与两平台原址更新。保留既有正文裁定，旧全量版冻结。 <!-- ledger:rule:v22_promotion status=confirmed -->
 5. v2.0 合一版沿用原兼容版物品，独立路径，标准默认，扩展和停止脚本写入手选。旧全量版 v130i 保留原文件并停止更新。 <!-- ledger:rule:edition_scope status=confirmed -->
 6. 合一版、旧兼容版与旧全量版在同一播放集只能启用一份。 <!-- ledger:rule:editions_mutually_exclusive status=confirmed -->
 7. 统一GUI Tooltip方案已终止，不再作为主线。 <!-- ledger:rule:gui_tooltip_route status=closed -->

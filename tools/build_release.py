@@ -1,12 +1,13 @@
 from __future__ import annotations
-import argparse, shutil, zipfile, hashlib, json, re
+import argparse, zipfile, hashlib, json, re
 from pathlib import Path
 from common import ROOT, find_vanilla_reference, iter_source_files, load_json
 
 UNIFIED_GAME_VERSION = "1.20.2.1"
-# Both distributions use the same installed directory and save-compatible registration.
+# All unified releases share one save-compatible installation and registration.
 INSTALL_ROOT = "china_bio_v2.0"
-MANIFESTS = {"v2.0": "unified_manifest.json", "v2.1": "unified_v21_manifest.json"}
+MANIFESTS = {"v2.0": "unified_manifest.json", "v2.1": "unified_v21_manifest.json",
+             "v2.2": "unified_v22_manifest.json"}
 
 
 def unified_version(version: str | None) -> bool:
@@ -67,17 +68,35 @@ def build_unified(version: str) -> Path:
 def documented_version() -> str:
     path = ROOT / "docs/CURRENT_BASELINE.md"
     versions = re.findall(r"^[ \t]*- 当前版本：[ \t]*(.*)$", path.read_text(encoding="utf-8-sig"), re.M)
-    if len(versions) != 1 or not re.fullmatch(r"v[0-9]+[a-z0-9]*|v2\.[01]", versions[0].strip()):
+    if len(versions) != 1 or not (versions[0].strip() in MANIFESTS or re.fullmatch(r"v[0-9]+[a-z0-9]*", versions[0].strip())):
         raise ValueError("基准卡缺少有效当前版本")
     return versions[0].strip()
 
 
-def copy_tree(src:Path,dst:Path):
-    for p in src.rglob('*'):
-        if p.is_file() and p.name!='AGENTS.md':
-            q=dst/p.relative_to(src)
-            q.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(p,q)
+def stage_legacy(target, root_name, members):
+    """Retain the unpacked build without erasing other versions or packaging stale files."""
+    from check_unified import check_path
+    base = ROOT / 'build' / target
+    folder = base / root_name
+    check_path(ROOT, folder)
+    for path in folder.rglob('*'):
+        check_path(ROOT, path)
+        if not path.is_dir() and path.relative_to(base).as_posix() not in members:
+            raise FileExistsError(f'同版本暂存含未登记文件 {path}')
+    missing = []
+    for name, data in members.items():
+        path = base / name
+        check_path(ROOT, path)
+        if path.exists():
+            if path.read_bytes() != data:
+                raise FileExistsError(f'拒绝覆盖已有的不同暂存文件 {path}')
+        else:
+            missing.append((path, data))
+    for path, data in missing:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('xb') as out:
+            out.write(data)
+
 
 def rewrite_descriptor(data:bytes,name:str,root_name:str)->bytes:
     text=data.decode('utf-8-sig')
@@ -91,33 +110,29 @@ def build(target:str,version:str|None,baseline:bool):
         raise ValueError("--version 必填，除非使用 --baseline")
     root_name = f"{stem}_{version}"
     outer_name = f"{root_name}.mod"
-    build_root=ROOT/'build'/target
-    if build_root.exists(): shutil.rmtree(build_root)
-    mod_root=build_root/root_name
-    mod_root.mkdir(parents=True)
-    copy_tree(ROOT/'src/shared',mod_root)
-    if target=='full': copy_tree(ROOT/'src/full_only',mod_root)
-    desc=(ROOT/f'packaging/{target}/descriptor.mod').read_bytes()
-    outer=(ROOT/f'packaging/{target}/outer.mod').read_bytes()
-    if not baseline:
-        desc=rewrite_descriptor(desc,root_name,root_name)
-        outer=rewrite_descriptor(outer,root_name,root_name)
-    (mod_root/'descriptor.mod').write_bytes(desc)
-    (build_root/outer_name).write_bytes(outer)
-    releases=ROOT/'releases'; releases.mkdir(exist_ok=True)
-    zip_name=root_name+'.zip'
-    zip_path=releases/zip_name
-    sources = {p.relative_to(build_root).as_posix(): p for p in sorted(build_root.rglob('*')) if p.is_file()}
-    if zip_path.exists():
-        # A re-download may use a different ZIP encoder. Retain its exact archive bytes.
-        with zipfile.ZipFile(zip_path) as z:
-            if (sorted(z.namelist()) != sorted(sources)
-                    or any(z.read(k) != p.read_bytes() for k, p in sources.items())):
-                raise FileExistsError(f'拒绝覆盖已有的不同发布包 {zip_path}')
-    else:
-        with zipfile.ZipFile(zip_path,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-            for name, p in sources.items():
-                z.write(p, name)
+    sources = {}
+    for part in (('shared', 'full_only') if target == 'full' else ('shared',)):
+        base = ROOT / 'src' / part
+        for path in base.rglob('*'):
+            if path.is_file() and path.name != 'AGENTS.md':
+                sources[root_name + '/' + path.relative_to(base).as_posix()] = path.read_bytes()
+    for filename, name in (('descriptor.mod', root_name + '/descriptor.mod'), ('outer.mod', outer_name)):
+        data = (ROOT / 'packaging' / target / filename).read_bytes()
+        sources[name] = data if baseline else rewrite_descriptor(data, root_name, root_name)
+    releases = ROOT / 'releases'
+    releases.mkdir(exist_ok=True)
+    zip_path = releases / (root_name + '.zip')
+    existing = zip_path.exists()
+    if existing:
+        # An existing download may use a different compressor. Preserve its original bytes.
+        from verify_build import manifest_zip, member_manifest
+        if manifest_zip(zip_path, root_name, outer_name) != member_manifest(sources, root_name, outer_name):
+            raise FileExistsError(f'拒绝覆盖已有的不同发布包 {zip_path}')
+    stage_legacy(target, root_name, sources)
+    if not existing:
+        archive = encode_unified_zip(sources)
+        with zip_path.open('xb') as out:
+            out.write(archive)
     digest=hashlib.sha256(zip_path.read_bytes()).hexdigest()
     print(f'{target}: {zip_path} sha256={digest}')
     return zip_path, digest, root_name, outer_name
@@ -135,10 +150,10 @@ def write_baseline_manifest(target:str,root_name:str,outer_name:str,zip_path:Pat
     if target == "unified":
         version = zip_path.stem.removeprefix("china_bio_")
         digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-        if version == "v2.1":
-            from check_unified import V21_SHA256
-            if digest != V21_SHA256:
-                raise ValueError("仅可登记已实测的 v2.1 整包")
+        if version in ("v2.1", "v2.2"):
+            from check_unified import V21_SHA256, V22_SHA256
+            if digest != {"v2.1": V21_SHA256, "v2.2": V22_SHA256}[version]:
+                raise ValueError(f"仅可登记已实测的 {version} 整包")
         manifest.update(baseline=version, game_version=UNIFIED_GAME_VERSION, zip_sha256=digest)
     filename = MANIFESTS[version] if target == "unified" else f"{target}_manifest.json"
     out = ROOT / "audit/baselines" / filename

@@ -9,7 +9,9 @@ errors=[]; checked=0; relevant=0
 for base in (ROOT/'src/shared',ROOT/'src/full_only'):
     for p in base.rglob('*.txt'):
         try: text=read_utf8(p)
-        except UnicodeDecodeError: continue
+        except UnicodeDecodeError as exc:
+            errors.append(f'{source_relative(p)}: {exc}')
+            continue
         checked+=1
         for line,value,stack in iter_desc_assignments(text):
             relevant_context=False; valid=True; reason=''

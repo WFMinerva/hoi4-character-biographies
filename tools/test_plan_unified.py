@@ -2,9 +2,12 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from common import sha256_bytes
-from check_unified import MAIN, SEVEN, RULE
+from check_unified import MAIN, SEVEN, RULE, V21_MAIN_SHA, V22_MAIN_SHA, load_unified_files
+from plan_unified import candidate_root
+from test_unified import expect_failure
 
 
 def exercise_plan(fx, files, run):
@@ -31,6 +34,12 @@ def exercise_plan(fx, files, run):
             p.parent.mkdir(exist_ok=True, parents=True)
             p.write_bytes(data)
         assert not preview(0, *args)["changes"]
+        via_parent = candidate / "common" / ".."
+        assert not preview(0, "--candidate", str(via_parent))["changes"]
+        # CI may lack permission to create real directory links.
+        for kind in ("is_symlink", "is_junction"):
+            with patch.object(Path, kind, lambda p: p == candidate / "common"):
+                expect_failure("链接", lambda: candidate_root(via_parent))
         (candidate / MAIN).write_bytes(files[MAIN] + b"# review\n")
         (candidate / SEVEN).unlink()
         (candidate / RULE).with_name("future.txt").write_bytes(b"new_rule = { }\n")
@@ -43,5 +52,18 @@ def exercise_plan(fx, files, run):
         assert snapshot(candidate) == before
         (candidate / "AGENTS.md").write_text("unwanted metadata", encoding="utf-8")
         assert "超出合一载荷" in preview(2, *args)["error"]
+    with TemporaryDirectory(prefix="cbio_plan_light_") as tmp:
+        candidate = Path(tmp).resolve(strict=True)
+        for rel, data in load_unified_files(fx, "v2.2").items():
+            path = candidate / rel
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(data)
+        args = ("--candidate", str(candidate))
+        assert not preview(0, "--version", "v2.2")["changes"]
+        assert not preview(0, "--version", "v2.2", *args)["changes"]
+        report = preview(1, "--version", "v2.1", *args)
+        assert report["counts"] == {"modified": 1}
+        change, = report["changes"]
+        assert (change["path"], change["before"], change["after"]) == (MAIN, V21_MAIN_SHA, V22_MAIN_SHA)
     assert snapshot(fx) == initial, "迁移预览写入工作树"
     print("OK  plan_unified.py: 工作副本、候选差异、改词、越界、无写入")

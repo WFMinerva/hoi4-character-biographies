@@ -2,13 +2,34 @@
 from __future__ import annotations
 
 import hashlib
+from io import BytesIO
 import json
 import shutil
 import stat
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
+
+from test_unified import expect_failure
+from verify_build import manifest_zip
+
+
+def check_zip_types():
+    for name, kind, data, message in (
+        ("file", stat.S_IFLNK, b"target", "普通文件"),
+        ("link/", stat.S_IFLNK, b"", "目录项"),
+        ("folder/", stat.S_IFDIR, b"content", "目录项"),
+    ):
+        buffer = BytesIO()
+        with ZipFile(buffer, "w") as archive:
+            info = ZipInfo("mod/" + name)
+            info.create_system = 3
+            info.external_attr = (kind | 0o644) << 16
+            archive.writestr(info, data)
+        expect_failure(message, lambda: manifest_zip(buffer, "mod", "mod.mod"))
 
 
 def exercise_build(root, fx, files, expect):
+    check_zip_types()
+
     def require(condition, what):
         if not condition:
             raise AssertionError(what)
@@ -54,6 +75,9 @@ def exercise_build(root, fx, files, expect):
     expect(build, "--baseline")
     expect(verify)
     saved_manifest = baseline.read_bytes()
+    for key in (b'"file_count":', b'"sha256":'):
+        baseline.write_bytes(saved_manifest.replace(key, key + b'0, ' + key, 1))
+        expect(verify, error="重复键")
     data = json.loads(saved_manifest)
     require(data["file_count"] == 98 and data["zip_sha256"] == hashlib.sha256(original).hexdigest(),
             "合一版基准清单未绑定实物")
@@ -79,13 +103,17 @@ def exercise_build(root, fx, files, expect):
         f.write("- 当前版本：v130i\n")
     expect(build, "--baseline", error="有效当前版本")
     expect(verify, error="有效当前版本")
-    for wrong_version in ("V2.0", "2.0", "2", "v2", "v2.0-test", "v2.2", "V2.1", "v2.0.1"):
+    for wrong_version in ("V2.0", "2.0", "2", "v2", "v2.0-test", "v2.3", "V2.1", "V2.2", "v2.0.1"):
         expect(build, "--version", wrong_version, "--targets", "full", error="unified")
         expect(verify, "--version", wrong_version, error="合一发行清单")
     require(path.read_bytes() == original, "版本大小写绕过发行包保护")
     with ZipFile(path, "a") as z:
         z.getinfo(name + "/thumbnail.png").external_attr = (stat.S_IFIFO | 0o644) << 16
         z.comment = b"non-regular"
+    expect(verify, *args, error="普通文件")
+    path.write_bytes(original)
+    with ZipFile(path, "a") as z:
+        z.writestr(name + "/", b"")
     expect(verify, *args, error="普通文件")
     path.write_bytes(original)
     with ZipFile(path, "a") as z:

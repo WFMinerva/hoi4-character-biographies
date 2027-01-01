@@ -11,6 +11,7 @@ their fixture, so every daily checker has at least one canary.
 from __future__ import annotations
 
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 import os
 import json
@@ -205,6 +206,17 @@ def fault_ledger_marker_missing(fx: Path) -> None:
     p.write_text(text.replace(marker, "", 1), encoding="utf-8")
 
 
+def fault_isolated_playtest(fx: Path, value="false") -> None:
+    path = fx / "workbench/decisions/human_decisions.json"
+    text = path.read_text(encoding="utf-8-sig")
+    assert text.count('"require_isolated_playtest": true') == 1
+    path.write_text(text.replace('"require_isolated_playtest": true', '"require_isolated_playtest": ' + value), encoding="utf-8")
+
+
+def fault_numeric_permission(fx: Path) -> None:
+    fault_isolated_playtest(fx, "1")
+
+
 def fault_english_release_scope(fx: Path) -> None:
     p = fx / "workbench/decisions/human_decisions.json"
     text = p.read_text(encoding="utf-8-sig")
@@ -253,11 +265,6 @@ def fault_unused_exact_exception(fx: Path) -> None:
         "approved_by_user": True,
         "exact_lines": [{"direction": "+", "line": "ideology = fascism", "count": 1}],
     }]}), encoding="utf-8")
-
-
-def fault_vanilla_semantics(fx: Path) -> None:
-    p = sorted((fx / "src/full_only").rglob("*.txt"))[0]
-    rewrite_keep_bom(p, lambda t: t + "\nideology = fascism\n")
 
 
 def setup_build_fixture(fx: Path) -> None:
@@ -311,6 +318,9 @@ def test_verify_build_zip_structure() -> None:
         ([contents[0], (f"{root}/__outer__/{outer}", "outer")], "保留路径"),
         (contents + [(f"{root}//empty_component.txt", "")], "非法或重复"),
         (contents + [(f"{root}/descriptor.mod/", "")], "非法或重复"),
+        (contents + [(f"{root}/DESCRIPTOR.MOD/", "")], "非法或重复"),
+        (contents + [(f"{root}/descriptor.mod/stale/", "")], "非法或重复"),
+        ([(f"{root}/descriptor.mod/stale/", "")] + contents, "非法或重复"),
     ]
     for entries, message in wrong:
         try:
@@ -415,7 +425,7 @@ def test_verify_build_semantics() -> None:
     import verify_build
 
     with tempfile.TemporaryDirectory(prefix="cbio_semantic_") as tmp:
-        root = Path(tmp)
+        root = Path(tmp).resolve()
         source = root / "src/shared/TST.txt"
         source.parent.mkdir(parents=True)
         source.write_text("actual", encoding="utf-8")
@@ -788,6 +798,8 @@ CASES = [
     ("check_human_decisions.py", fault_ledger_reverse_parity, None, None),
     ("check_human_decisions.py", fault_ledger_marker_missing, None, None),
     ("check_human_decisions.py", fault_english_release_scope, None, None),
+    ("check_human_decisions.py", fault_isolated_playtest, None, None),
+    ("check_human_decisions.py", fault_numeric_permission, None, None),
     ("check_snapshot.py", fault_snapshot_pointer_missing, None, None),
     ("check_snapshot.py", fault_snapshot_version_reembedded, None, None),
     ("check_script_structure.py", fault_unbalanced_brace, None, None),
@@ -804,37 +816,53 @@ CASES = [
     ("check_logs_cbio.py", fault_cbio_new_signature, setup_cbio_logs, cbio_logs_args),
 ]
 
-failures = []
-with tempfile.TemporaryDirectory(prefix="cbio_selftest_") as tmp:
-    for script, fault, setup, args_fn in CASES:
-        fx = Path(tmp) / (script.replace(".py", "") + "_" + fault.__name__)
+def run_canary(case):
+    script, fault, setup, args_fn = case
+    with tempfile.TemporaryDirectory(prefix="cbio_case_") as tmp:
+        fx = Path(tmp).resolve()
         build_fixture(fx)
         if setup:
             setup(fx)
         extra = args_fn(fx) if args_fn else []
         clean = run(script, fx, *extra)
-        if clean.returncode != 0:
-            failures.append(f"{script}: 干净fixture未通过\n{clean.stdout[-800:]}")
-            continue
+        if clean.returncode:
+            return f"{script}: 干净fixture未通过\n{clean.stdout[-800:]}"
         fault(fx)
         dirty = run(script, fx, *extra)
-        status = "OK" if dirty.returncode != 0 else "MISS"
-        print(f"{status}  {script} + {fault.__name__}: 干净=通过, 故障={'拦截' if dirty.returncode != 0 else '漏检!'}")
         if dirty.returncode == 0:
-            failures.append(f"{script}: 未能拦截注入故障 {fault.__name__}")
+            return f"{script}: 未能拦截注入故障 {fault.__name__}"
+        if "Traceback (most recent call last)" in dirty.stdout:
+            return f"{script}: 检查器异常退出\n{dirty.stdout[-800:]}"
 
-try:
-    test_rebuild_overlay()
-    test_rebuild_whitespace()
-    test_rebase_removal()
-    test_rebuild_restore()
-    test_verify_build_semantics()
-    test_verify_build_zip_structure()
-    test_shared_instance_names()
-    test_character_identity()
-    test_explicit_insert_and_duplicate_guard()
-except Exception as exc:
-    failures.append(f"rebuild_with_vanilla.py: {type(exc).__name__}: {exc}")
+
+failures = []
+with ThreadPoolExecutor(max_workers=3) as pool:
+    for (script, fault, *_), error in zip(CASES, pool.map(run_canary, CASES)):
+        if error:
+            failures.append(error)
+        else:
+            print(f"OK  {script} + {fault.__name__}: 干净=通过, 故障=拦截")
+
+def test_offline():
+    from check_unified import MAIN
+    from offline_candidate import proposals
+    from test_offline_candidate import exercise_candidate
+    before, after = proposals()
+    exercise_candidate(before[MAIN], after[MAIN])
+
+
+from test_rebuild_restore import exercise_rebuild_restore
+from test_audit_inputs import exercise_inputs
+
+groups = (test_rebuild_overlay, test_rebuild_whitespace, test_rebase_removal, test_rebuild_restore,
+          test_verify_build_semantics, test_verify_build_zip_structure, test_shared_instance_names,
+          test_character_identity, test_explicit_insert_and_duplicate_guard, exercise_rebuild_restore,
+          test_offline, exercise_inputs)
+for test in groups:
+    try:
+        test()
+    except (Exception, SystemExit) as exc:
+        failures.append(f"{test.__name__}: {type(exc).__name__}: {exc}")
 
 try:
     from test_unified import test_unified
@@ -842,7 +870,7 @@ try:
 except Exception as exc:
     failures.append(f"check_unified.py: {type(exc).__name__}: {exc}")
 
-print(f"\nself_test: cases={len(CASES) + 10} failures={len(failures)}")
+print(f"\nself_test: cases={len(CASES) + len(groups) + 1} failures={len(failures)}")
 for f in failures:
     print("FAIL", f)
 raise SystemExit(1 if failures else 0)
